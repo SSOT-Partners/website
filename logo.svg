@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="10 30 960 320" role="img" aria-labelledby="title desc">
+  <title id="title">SSOT Partners logo</title>
+  <desc id="desc">Connected blue and orange pipe lines beside the words SSOT Partners and Your Source of Truth.</desc>
+  <defs>
+    <style>
+      .petrol{stroke:#063F5C}.sky{stroke:#6EA4C8}.orange{stroke:#F05A00}
+      .pipe{fill:none;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <g transform="translate(20 40)">
+    <path class="pipe petrol" d="M28 34 H188 C233 34 228 87 276 87 H320"/>
+    <path class="pipe sky" d="M28 96 H178 C214 96 207 132 247 132 H320"/>
+    <path class="pipe sky" d="M28 158 H178 C214 158 207 122 247 122 H320"/>
+    <path class="pipe petrol" d="M28 220 H188 C233 220 228 167 276 167 H320"/>
+    <path class="pipe orange" d="M222 220 V158 C222 126 243 108 277 108 H382"/>
+    <circle cx="28" cy="34" r="18" fill="#063F5C"/>
+    <circle cx="28" cy="96" r="18" fill="#063F5C"/>
+    <circle cx="28" cy="158" r="18" fill="#063F5C"/>
+    <circle cx="28" cy="220" r="18" fill="#063F5C"/>
+    <circle cx="382" cy="108" r="18" fill="#F05A00"/>
+  </g>
+  <g transform="translate(470 38)">
+    <text x="0" y="150" font-family="Arial, Helvetica, sans-serif" font-size="154" font-weight="700" fill="#063F5C">SSOT</text>
+    <text x="4" y="225" font-family="Arial, Helvetica, sans-serif" font-size="51" font-weight="400" letter-spacing="25" fill="#F05A00">PARTNERS</text>
+    <line x1="4" y1="285" x2="28" y2="285" stroke="#6EA4C8" stroke-width="4"/>
+    <text x="38" y="293" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" textLength="382" lengthAdjust="spacing" fill="#4F8EBE">YOUR SOURCE OF TRUTH</text>
+    <line x1="430" y1="285" x2="454" y2="285" stroke="#6EA4C8" stroke-width="4"/>
+  </g>
+</svg>

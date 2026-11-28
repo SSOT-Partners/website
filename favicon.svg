@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="300" viewBox="0 0 440 300" role="img" aria-labelledby="title desc">
+  <title id="title">SSOT Partners connected pipe icon</title>
+  <desc id="desc">Four blue system lines merge into a single orange output.</desc>
+  <defs>
+    <style>
+      .petrol{stroke:#063F5C}.sky{stroke:#6EA4C8}.orange{stroke:#F05A00}
+      .pipe{fill:none;stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <g transform="translate(18 28)">
+    <path class="pipe petrol" d="M28 26 H188 C233 26 228 79 276 79 H320"/>
+    <path class="pipe sky" d="M28 88 H178 C214 88 207 124 247 124 H320"/>
+    <path class="pipe sky" d="M28 150 H178 C214 150 207 114 247 114 H320"/>
+    <path class="pipe petrol" d="M28 212 H188 C233 212 228 159 276 159 H320"/>
+    <path class="pipe orange" d="M222 212 V150 C222 118 243 100 277 100 H382"/>
+    <circle cx="28" cy="26" r="19" fill="#063F5C"/>
+    <circle cx="28" cy="88" r="19" fill="#063F5C"/>
+    <circle cx="28" cy="150" r="19" fill="#063F5C"/>
+    <circle cx="28" cy="212" r="19" fill="#063F5C"/>
+    <circle cx="382" cy="100" r="19" fill="#F05A00"/>
+  </g>
+</svg>
