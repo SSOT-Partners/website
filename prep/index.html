@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before your free review | SSOT Partners</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Six quick questions so your free 30-minute review starts in the right place.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root{--petrol:#083d5c;--orange:#f05a0a;--ink:#1d2b36;--muted:#4a5a66;--bg:#f4f6f8;--line:#cfd8df;--sky:#6ea4c8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{background:#fff;padding:18px 16px 14px;text-align:center;border-bottom:5px solid var(--orange)}
+  header img{width:200px;max-width:70%;height:auto}
+  main{max-width:560px;margin:0 auto;padding:20px 16px 44px}
+  h1{color:var(--petrol);font-size:1.45rem;line-height:1.25;margin:4px 0 6px}
+  .lead{color:var(--muted);margin:0 0 16px;font-size:1rem}
+  .progress{height:6px;background:#e2e8ed;border-radius:99px;overflow:hidden;margin:0 0 16px}
+  .progress i{display:block;height:100%;width:0;background:var(--orange);transition:width .25s}
+  .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 10px rgba(8,61,92,.08);margin-bottom:14px}
+  .num{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--petrol);color:#fff;font-size:.85rem;font-weight:700;text-align:center;line-height:26px;margin-right:8px;vertical-align:1px}
+  .q>.lbl,.q>label{display:block;font-weight:700;color:var(--petrol);margin-bottom:10px}
+  .hint{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:2px}
+  .sub{margin-top:14px}
+  input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);margin-bottom:8px}
+  textarea{min-height:80px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(110,164,200,.25)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{position:relative}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips span{display:inline-block;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:.95rem;user-select:none;cursor:pointer}
+  .chips input:checked+span{background:var(--petrol);border-color:var(--petrol);color:#fff}
+  .chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(110,164,200,.45)}
+  .trust{font-size:.85rem;color:var(--muted);text-align:center;margin:6px 0 14px}
+  button{display:block;width:100%;font:inherit;font-weight:700;border:0;border-radius:10px;padding:15px;margin-top:10px;cursor:pointer}
+  .primary{background:var(--orange);color:#fff}
+  .primary:active{background:#d84f05}
+  .secondary{background:#fff;color:var(--petrol);border:1.5px solid var(--petrol)}
+  .status{text-align:center;font-size:.85rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  footer{text-align:center;font-size:.8rem;color:#6b7b86;margin-top:22px}
+  footer a{color:var(--petrol)}
+</style>
+</head>
+<body>
+<header><img src="../logo.svg" alt="SSOT Partners"></header>
+<main>
+  <h1>Before your free 30-minute review</h1>
+  <p class="lead">Six quick questions, about two minutes. Then we spend our time on what matters to you, not on background.</p>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+  <form id="f" autocomplete="on">
+  <div class="card q">
+    <span class="lbl"><span class="num">1</span>About you</span>
+    <input type="text" name="Name" autocomplete="name" placeholder="Your name">
+    <input type="text" name="Business" autocomplete="organization" placeholder="Business name">
+    <input type="tel" name="Phone" autocomplete="tel" placeholder="Best phone number">
+  </div>
+
+  <div class="card q">
+    <span class="lbl"><span class="num">2</span>How many people work in the business?</span>
+    <div class="chips" data-name="Team size" data-req>
+      <label><input type="radio" name="team" value="1-4"><span>1–4</span></label>
+      <label><input type="radio" name="team" value="5-10"><span>5–10</span></label>
+      <label><input type="radio" name="team" value="11-25"><span>11–25</span></label>
+      <label><input type="radio" name="team" value="26-50"><span>26–50</span></label>
+      <label><input type="radio" name="team" value="50+"><span>50+</span></label>
+    </div>
+  </div>
+
+  <div class="card q">
+    <span class="lbl"><span class="num">3</span>Which tools do you use now?<span class="hint">Tap all that apply</span></span>
+    <div class="chips" data-name="Tools" data-req>
+      <label><input type="checkbox" value="Microsoft 365 / Outlook"><span>Microsoft 365 / Outlook</span></label>
+      <label><input type="checkbox" value="Google Workspace / Gmail"><span>Google / Gmail</span></label>
+      <label><input type="checkbox" value="Xero"><span>Xero</span></label>
+      <label><input type="checkbox" value="MYOB"><span>MYOB</span></label>
+      <label><input type="checkbox" value="QuickBooks"><span>QuickBooks</span></label>
+      <label><input type="checkbox" value="Job or booking software"><span>Job or booking software</span></label>
+      <label><input type="checkbox" value="A CRM"><span>A CRM</span></label>
+      <label><input type="checkbox" value="Spreadsheets"><span>Spreadsheets</span></label>
+      <label><input type="checkbox" value="Paper / notebook"><span>Paper / notebook</span></label>
+    </div>
+    <input class="sub" type="text" name="Tool names" placeholder="Names, if you know them (e.g. ServiceM8, HubSpot)">
+  </div>
+
+  <div class="card q">
+    <span class="lbl"><span class="num">4</span>Where do new enquiries come in?</span>
+    <div class="chips" data-name="Enquiries come in by" data-req>
+      <label><input type="checkbox" value="Phone"><span>Phone</span></label>
+      <label><input type="checkbox" value="Email"><span>Email</span></label>
+      <label><input type="checkbox" value="Website form"><span>Website form</span></label>
+      <label><input type="checkbox" value="Facebook / Instagram"><span>Facebook / Instagram</span></label>
+      <label><input type="checkbox" value="Walk-ins"><span>Walk-ins</span></label>
+      <label><input type="checkbox" value="Referrals / word of mouth"><span>Referrals</span></label>
+    </div>
+  </div>
+
+  <div class="card q">
+    <span class="lbl"><span class="num">5</span>Which admin job would you most like gone?<span class="hint">Pick up to three</span></span>
+    <div class="chips" data-name="Admin to get rid of" data-req data-max="3">
+      <label><input type="checkbox" value="Replying to and following up enquiries"><span>Following up enquiries</span></label>
+      <label><input type="checkbox" value="Chasing unpaid invoices"><span>Chasing invoices</span></label>
+      <label><input type="checkbox" value="Writing quotes"><span>Writing quotes</span></label>
+      <label><input type="checkbox" value="Bookings and scheduling"><span>Bookings &amp; scheduling</span></label>
+      <label><input type="checkbox" value="Asking for Google reviews"><span>Asking for reviews</span></label>
+      <label><input type="checkbox" value="Re-typing details between systems"><span>Re-typing between systems</span></label>
+      <label><input type="checkbox" value="Reports and knowing the numbers"><span>Reports &amp; numbers</span></label>
+      <label><input type="checkbox" value="Keeping in touch with past customers"><span>Past customers</span></label>
+    </div>
+  </div>
+
+  <div class="card q">
+    <span class="lbl"><span class="num">6</span>Roughly how much time does that take each week?<span class="hint">Across everyone who does it</span></span>
+    <div class="chips" data-name="Hours a week" data-req>
+      <label><input type="radio" name="hrs" value="Under 2 hours"><span>Under 2 hrs</span></label>
+      <label><input type="radio" name="hrs" value="2-5 hours"><span>2–5 hrs</span></label>
+      <label><input type="radio" name="hrs" value="5-10 hours"><span>5–10 hrs</span></label>
+      <label><input type="radio" name="hrs" value="10+ hours"><span>10+ hrs</span></label>
+    </div>
+    <label class="sub" for="fixed" style="font-weight:600;font-size:.95rem">Optional: what would "fixed" look like for you?</label>
+    <textarea id="fixed" name="What fixed looks like" placeholder="e.g. every enquiry gets a reply within the hour, even when I'm on site"></textarea>
+  </div>
+  </form>
+
+  <p class="trust">Please don't include passwords or bank details. Your answers go only to James and are used only to prepare for your review.</p>
+  <button type="button" class="primary" id="send">Email my answers to James</button>
+  <button type="button" class="secondary" id="copy">Text or share instead</button>
+  <div class="status" id="status" aria-live="polite"></div>
+
+  <footer>SSOT Partners · Your Source of Truth<br><a href="https://ssotpartners.com.au">ssotpartners.com.au</a> · 0475 449 241</footer>
+</main>
+<script>
+const f=document.getElementById('f'), KEY='ssot-prep-v1', TO='james@ssotpartners.com.au';
+const groups=[...f.querySelectorAll('.card.q')];
+function answered(card){return [...card.querySelectorAll('input,textarea')].some(i=>(i.type==='checkbox'||i.type==='radio')?i.checked:i.value.trim());}
+function progress(){document.getElementById('bar').style.width=(groups.filter(answered).length/groups.length*100)+'%';}
+// cap multi-select
+f.querySelectorAll('[data-max]').forEach(g=>g.addEventListener('change',e=>{
+  const max=+g.dataset.max, on=g.querySelectorAll('input:checked');
+  if(on.length>max) e.target.checked=false;
+}));
+function collect(){
+  const L=[], add=(k,v)=>{v=(v||'').toString().trim(); if(v) L.push(k+': '+v);};
+  groups.forEach(c=>{
+    c.querySelectorAll('input[type=text][name],input[type=tel][name]').forEach(i=>{ if(!i.classList.contains('sub')) add(i.name,i.value); });
+    c.querySelectorAll('.chips').forEach(g=>add(g.dataset.name,[...g.querySelectorAll('input:checked')].map(i=>i.value).join(', ')));
+    c.querySelectorAll('input.sub[name],textarea[name]').forEach(i=>add(i.name,i.value));
+  });
+  return 'Pre-review answers\n\n'+(L.length?L.join('\n'):'(nothing filled in yet)');
+}
+function save(){
+  const d=[...f.querySelectorAll('input,textarea')].map(el=>(el.type==='checkbox'||el.type==='radio')?el.checked:el.value);
+  try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
+  progress();
+}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null'); if(d) f.querySelectorAll('input,textarea').forEach((el,i)=>{if(i>=d.length)return; if(el.type==='checkbox'||el.type==='radio') el.checked=d[i]; else el.value=d[i];});}catch(e){}
+progress();
+f.addEventListener('input',save); f.addEventListener('change',save);
+function subject(){const b=(f.querySelector('[name=Business]').value||'').trim(); return 'Pre-review answers'+(b?' – '+b:'');}
+document.getElementById('send').onclick=()=>{
+  location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(collect());
+};
+document.getElementById('copy').onclick=async()=>{
+  const s=document.getElementById('status'), text=collect();
+  if(navigator.share){try{await navigator.share({title:subject(),text});return;}catch(e){if(e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(text);s.textContent='Copied. Paste it into a text or email to James.';}
+  catch(e){s.textContent='Not available here. Use the email button instead.';}
+};
+</script>
+</body>
+</html>
