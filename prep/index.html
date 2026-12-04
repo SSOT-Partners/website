@@ -11,8 +11,11 @@
   :root{--petrol:#083d5c;--orange:#f05a0a;--ink:#1d2b36;--muted:#4a5a66;--bg:#f4f6f8;--line:#cfd8df;--sky:#6ea4c8}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  header{background:#fff;padding:18px 16px 14px;text-align:center;border-bottom:5px solid var(--orange)}
-  header img{width:200px;max-width:70%;height:auto}
+  header{position:relative;overflow:hidden;background:var(--petrol);text-align:center}
+  header .circuit{position:absolute;inset:0;width:100%;height:100%}
+  header .brand{position:relative;padding:26px 16px 22px}
+  header img{width:220px;max-width:72%;height:auto;display:inline-block}
+  header .strip{position:relative;background:var(--orange);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.32em;padding:6px 8px 6px calc(8px + .32em);text-transform:uppercase}
   main{max-width:560px;margin:0 auto;padding:20px 16px 44px}
   h1{color:var(--petrol);font-size:1.45rem;line-height:1.25;margin:4px 0 6px}
   .lead{color:var(--muted);margin:0 0 16px;font-size:1rem}
@@ -43,7 +46,11 @@
 </style>
 </head>
 <body>
-<header><img src="../logo.svg" alt="SSOT Partners"></header>
+<header>
+  <svg class="circuit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#C9D1D9" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"><polyline points="600,120 540,120 528,132 456,132 444,144 384,144 372,156"/><circle cx="372" cy="156" r="3"/><polyline points="600,132 528,132 456,132 444,144 420,144 408,156 348,156 336,168"/><circle cx="336" cy="168" r="3"/><polyline points="600,12 540,12 480,12"/><rect x="477.4" y="9.4" width="5.2" height="5.2" fill="#C9D1D9" stroke="none"/><polyline points="0,96 36,96 48,84 120,84"/><circle cx="120" cy="84" r="3"/><polyline points="0,60 24,60 48,36 108,36"/><circle cx="108" cy="36" r="3"/><polyline points="0,84 48,84 72,108 96,108"/><rect x="93.4" y="105.4" width="5.2" height="5.2" fill="#C9D1D9" stroke="none"/><polyline points="0,36 24,36 48,60 84,60 120,60 132,48"/><circle cx="132" cy="48" r="3"/><polyline points="0,60 24,60 36,72 72,72 84,60"/><rect x="81.4" y="57.4" width="5.2" height="5.2" fill="#C9D1D9" stroke="none"/><polyline points="600,72 528,72 504,48 480,48 468,60"/><circle cx="468" cy="60" r="3"/><polyline points="0,60 36,60 96,60 132,60"/><circle cx="132" cy="60" r="3"/><polyline points="600,48 528,48 516,60 444,60"/><circle cx="444" cy="60" r="3"/><polyline points="600,24 576,24 564,12 504,12 480,-12"/><circle cx="480" cy="-12" r="3"/><polyline points="552,150 552,114 528,90 528,54"/><circle cx="528" cy="54" r="3"/><polyline points="0,24 60,24 72,12 120,12 132,0 180,0"/><circle cx="180" cy="0" r="3"/><polyline points="0,120 48,120 72,120 96,96 120,96"/><circle cx="120" cy="96" r="3"/><polyline points="0,24 48,24 84,24 132,24 144,36"/><rect x="141.4" y="33.4" width="5.2" height="5.2" fill="#C9D1D9" stroke="none"/><polyline points="0,120 24,120 84,120 96,108 120,108 144,84"/><rect x="141.4" y="81.4" width="5.2" height="5.2" fill="#C9D1D9" stroke="none"/><polyline points="600,132 528,132 516,120 444,120"/><circle cx="444" cy="120" r="3"/><polyline points="0,72 24,72 48,96 72,96 84,84"/><circle cx="84" cy="84" r="3"/><polyline points="0,96 60,96 108,96 120,108"/><rect x="117.4" y="105.4" width="5.2" height="5.2" fill="#C9D1D9" stroke="none"/><polyline points="600,120 564,120 552,108 516,108 504,96 480,96"/><circle cx="480" cy="96" r="3"/><polyline points="600,24 552,24 492,24 468,0 396,0 384,12"/><circle cx="384" cy="12" r="3"/><polyline points="48,0 48,48 36,60 36,96 48,108 48,156 60,168 60,192 48,204"/><circle cx="48" cy="204" r="3"/><polyline points="600,108 564,108 504,108 492,120 456,120 444,108"/><circle cx="444" cy="108" r="3"/><polyline points="516,150 516,90 516,30 528,18"/><circle cx="528" cy="18" r="3"/><polyline points="0,60 72,60 120,60 132,48 156,48"/><rect x="153.4" y="45.4" width="5.2" height="5.2" fill="#C9D1D9" stroke="none"/><polyline points="552,0 552,48 552,72 564,84 564,144 540,168"/><circle cx="540" cy="168" r="3"/><polyline points="0,36 60,36 96,36 120,12"/><circle cx="120" cy="12" r="3"/><polyline points="516,0 516,60 516,120 528,132 528,192 516,204 516,276 492,300"/><circle cx="492" cy="300" r="3"/><polyline points="144,0 144,72 132,84 132,144 156,168"/><circle cx="156" cy="168" r="3"/><polyline points="0,72 72,72 144,72 156,60"/><rect x="153.4" y="57.4" width="5.2" height="5.2" fill="#C9D1D9" stroke="none"/><polyline points="600,60 552,60 540,48 492,48 468,24 444,24"/><circle cx="444" cy="24" r="3"/><polyline points="0,24 36,24 60,48 108,48 120,60"/><circle cx="120" cy="60" r="3"/></g></svg>
+  <div class="brand"><img src="../logo-reversed.svg" alt="SSOT Partners"></div>
+  <div class="strip">Supporting local business</div>
+</header>
 <main>
   <h1>Before your free 30-minute review</h1>
   <p class="lead">Six quick questions, about two minutes. Then we spend our time on what matters to you, not on background.</p>
