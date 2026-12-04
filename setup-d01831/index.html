@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget tracker setup</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{--petrol:#083d5c;--orange:#f05a0a;--ink:#1d2b36;--muted:#4a5a66;--bg:#f4f6f8;--line:#cfd8df;--sky:#6ea4c8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{background:var(--petrol);color:#fff;padding:20px 16px 16px;border-bottom:5px solid var(--orange)}
+  header h1{margin:0;font-size:1.4rem;line-height:1.25}
+  header p{margin:6px 0 0;color:#dbe7ef;font-size:.95rem}
+  main{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+  .warn{background:#fff4ec;border-left:5px solid var(--orange);border-radius:8px;padding:12px 14px;font-size:.95rem;margin-bottom:16px}
+  .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 10px rgba(8,61,92,.08);margin-bottom:16px}
+  h2{color:var(--petrol);font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;margin:0 0 12px}
+  .q{margin-bottom:18px}.q:last-child{margin-bottom:2px}
+  .q>label,.q>.lbl{display:block;font-weight:600;color:var(--petrol);margin-bottom:6px}
+  .hint{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+  input[type=text],input[type=number],input[type=time],textarea,select{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{min-height:76px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(110,164,200,.25)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{position:relative}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips span{display:inline-block;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:.95rem;user-select:none}
+  .chips input:checked+span{background:var(--petrol);border-color:var(--petrol);color:#fff}
+  .chips input:focus-visible+span{box-shadow:0 0 0 3px rgba(110,164,200,.4)}
+  .money{display:grid;grid-template-columns:1fr 120px;gap:8px 10px;align-items:center}
+  .money label{font-weight:500;color:var(--ink)}
+  .money .in{position:relative}
+  .money .in:before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .money .in input{padding-left:24px;text-align:right}
+  .opt{display:block;border:1.5px solid var(--line);border-radius:10px;padding:12px 12px 12px 44px;position:relative;margin-bottom:8px}
+  .opt input{position:absolute;left:14px;top:15px;width:20px;height:20px;accent-color:var(--orange)}
+  .opt b{color:var(--petrol)}
+  .opt:has(input:checked){border-color:var(--orange);background:#fff8f3}
+  .costs{font-size:.92rem;color:var(--muted);margin:0;padding-left:18px}
+  button{display:block;width:100%;font:inherit;font-weight:700;border:0;border-radius:10px;padding:15px;margin-top:10px;cursor:pointer}
+  .primary{background:var(--orange);color:#fff}
+  .secondary{background:#fff;color:var(--petrol);border:1.5px solid var(--petrol)}
+  .saved{text-align:center;font-size:.82rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+  footer{text-align:center;font-size:.8rem;color:#6b7b86;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Budget tracker setup</h1>
+  <p>Hi Cameron, a few questions before I set it up. Skip anything you're unsure of; we'll sort it on a call.</p>
+</header>
+<main>
+  <div class="warn"><b>Please don't type any passwords, PINs, card or account numbers here.</b> You'll enter those yourself on your own devices.</div>
+
+  <form id="f" autocomplete="off">
+  <div class="card">
+    <h2>Your banking</h2>
+    <div class="q"><label for="banks">1. Which bank(s) do you use for everyday spending?</label><input type="text" id="banks" name="Banks" placeholder="e.g. CommBank, ING"></div>
+    <div class="q"><span class="lbl">2. Which accounts should it track?</span>
+      <div class="chips" data-name="Accounts to track">
+        <label><input type="checkbox" value="Everyday"><span>Everyday</span></label>
+        <label><input type="checkbox" value="Credit card"><span>Credit card</span></label>
+        <label><input type="checkbox" value="Joint"><span>Joint</span></label>
+        <label><input type="checkbox" value="Savings"><span>Savings</span></label>
+        <label><input type="checkbox" value="Offset / home loan"><span>Offset / home loan</span></label>
+      </div></div>
+    <div class="q"><span class="lbl">3. Any accounts shared with a partner?<span class="hint">If yes, are they happy for them to be included?</span></span>
+      <div class="chips" data-name="Shared accounts" data-single>
+        <label><input type="radio" name="shared" value="No"><span>No</span></label>
+        <label><input type="radio" name="shared" value="Yes, partner is OK with it"><span>Yes, partner OK</span></label>
+        <label><input type="radio" name="shared" value="Yes, need to check with partner"><span>Yes, need to check</span></label>
+      </div></div>
+    <div class="q"><span class="lbl">4. Buy Now Pay Later or other spending accounts?</span>
+      <div class="chips" data-name="Other spending">
+        <label><input type="checkbox" value="Afterpay"><span>Afterpay</span></label>
+        <label><input type="checkbox" value="Zip"><span>Zip</span></label>
+        <label><input type="checkbox" value="PayPal"><span>PayPal</span></label>
+        <label><input type="checkbox" value="None"><span>None</span></label>
+      </div>
+      <input type="text" name="Other spending (other)" placeholder="Anything else" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Your budget</h2>
+    <div class="q"><span class="lbl">5. Roughly how much a month for each?<span class="hint">Best guess is fine. Leave blank if unsure.</span></span>
+      <div class="money" data-name="Monthly budget">
+        <label for="b1">Groceries</label><div class="in"><input type="number" inputmode="numeric" id="b1" data-cat="Groceries"></div>
+        <label for="b2">Eating out &amp; takeaway</label><div class="in"><input type="number" inputmode="numeric" id="b2" data-cat="Eating out"></div>
+        <label for="b3">Fuel &amp; transport</label><div class="in"><input type="number" inputmode="numeric" id="b3" data-cat="Fuel & transport"></div>
+        <label for="b4">Entertainment</label><div class="in"><input type="number" inputmode="numeric" id="b4" data-cat="Entertainment"></div>
+        <label for="b5">Shopping</label><div class="in"><input type="number" inputmode="numeric" id="b5" data-cat="Shopping"></div>
+        <label for="b6">Everything else</label><div class="in"><input type="number" inputmode="numeric" id="b6" data-cat="Everything else"></div>
+      </div></div>
+    <div class="q"><span class="lbl">6. How often are you paid?</span>
+      <div class="chips" data-name="Pay cycle" data-single>
+        <label><input type="radio" name="pay" value="Weekly"><span>Weekly</span></label>
+        <label><input type="radio" name="pay" value="Fortnightly"><span>Fortnightly</span></label>
+        <label><input type="radio" name="pay" value="Monthly"><span>Monthly</span></label>
+      </div>
+      <input type="text" name="Pay day" placeholder="Which day? e.g. Thursday, or the 15th" style="margin-top:8px"></div>
+    <div class="q"><label for="bills">7. Regular bills to set aside first<span class="hint">Rent or mortgage, insurance, subscriptions, etc.</span></label><textarea id="bills" name="Regular bills"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h2>Alerts &amp; morning brief</h2>
+    <div class="q"><label for="time">8. What time for the morning brief?</label><input type="time" id="time" name="Morning brief time" value="07:00"></div>
+    <div class="q"><span class="lbl">9. When should it warn you?</span>
+      <div class="chips" data-name="Warn me when">
+        <label><input type="checkbox" value="A category hits 80%"><span>A category hits 80%</span></label>
+        <label><input type="checkbox" value="On track to overspend the month"><span>On track to overspend</span></label>
+        <label><input type="checkbox" value="A single big purchase"><span>A big purchase</span></label>
+      </div>
+      <div class="money" style="margin-top:10px"><label for="big">"Big purchase" means over</label><div class="in"><input type="number" inputmode="numeric" id="big" name="Big purchase over $"></div></div></div>
+    <div class="q"><label for="quiet">10. Quiet hours (no alerts)</label><input type="text" id="quiet" name="Quiet hours" placeholder="e.g. 9 pm to 7 am"></div>
+    <div class="q"><span class="lbl">11. Your phone</span>
+      <div class="chips" data-name="Phone" data-single>
+        <label><input type="radio" name="phone" value="iPhone"><span>iPhone</span></label>
+        <label><input type="radio" name="phone" value="Android"><span>Android</span></label>
+      </div></div>
+  </div>
+
+  <div class="card">
+    <h2>The computer</h2>
+    <div class="q"><span class="lbl">12. A Mac that can stay on at home?<span class="hint">A Mac mini is plenty. Check with me before buying.</span></span>
+      <div class="chips" data-name="Home Mac" data-single>
+        <label><input type="radio" name="mac" value="Already have one"><span>Already have one</span></label>
+        <label><input type="radio" name="mac" value="Will buy one"><span>Will buy one</span></label>
+        <label><input type="radio" name="mac" value="Not sure yet"><span>Not sure</span></label>
+      </div></div>
+    <div class="q"><span class="lbl">13. Home internet</span>
+      <div class="chips" data-name="Home internet" data-single>
+        <label><input type="radio" name="net" value="Reliable"><span>Reliable</span></label>
+        <label><input type="radio" name="net" value="Drops out sometimes"><span>Drops out sometimes</span></label>
+      </div>
+      <input type="text" name="Internet notes" placeholder="Anything else? e.g. router is upstairs" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Privacy choice</h2>
+    <div class="q" data-name="Privacy option"><span class="lbl">14. Which do you prefer?</span>
+      <label class="opt"><input type="radio" name="privacy" value="A - everything stays on my computer"><b>A: Everything stays home.</b><br>All data and messages stay on your computer.</label>
+      <label class="opt"><input type="radio" name="privacy" value="B - totals to Claude for a smarter brief"><b>B: Smarter brief.</b><br>Monthly category totals (never transactions or account details) go to Claude. A few dollars a month.</label>
+      <label class="opt"><input type="radio" name="privacy" value="Not sure - let's discuss"><b>Not sure</b>, let's talk it through.</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Setup</h2>
+    <div class="q"><label for="times">15. Two times that suit for a 60-minute screen-share call</label><textarea id="times" name="Call times" placeholder="e.g. Sat 10 am, Tue 7 pm"></textarea></div>
+    <div class="q"><span class="lbl">16. OK for James to have remote access to the home computer during setup?<span class="hint">You can remove it any time, and every login is logged.</span></span>
+      <div class="chips" data-name="Remote access OK" data-single>
+        <label><input type="radio" name="remote" value="Yes"><span>Yes</span></label>
+        <label><input type="radio" name="remote" value="Let's talk first"><span>Let's talk first</span></label>
+      </div></div>
+    <div class="q"><label for="notes">Anything else?</label><textarea id="notes" name="Other notes"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h2>Costs you'd pay directly</h2>
+    <ul class="costs"><li>Bank feed: about A$16 a month</li><li>Option B: a few dollars a month, with a spending cap</li><li>The computer, if you need one</li></ul>
+    <p class="hint" style="margin:8px 0 0">Estimates. We'll confirm before you sign up to anything.</p>
+  </div>
+
+  <button type="button" class="primary" id="send">Send answers to James</button>
+  <button type="button" class="secondary" id="copy">Copy answers</button>
+  <div class="saved" id="saved" aria-live="polite"></div>
+  </form>
+  <footer>Your answers are saved only on this phone until you send them.</footer>
+</main>
+<script>
+const f=document.getElementById('f'), KEY='budget-setup-v1', TO='james@ssotpartners.com.au';
+function collect(){
+  const L=[];
+  const add=(k,v)=>{v=(v||'').toString().trim(); if(v) L.push(k+': '+v);};
+  // walk questions in order
+  f.querySelectorAll('.q').forEach(q=>{
+    q.querySelectorAll('[data-name]').forEach(g=>{
+      if(g.classList.contains('money')){
+        const parts=[...g.querySelectorAll('input[data-cat]')].filter(i=>i.value).map(i=>i.dataset.cat+' $'+i.value);
+        add(g.dataset.name, parts.join(', '));
+      } else {
+        add(g.dataset.name, [...g.querySelectorAll('input:checked')].map(i=>i.value).join(', '));
+      }
+    });
+    if(q.dataset.name) add(q.dataset.name,[...q.querySelectorAll('input:checked')].map(i=>i.value).join(', '));
+    q.querySelectorAll('input[name]:not([type=radio]):not([type=checkbox]),textarea[name]').forEach(i=>add(i.name,i.value));
+  });
+  return 'Budget tracker setup answers\n\n'+(L.length?L.join('\n'):'(nothing filled in yet)');
+}
+function save(){
+  const d={};
+  f.querySelectorAll('input,textarea').forEach((el,i)=>{d[i]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value;});
+  try{localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('saved').textContent='Saved on this phone';}catch(e){}
+}
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null'); if(!d) return;
+    f.querySelectorAll('input,textarea').forEach((el,i)=>{if(!(i in d))return; if(el.type==='checkbox'||el.type==='radio') el.checked=d[i]; else el.value=d[i];});
+  }catch(e){}
+}
+load();
+f.addEventListener('input',save); f.addEventListener('change',save);
+document.getElementById('send').onclick=async()=>{
+  const text=collect();
+  if(navigator.share){try{await navigator.share({title:'Budget tracker setup answers',text});return;}catch(e){if(e.name==='AbortError')return;}}
+  location.href='mailto:'+TO+'?subject='+encodeURIComponent('Budget tracker setup answers')+'&body='+encodeURIComponent(text);
+};
+document.getElementById('copy').onclick=async()=>{
+  const s=document.getElementById('saved');
+  try{await navigator.clipboard.writeText(collect());s.textContent='Copied. Paste it into a text or email to James.';}
+  catch(e){s.textContent='Copy not available here. Use Send instead.';}
+};
+</script>
+</body>
+</html>
