@@ -63,6 +63,20 @@
   .aswitch{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin:2px 0 6px}
   .aswitch button{border:1px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:20px}
   .aswitch button.on{background:var(--petrol);border-color:var(--petrol);color:#fff}
+  .biz{display:block;font-size:.8rem;font-weight:700;color:var(--petrol);margin:10px 0 8px}
+  .biz input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink)}
+  .biz input:focus{outline:none;border-color:var(--orange)}
+  .win .hd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .worth{background:#e8f4ec;color:var(--green);border-radius:10px;padding:10px 12px;font-size:.92rem;margin-bottom:6px}
+  .worth b{color:var(--green)}
+  ol.next{margin:8px 0 10px;padding-left:22px}
+  ol.next li{margin:0 0 8px;font-size:.92rem}
+  ol.next li b{color:var(--petrol)}
+  .safe{background:#eef4f8;border-left:4px solid var(--sky);border-radius:8px;padding:10px 12px;font-size:.86rem;color:var(--ink);margin-bottom:12px}
+  .safe b{color:var(--petrol)}
+  .bookbtn{display:block;text-align:center;background:var(--petrol);color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px}
+  .sharebtn{display:block;width:100%;margin-top:8px;background:#fff;border:1.5px solid var(--line);color:var(--petrol);font:inherit;font-weight:700;font-size:.92rem;padding:12px;border-radius:12px}
+  .shared{font-size:.82rem;color:var(--green);text-align:center;min-height:1em;margin-top:6px}
   /* app mock windows */
   .win{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:4px 0 8px;font-size:.84rem}
   .win .hd{color:#fff;font-weight:700;font-size:.76rem;padding:5px 10px;display:flex;justify-content:space-between}
@@ -188,9 +202,14 @@
   });
 
   function win(app,colour,title,body){return '<div class="win"><div class="hd" style="background:'+colour+'"><span>'+app+'</span><span>'+(title||'')+'</span></div><div class="bd">'+body+'</div></div>';}
+  var BIZNAME = (function(){try{return sessionStorage.getItem('ssotBiz')||''}catch(e){return ''}})();
+  var VALUE = 10800;
+  function esc(t){return t.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function BIZ(){return BIZNAME ? esc(BIZNAME) : 'Your business'}
   var ALERT = (function(){try{return sessionStorage.getItem('ssotAlert')||'inbox'}catch(e){return 'inbox'}})();
   function sw(){return '<div class="aswitch">Your alerts go to: <button data-a="inbox" class="'+(ALERT==='inbox'?'on':'')+'">Inbox</button><button data-a="teams" class="'+(ALERT==='teams'?'on':'')+'">Teams</button></div>';}
   function alertBox(body){return ALERT==='teams' ? win('Teams','#5b5fc7','Message to you',body) : win('Outlook','#0f6cbd','Heads-up to you',body);}
+  var BOOK='https://bookings.cloud.microsoft/bookwithme/user/89253a16aa1f4b7ebc536cc0baecd51a@ssotpartners.com.au/meetingtype/czhzhz_PEUGKh9G2pkkDdw2?bookingcode=911fa3b8-5ebc-4a12-8777-e39103b1816c&anonymous&ismsaljsauthenabled&ep=mlink';
   var OK='<span class="badge ok">&#10003; Uses what you already pay for</span>';
   var LIC='<span class="badge lic">Connecting some accounts and ERP systems needs a Power Automate Premium licence. We confirm the cost before you decide.</span>';
 
@@ -201,15 +220,16 @@
       '<div class="row"><span>Retyping quotes into invoices</span><b>2 hrs</b></div>'+
       '<div class="row"><span>Checking who has paid</span><b>1 hr</b></div>'+
       '<div class="row"><span>Chasing late payers</span><b>2 hrs</b></div></div></div>'+
+      '<label class="biz">Show this demo as<input id="biz" type="text" maxlength="40" autocomplete="off" placeholder="Their business name (optional)" value="'+(BIZNAME?esc(BIZNAME):'')+'"></label>'+
       '<p class="mt" style="color:var(--muted);font-size:.85rem;margin:0">Tap <b>Today</b> and <b>Connected</b> above to compare.</p>'},
 
     {edges:['e-outlook'], nodes:['outlook','hub'], kicker:'Step 1', title:'The customer says yes',
-     html:'<p>The customer replies to the quote email, the same way they do now. Power Automate spots the approval.</p>'+
-      win('Outlook','#0f6cbd','Inbox','<div class="mt">From: Jordan Lee</div><b>Re: Quote Q-218, kitchen reno</b><div style="margin-top:4px">Looks good, approved. Go ahead.<br>Thanks, Jordan</div>')+OK},
+     html:function(){return '<p>The customer replies to the quote email, the same way they do now. Power Automate spots the approval.</p>'+
+      win('Outlook','#0f6cbd','Inbox','<div class="mt">From: Jordan Lee &nbsp;To: '+BIZ()+'</div><b>Re: Quote Q-218, kitchen reno</b><div style="margin-top:4px">Looks good, approved. Go ahead.<br>Thanks, Jordan</div>')+OK}},
 
     {edges:['e-quotes','e-accounts'], nodes:['quotes','accounts','hub'], kicker:'Step 2', title:'The invoice makes itself',
-     html:'<p>The quote details flow straight into your accounts or ERP system as an invoice. No retyping, no typos.</p>'+
-      win('Accounts / ERP','#2f6f8f','New invoice','<div class="row"><span>INV-1042, Jordan Lee</span><span class="pill p-new">Created</span></div><div class="row"><span>Kitchen reno, as quoted Q-218</span><b>$3,850.00</b></div><div class="row"><span class="mt">Due in 14 days</span><span class="mt">incl. GST</span></div>')+LIC},
+     html:function(){return '<p>The quote details flow straight into your accounts or ERP system as an invoice. No retyping, no typos.</p>'+
+      win('Accounts / ERP','#2f6f8f','New invoice','<div class="mt">From: '+BIZ()+'</div><div class="row"><span>INV-1042, Jordan Lee</span><span class="pill p-new">Created</span></div><div class="row"><span>Kitchen reno, as quoted Q-218</span><b>$3,850.00</b></div><div class="row"><span class="mt">Due in 14 days</span><span class="mt">incl. GST</span></div>')+LIC}},
 
     {edges:['e-outlook','e-quotes','e-files'], nodes:['outlook','quotes','files','hub'], kicker:'Step 3', title:'Sent, filed and tracked',
      html:'<p>The invoice goes out from your own email address. A PDF copy is filed in the customer\'s SharePoint folder, and a line is added to the tracker so everyone sees the same thing.</p>'+
@@ -217,7 +237,7 @@
 
     {edges:['e-outlook'], nodes:['outlook','hub'], kicker:'Step 4', title:'A polite reminder, right on time',
      html:function(){return '<p>If it is not paid by the due date, a friendly reminder goes out. You get a short heads-up '+(ALERT==='teams'?'in Teams':'in your inbox')+', so nobody has to remember.</p>'+
-      win('Outlook','#0f6cbd','Sent automatically','<b>Friendly reminder: INV-1042</b><div style="margin-top:4px">Hi Jordan, just a quick reminder that invoice INV-1042 for $3,850.00 was due yesterday. The pay link is below. Thanks!</div>')+
+      win('Outlook','#0f6cbd','Sent automatically','<b>Friendly reminder: INV-1042</b><div style="margin-top:4px">Hi Jordan, just a quick reminder that invoice INV-1042 for $3,850.00 was due yesterday. The pay link is below.<br>Thanks, '+BIZ()+'</div>')+
       sw()+alertBox('<b>Overdue: INV-1042</b><div style="margin-top:4px">Jordan Lee is 1 day overdue. A friendly reminder has been sent.</div>')+OK}},
 
     {edges:['e-bank','e-accounts','e-quotes','e-outlook'], nodes:['bank','accounts','quotes','outlook','hub'], kicker:'Step 5', title:'Paid, and everyone knows',
@@ -226,9 +246,9 @@
       win('Excel tracker','#107c41','Invoices','<div class="row"><span>INV-1042 Jordan Lee</span><span class="pill p-paid">Paid</span></div>')+OK}},
 
     {edges:['e-dash','e-accounts','e-quotes'], nodes:['dash','accounts','quotes','hub'], kicker:'Step 6', title:'Who owes what, at a glance',
-     html:'<p>One screen for the whole picture, on your phone or laptop. No spreadsheet to build.</p>'+
-      win('Dashboard','#b25e09','Sample figures','<div class="kpis"><div class="kpi"><small>Owed to you</small><b>$18,420</b></div><div class="kpi red"><small>Overdue</small><b>$2,150</b></div><div class="kpi green"><small>Paid this month</small><b>$41,300</b></div><div class="kpi"><small>Days to get paid</small><b>12 <span style="font-size:.75rem;color:var(--muted);font-weight:400">was 19</span></b></div></div>'+
-      '<div class="bars"><i style="height:45%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:78%"></i><i style="height:92%"></i></div>')+OK},
+     html:function(){return '<p>One screen for the whole picture, on your phone or laptop. No spreadsheet to build.</p>'+
+      win(BIZ(),'#b25e09','Sample figures','<div class="kpis"><div class="kpi"><small>Owed to you</small><b>$18,420</b></div><div class="kpi red"><small>Overdue</small><b>$2,150</b></div><div class="kpi green"><small>Paid this month</small><b>$41,300</b></div><div class="kpi"><small>Days to get paid</small><b>12 <span style="font-size:.75rem;color:var(--muted);font-weight:400">was 19</span></b></div></div>'+
+      '<div class="bars"><i style="height:45%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:78%"></i><i style="height:92%"></i></div>')+OK}},
 
     {edges:['e-outlook','e-quotes','e-files','e-accounts','e-dash','e-bank'], nodes:['outlook','quotes','files','accounts','bank','dash','hub'], kicker:'What it is worth', title:'Your time back, in dollars',
      html:'<p>Move the sliders to match your business.</p><div class="calc">'+
@@ -236,7 +256,19 @@
       '<label>Cost of that time, per hour: <b id="rv">$45</b></label><input id="r" type="range" min="30" max="150" step="5" value="45">'+
       '<div class="big"><small>Time back each year</small><b id="out">$10,800</b><small id="hrs">240 hours</small></div></div>'+
       '<p style="margin:10px 0 6px">And the cash comes in sooner, because nobody forgets to chase.</p>'+OK+
-      '<p style="font-size:.8rem;color:var(--muted);margin:8px 0 0">Based on 48 working weeks. We use your real numbers before recommending anything.</p>'}
+      '<p style="font-size:.8rem;color:var(--muted);margin:8px 0 0">Based on 48 working weeks. We use your real numbers before recommending anything.</p>'},
+
+    {edges:['e-outlook','e-quotes','e-files','e-accounts','e-dash','e-bank'], nodes:['outlook','quotes','files','accounts','bank','dash','hub'], kicker:'What happens next', title:'Easy to start, easy to stop',
+     html:function(){return '<div class="worth">Worth about <b>'+money(VALUE)+' a year</b> to '+(BIZNAME?esc(BIZNAME):'your business')+'</div>'+
+      '<ol class="next">'+
+      '<li><b>Free 30-minute review.</b> We look at how you get paid today. No cost, no obligation.</li>'+
+      '<li><b>A fixed price for one fix.</b> You know the full cost before anything starts. Any extra licence is flagged up front.</li>'+
+      '<li><b>Pay in two halves.</b> Half to start, half when it is working the way you saw today.</li>'+
+      '<li><b>No lock-in.</b> Support is month to month. Keep it because it works.</li></ol>'+
+      '<div class="safe"><b>Your data stays yours.</b> Everything stays in your own Microsoft 365 and accounts system. Official connections only, and you can switch it off any time.</div>'+
+      '<a class="bookbtn" href="'+BOOK+'" target="_blank" rel="noopener">Book the free review</a>'+
+      '<button class="sharebtn" id="share" type="button">Share this demo with your partner or office</button>'+
+      '<div class="shared" id="shared"></div>'}}
   ];
 
   var i=0, host=document.getElementById('stepHost'), dots=document.getElementById('dots');
@@ -259,13 +291,22 @@
     document.querySelectorAll('.edge').forEach(function(e){e.classList.toggle('on',s.edges.indexOf(e.id)>-1)});
     document.querySelectorAll('#nodes .node').forEach(function(e){e.classList.toggle('on',s.nodes.indexOf(e.getAttribute('data-k'))>-1)});
     host.innerHTML='<div class="step"'+(keep?' style="animation:none"':'')+'><div class="kicker">'+s.kicker+'</div><h2>'+s.title+'</h2>'+(typeof s.html==='function'?s.html():s.html)+'</div>';
+    var bz=document.getElementById('biz');
+    if(bz){bz.oninput=function(){BIZNAME=bz.value.trim(); try{sessionStorage.setItem('ssotBiz',BIZNAME)}catch(x){}};}
+    var sh=document.getElementById('share');
+    if(sh){sh.onclick=function(){
+      var url='https://ssotpartners.com.au/show/paid-365/', text='Have a look at this: getting paid faster using the Microsoft 365 we already have.';
+      if(navigator.share){navigator.share({title:'Get paid faster',text:text,url:url}).catch(function(){});}
+      else {var sms=function(){location.href='sms:?&body='+encodeURIComponent(text+' '+url)};
+        if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){document.getElementById('shared').textContent='Link copied. Paste it into a text or email.'},sms);} else sms();}
+    };}
     [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});
     document.getElementById('back').disabled=(i===0);
     document.getElementById('next').textContent = i===STEPS.length-1 ? 'Start again' : (i===0?'Show me how':'Next');
-    var h=document.getElementById('h');
+    var h=document.getElementById('h'); if(h&&window._hv){h.value=window._hv; document.getElementById('r').value=window._rv;}
     if(h){var r=document.getElementById('r');
-      var calc=function(){var hv=+h.value, rv=+r.value; document.getElementById('hv').textContent=hv; document.getElementById('rv').textContent=money(rv);
-        document.getElementById('out').textContent=money(hv*rv*48); document.getElementById('hrs').textContent=(hv*48)+' hours';};
+      var calc=function(){var hv=+h.value, rv=+r.value; window._hv=hv; window._rv=rv; document.getElementById('hv').textContent=hv; document.getElementById('rv').textContent=money(rv);
+        VALUE=hv*rv*48; document.getElementById('out').textContent=money(VALUE); document.getElementById('hrs').textContent=(hv*48)+' hours';};
       h.oninput=calc; r.oninput=calc; calc();}
     if(!keep) window.scrollTo({top:0,behavior:'smooth'});
   }
