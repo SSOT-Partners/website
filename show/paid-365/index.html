@@ -60,6 +60,9 @@
   .badge.ok{background:#e8f4ec;color:var(--green)}
   .badge.lic{background:#fff2e9;color:#a64208}
 
+  .aswitch{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin:2px 0 6px}
+  .aswitch button{border:1px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:20px}
+  .aswitch button.on{background:var(--petrol);border-color:var(--petrol);color:#fff}
   /* app mock windows */
   .win{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:4px 0 8px;font-size:.84rem}
   .win .hd{color:#fff;font-weight:700;font-size:.76rem;padding:5px 10px;display:flex;justify-content:space-between}
@@ -178,12 +181,16 @@
   });
 
   var map=document.getElementById('map'), info=document.getElementById('info');
+  function NODES_SUB(){var t=document.querySelector('#n-outlook text.sub'); if(t) t.textContent = ALERT==='teams' ? 'Email, Teams alerts' : 'Email & alerts';}
   map.addEventListener('click',function(ev){
     var t=ev.target.closest('.node'); if(!t) return;
     info.innerHTML=INFO[t.getAttribute('data-k')]||'';
   });
 
   function win(app,colour,title,body){return '<div class="win"><div class="hd" style="background:'+colour+'"><span>'+app+'</span><span>'+(title||'')+'</span></div><div class="bd">'+body+'</div></div>';}
+  var ALERT = (function(){try{return sessionStorage.getItem('ssotAlert')||'inbox'}catch(e){return 'inbox'}})();
+  function sw(){return '<div class="aswitch">Your alerts go to: <button data-a="inbox" class="'+(ALERT==='inbox'?'on':'')+'">Inbox</button><button data-a="teams" class="'+(ALERT==='teams'?'on':'')+'">Teams</button></div>';}
+  function alertBox(body){return ALERT==='teams' ? win('Teams','#5b5fc7','Message to you',body) : win('Outlook','#0f6cbd','Heads-up to you',body);}
   var OK='<span class="badge ok">&#10003; Uses what you already pay for</span>';
   var LIC='<span class="badge lic">Connecting some accounts and ERP systems needs a Power Automate Premium licence. We confirm the cost before you decide.</span>';
 
@@ -209,14 +216,14 @@
       win('Excel tracker','#107c41','Invoices','<div class="row"><span>INV-1042 Jordan Lee</span><span class="pill p-due">Sent</span></div><div class="row"><span>INV-1039 Patel Builders</span><span class="pill p-paid">Paid</span></div><div class="row"><span>INV-1036 M. Nguyen</span><span class="pill p-over">Overdue</span></div>')+OK},
 
     {edges:['e-outlook'], nodes:['outlook','hub'], kicker:'Step 4', title:'A polite reminder, right on time',
-     html:'<p>If it is not paid by the due date, a friendly reminder goes out. You get a short heads-up in your inbox, so nobody has to remember.</p>'+
+     html:function(){return '<p>If it is not paid by the due date, a friendly reminder goes out. You get a short heads-up '+(ALERT==='teams'?'in Teams':'in your inbox')+', so nobody has to remember.</p>'+
       win('Outlook','#0f6cbd','Sent automatically','<b>Friendly reminder: INV-1042</b><div style="margin-top:4px">Hi Jordan, just a quick reminder that invoice INV-1042 for $3,850.00 was due yesterday. The pay link is below. Thanks!</div>')+
-      win('Outlook','#0f6cbd','Heads-up to you','<b>Overdue: INV-1042</b><div style="margin-top:4px">Jordan Lee is 1 day overdue. A friendly reminder has been sent.</div>')+OK},
+      sw()+alertBox('<b>Overdue: INV-1042</b><div style="margin-top:4px">Jordan Lee is 1 day overdue. A friendly reminder has been sent.</div>')+OK}},
 
     {edges:['e-bank','e-accounts','e-quotes','e-outlook'], nodes:['bank','accounts','quotes','outlook','hub'], kicker:'Step 5', title:'Paid, and everyone knows',
-     html:'<p>Your bank feed marks the invoice paid, the tracker updates itself, and reminders stop.</p>'+
-      win('Outlook','#0f6cbd','Heads-up to you','<span style="color:var(--green);font-weight:800">&#10003;</span> Jordan Lee paid INV-1042, $3,850.00.')+
-      win('Excel tracker','#107c41','Invoices','<div class="row"><span>INV-1042 Jordan Lee</span><span class="pill p-paid">Paid</span></div>')+OK},
+     html:function(){return '<p>Your bank feed marks the invoice paid, the tracker updates itself, and reminders stop.</p>'+
+      sw()+alertBox('<span style="color:var(--green);font-weight:800">&#10003;</span> Jordan Lee paid INV-1042, $3,850.00.')+
+      win('Excel tracker','#107c41','Invoices','<div class="row"><span>INV-1042 Jordan Lee</span><span class="pill p-paid">Paid</span></div>')+OK}},
 
     {edges:['e-dash','e-accounts','e-quotes'], nodes:['dash','accounts','quotes','hub'], kicker:'Step 6', title:'Who owes what, at a glance',
      html:'<p>One screen for the whole picture, on your phone or laptop. No spreadsheet to build.</p>'+
@@ -246,12 +253,12 @@
   document.getElementById('mAfter').onclick=function(){forced='after';setMode('after')};
 
   function money(v){return '$'+v.toLocaleString('en-AU')}
-  function show(n){
+  function show(n,keep){
     i=Math.max(0,Math.min(STEPS.length-1,n)); var s=STEPS[i];
     forced=null; setMode(s.mode||'after');
     document.querySelectorAll('.edge').forEach(function(e){e.classList.toggle('on',s.edges.indexOf(e.id)>-1)});
     document.querySelectorAll('#nodes .node').forEach(function(e){e.classList.toggle('on',s.nodes.indexOf(e.getAttribute('data-k'))>-1)});
-    host.innerHTML='<div class="step"><div class="kicker">'+s.kicker+'</div><h2>'+s.title+'</h2>'+s.html+'</div>';
+    host.innerHTML='<div class="step"'+(keep?' style="animation:none"':'')+'><div class="kicker">'+s.kicker+'</div><h2>'+s.title+'</h2>'+(typeof s.html==='function'?s.html():s.html)+'</div>';
     [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});
     document.getElementById('back').disabled=(i===0);
     document.getElementById('next').textContent = i===STEPS.length-1 ? 'Start again' : (i===0?'Show me how':'Next');
@@ -260,14 +267,17 @@
       var calc=function(){var hv=+h.value, rv=+r.value; document.getElementById('hv').textContent=hv; document.getElementById('rv').textContent=money(rv);
         document.getElementById('out').textContent=money(hv*rv*48); document.getElementById('hrs').textContent=(hv*48)+' hours';};
       h.oninput=calc; r.oninput=calc; calc();}
-    window.scrollTo({top:0,behavior:'smooth'});
+    if(!keep) window.scrollTo({top:0,behavior:'smooth'});
   }
+  host.addEventListener('click',function(e){var b=e.target.closest('.aswitch button'); if(!b) return;
+    ALERT=b.getAttribute('data-a'); try{sessionStorage.setItem('ssotAlert',ALERT)}catch(x){}
+    NODES_SUB(); show(i,true);});
   document.getElementById('next').onclick=function(){show(i===STEPS.length-1?0:i+1)};
   document.getElementById('back').onclick=function(){show(i-1)};
   var sx=null;
   host.addEventListener('touchstart',function(e){sx=(e.target.tagName==='INPUT')?null:e.touches[0].clientX},{passive:true});
   host.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(i+(dx<0?1:-1));sx=null});
-  show(0);
+  NODES_SUB(); show(0);
   if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})}
 })();
 </script>
