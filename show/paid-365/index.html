@@ -172,7 +172,7 @@
     {k:'dash',    x:284, y:202, name:'Dashboard', sub:'Who owes what',    c:'#b25e09'}
   ];
   var INFO = {
-    outlook:'<b>Outlook.</b> Quotes go out and approvals come back by email, just like today. Your alerts arrive here too. Use Teams? They can go there instead.',
+    outlook:'<b>Outlook.</b> Quotes go out by email with an Approve button, and approvals come straight back. Your alerts arrive here too. Use Teams? They can go there instead.',
     quotes:'<b>Excel on SharePoint.</b> Your quotes and one simple tracker that everyone sees.',
     files:'<b>OneDrive and SharePoint.</b> Quote and invoice PDFs are filed in the right customer folder for you. No hunting for documents.',
     accounts:'<b>Your accounts or ERP system.</b> Xero, MYOB, Business Central and others. Invoices are created here for you, and your accountant sees the same numbers.',
@@ -224,8 +224,8 @@
       '<p class="mt" style="color:var(--muted);font-size:.85rem;margin:0">Tap <b>Today</b> and <b>Connected</b> above to compare.</p>'},
 
     {edges:['e-outlook'], nodes:['outlook','hub'], kicker:'Step 1', title:'The customer says yes',
-     html:function(){return '<p>The customer replies to the quote email, the same way they do now. Power Automate spots the approval.</p>'+
-      win('Outlook','#0f6cbd','Inbox','<div class="mt">From: Jordan Lee &nbsp;To: '+BIZ()+'</div><b>Re: Quote Q-218, kitchen reno</b><div style="margin-top:4px">Looks good, approved. Go ahead.<br>Thanks, Jordan</div>')+OK}},
+     html:function(){return '<p>The quote email has an <b>Approve quote</b> button. The customer taps it, and Power Automate takes it from there. No forms, no logins.</p>'+
+      win('Outlook','#0f6cbd','Customer sees','<div class="mt">From: '+BIZ()+' &nbsp;To: Jordan Lee</div><b>Quote Q-218, kitchen reno: $3,850.00</b><div style="margin-top:6px"><span class="pill p-paid" style="font-size:.8rem;padding:5px 12px">Approve quote</span></div><div class="mt" style="margin-top:6px">Questions? Just reply to this email.</div>')+OK+'<p style="font-size:.85rem;color:var(--muted);margin:6px 0 0"><b>Optional upgrade:</b> already have Microsoft Copilot? It can also read plain replies like "looks good, go ahead".</p>'}},
 
     {edges:['e-quotes','e-accounts'], nodes:['quotes','accounts','hub'], kicker:'Step 2', title:'The invoice makes itself',
      html:function(){return '<p>The quote details flow straight into your accounts or ERP system as an invoice. No retyping, no typos.</p>'+

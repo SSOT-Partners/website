@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get paid faster, Google Workspace | SSOT Partners</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#083d5c">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  :root{--petrol:#083d5c;--orange:#f05a0a;--ink:#1d2b36;--muted:#4a5a66;--bg:#f4f6f8;--line:#dde3e8;--sky:#6ea4c8;--red:#d64541;--green:#1f8a4c;
+        --outlook:#0f6cbd;--excel:#107c41;--files:#0364b8;--acct:#2f6f8f;--bank:#56657a;--dash:#b25e09}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+  .top{background:var(--petrol);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+  .top a{color:#cfe3f0;text-decoration:none;font-size:1.4rem;line-height:1;padding:2px 6px 4px 0}
+  .top .t{flex:1}
+  .top b{display:block;font-size:1.02rem}
+  .top small{color:#cfe3f0;font-size:.78rem}
+  .top img{height:26px;width:auto}
+  .wrap{max-width:520px;margin:0 auto;padding:10px 12px 130px}
+
+  /* diagram */
+  .dia{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(8,61,92,.08);padding:8px 8px 6px;position:relative}
+  .mode{display:flex;justify-content:center;gap:4px;margin:2px 0 4px}
+  .mode button{border:0;background:#eef1f3;color:var(--muted);font:inherit;font-size:.8rem;font-weight:700;padding:5px 14px;border-radius:20px}
+  .mode button.on{background:var(--petrol);color:#fff}
+  svg.map{display:block;width:100%;height:auto;max-height:34vh;margin:0 auto}
+  .edge{stroke:#cfd8de;stroke-width:2.5;fill:none;transition:stroke .3s}
+  .after .edge{stroke:var(--sky);opacity:.75}
+  .before .edge{stroke:#c3ccd3;stroke-dasharray:4 5}
+  .edge.on{stroke:var(--orange)!important;opacity:1!important;stroke-width:3.5;stroke-dasharray:7 6!important;animation:flow .9s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-13}}
+  .node rect{fill:#fff;stroke:var(--line);stroke-width:1.5;transition:stroke .3s,transform .3s}
+  .node .bar{stroke:none}
+  .node text{font-size:11px;font-weight:700;fill:var(--ink)}
+  .node text.sub{font-size:8.5px;font-weight:400;fill:var(--muted)}
+  .node.on rect.box{stroke:var(--orange);stroke-width:2.5}
+  .node{cursor:pointer}
+  .hub circle.ring{fill:var(--petrol)}
+  .hub text{fill:#fff;font-size:8.5px;font-weight:700}
+  .before .hub,.after .you{display:none}
+  .you circle{fill:#eef1f3;stroke:#c3ccd3;stroke-width:1.5}
+  .you text{font-size:9px;font-weight:700;fill:var(--muted)}
+  .warn{display:none}
+  .before .warn{display:block}
+  .warn circle{fill:var(--red)}
+  .warn text{fill:#fff;font-size:9px;font-weight:800}
+  .info{min-height:34px;font-size:.85rem;color:var(--muted);text-align:center;padding:2px 8px 4px}
+  .info b{color:var(--petrol)}
+
+  /* step card */
+  .step{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(8,61,92,.08);margin-top:10px;padding:14px 14px 16px;animation:pop .35s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:800}
+  .step h2{color:var(--petrol);font-size:1.25rem;line-height:1.2;margin:3px 0 6px}
+  .step p{margin:0 0 10px;color:var(--ink)}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;border-radius:20px;padding:4px 10px;margin-top:4px}
+  .badge.ok{background:#e8f4ec;color:var(--green)}
+  .badge.lic{background:#fff2e9;color:#a64208}
+
+  .aswitch{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin:2px 0 6px}
+  .aswitch button{border:1px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:20px}
+  .aswitch button.on{background:var(--petrol);border-color:var(--petrol);color:#fff}
+  .biz{display:block;font-size:.8rem;font-weight:700;color:var(--petrol);margin:10px 0 8px}
+  .biz input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink)}
+  .biz input:focus{outline:none;border-color:var(--orange)}
+  .win .hd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .worth{background:#e8f4ec;color:var(--green);border-radius:10px;padding:10px 12px;font-size:.92rem;margin-bottom:6px}
+  .worth b{color:var(--green)}
+  ol.next{margin:8px 0 10px;padding-left:22px}
+  ol.next li{margin:0 0 8px;font-size:.92rem}
+  ol.next li b{color:var(--petrol)}
+  .safe{background:#eef4f8;border-left:4px solid var(--sky);border-radius:8px;padding:10px 12px;font-size:.86rem;color:var(--ink);margin-bottom:12px}
+  .safe b{color:var(--petrol)}
+  .bookbtn{display:block;text-align:center;background:var(--petrol);color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px}
+  .sharebtn{display:block;width:100%;margin-top:8px;background:#fff;border:1.5px solid var(--line);color:var(--petrol);font:inherit;font-weight:700;font-size:.92rem;padding:12px;border-radius:12px}
+  .shared{font-size:.82rem;color:var(--green);text-align:center;min-height:1em;margin-top:6px}
+  /* app mock windows */
+  .win{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:4px 0 8px;font-size:.84rem}
+  .win .hd{color:#fff;font-weight:700;font-size:.76rem;padding:5px 10px;display:flex;justify-content:space-between}
+  .win .bd{padding:9px 10px;background:#fcfdfd}
+  .win .bd .mt{color:var(--muted);font-size:.76rem}
+  .row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #eef1f3}
+  .row:last-child{border-bottom:0}
+  .pill{font-size:.7rem;font-weight:800;border-radius:12px;padding:2px 8px;white-space:nowrap}
+  .p-due{background:#eef1f3;color:var(--muted)}.p-over{background:#fde8e7;color:var(--red)}.p-paid{background:#e8f4ec;color:var(--green)}.p-new{background:#fff2e9;color:#a64208}
+  .pains .row b{color:var(--red)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+  .kpi small{display:block;color:var(--muted);font-size:.72rem}
+  .kpi b{font-size:1.15rem;color:var(--petrol)}
+  .kpi.red b{color:var(--red)}.kpi.green b{color:var(--green)}
+  .bars{display:flex;align-items:flex-end;gap:5px;height:54px;margin-top:8px}
+  .bars i{flex:1;background:var(--sky);border-radius:3px 3px 0 0;opacity:.8}
+  .bars i:last-child{background:var(--orange);opacity:1}
+
+  /* calculator */
+  .calc label{display:block;font-size:.85rem;color:var(--muted);margin-top:8px}
+  .calc label b{color:var(--ink)}
+  .calc input[type=range]{width:100%;accent-color:var(--orange)}
+  .big{background:var(--petrol);color:#fff;border-radius:12px;padding:12px;text-align:center;margin-top:10px}
+  .big small{display:block;color:#cfe3f0;font-size:.8rem}
+  .big b{font-size:2rem;line-height:1.1}
+
+  /* nav */
+  .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(244,246,248,.96);border-top:1px solid var(--line);padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .nav .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .nav button{border:0;font:inherit;font-weight:800;border-radius:12px;padding:14px 0}
+  #back{flex:0 0 30%;background:#fff;color:var(--petrol);box-shadow:0 1px 4px rgba(8,61,92,.12)}
+  #next{flex:1;background:var(--orange);color:#fff;box-shadow:0 4px 14px rgba(240,90,10,.3)}
+  #back:disabled{opacity:.35}
+  .dots{display:flex;justify-content:center;gap:5px;margin-bottom:8px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:#cfd8de}
+  .dots i.on{background:var(--orange);width:18px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="../" aria-label="Back to menu">&lsaquo;</a>
+  <div class="t"><b>Get paid faster</b><small>Using Google Workspace</small></div>
+  <img src="../../ssot-logo-reversed-compact.svg" alt="SSOT Partners">
+</div>
+
+<div class="wrap">
+  <div class="dia" id="dia">
+    <div class="mode"><button id="mBefore">Today</button><button id="mAfter" class="on">Connected</button></div>
+    <svg class="map after" id="map" viewBox="0 0 340 236" role="img" aria-label="How your systems connect">
+      <g id="edges">
+        <path class="edge" id="e-outlook"  d="M106 34 C140 34 140 118 150 118"/>
+        <path class="edge" id="e-quotes"   d="M106 118 L144 118"/>
+        <path class="edge" id="e-files"    d="M106 202 C140 202 140 118 150 118"/>
+        <path class="edge" id="e-accounts" d="M234 34 C200 34 200 118 190 118"/>
+        <path class="edge" id="e-dash"     d="M234 202 C200 202 200 118 190 118"/>
+        <path class="edge" id="e-bank"     d="M284 101 L284 51"/>
+      </g>
+      <g class="hub node" data-k="hub">
+        <circle class="ring" cx="170" cy="118" r="30"/>
+        <circle cx="170" cy="104" r="5" fill="#f05a0a"/>
+        <text x="170" y="122" text-anchor="middle">Apps</text>
+        <text x="170" y="132" text-anchor="middle">Script</text>
+      </g>
+      <g class="you node" data-k="you">
+        <circle cx="170" cy="118" r="30"/>
+        <circle cx="170" cy="108" r="7" fill="#c3ccd3" stroke="none"/>
+        <path d="M157 130 q13 -14 26 0" fill="#c3ccd3" stroke="none"/>
+        <text x="170" y="160" text-anchor="middle">You, retyping</text>
+        <text x="170" y="171" text-anchor="middle">and chasing</text>
+      </g>
+      <g id="nodes"></g>
+    </svg>
+    <div class="info" id="info">Tap any box to see what it does.</div>
+  </div>
+
+  <div id="stepHost"></div>
+</div>
+
+<div class="nav"><div class="in" style="flex-direction:column;align-items:stretch;gap:0">
+  <div class="dots" id="dots"></div>
+  <div style="display:flex;gap:10px"><button id="back">Back</button><button id="next">Next</button></div>
+</div></div>
+
+<script>
+(function(){
+  var NODES = [
+    {k:'outlook', x:56,  y:34,  name:'Gmail',   sub:'Email & alerts',            c:'#c5221f'},
+    {k:'quotes',  x:56,  y:118, name:'Google Sheets',     sub:'Quotes & tracker', c:'#188038'},
+    {k:'files',   x:56,  y:202, name:'Google Drive', sub:'Quote & invoice files', c:'#0364b8'},
+    {k:'accounts',x:284, y:34,  name:'Accounts / ERP', sub:'Xero, MYOB & more', c:'#2f6f8f'},
+    {k:'bank',    x:284, y:118, name:'Bank feed', sub:'Payments in',      c:'#56657a'},
+    {k:'dash',    x:284, y:202, name:'Dashboard', sub:'Who owes what',    c:'#b25e09'}
+  ];
+  var INFO = {
+    outlook:'<b>Gmail.</b> Quotes go out by email with an Approve button, and approvals come straight back. Your alerts arrive here too. Use Google Chat? They can go there instead.',
+    quotes:'<b>Google Sheets.</b> Your quotes and one simple tracker that everyone sees.',
+    files:'<b>Google Drive.</b> Quote and invoice PDFs are filed in the right customer folder for you. No hunting for documents.',
+    accounts:'<b>Your accounts or ERP system.</b> Xero, MYOB, Business Central and others. Invoices are created here for you, and your accountant sees the same numbers.',
+    bank:'<b>Bank feed.</b> Already tells your accounts what has been paid. We just use it.',
+    dash:'<b>Dashboard.</b> One screen: what is owed, what is overdue, what has come in. Built in Looker Studio, free from Google.',
+    hub:'<b>Apps Script</b> joins the dots. It comes with Google Workspace at no extra cost.',
+    you:'<b>Right now, you are the connection.</b> Every handover means retyping, checking or chasing.'
+  };
+  var WARN = {outlook:'!', quotes:'!', accounts:'!', bank:'!'};
+
+  var ns='http://www.w3.org/2000/svg', g=document.getElementById('nodes');
+  NODES.forEach(function(n){
+    var e=document.createElementNS(ns,'g'); e.setAttribute('class','node'); e.setAttribute('data-k',n.k); e.id='n-'+n.k;
+    e.innerHTML='<rect class="box" x="'+(n.x-50)+'" y="'+(n.y-17)+'" width="100" height="34" rx="7"/>'+
+      '<rect class="bar" x="'+(n.x-50)+'" y="'+(n.y-17)+'" width="5" height="34" rx="2" fill="'+n.c+'"/>'+
+      '<text x="'+(n.x-39)+'" y="'+(n.y-2)+'">'+n.name+'</text>'+
+      '<text class="sub" x="'+(n.x-39)+'" y="'+(n.y+10)+'">'+n.sub+'</text>'+
+      (WARN[n.k]?'<g class="warn"><circle cx="'+(n.x+46)+'" cy="'+(n.y-19)+'" r="7"/><text x="'+(n.x+46)+'" y="'+(n.y-16)+'" text-anchor="middle">!</text></g>':'');
+    g.appendChild(e);
+  });
+
+  var map=document.getElementById('map'), info=document.getElementById('info');
+  function NODES_SUB(){var t=document.querySelector('#n-outlook text.sub'); if(t) t.textContent = ALERT==='teams' ? 'Email, Chat alerts' : 'Email & alerts';}
+  map.addEventListener('click',function(ev){
+    var t=ev.target.closest('.node'); if(!t) return;
+    info.innerHTML=INFO[t.getAttribute('data-k')]||'';
+  });
+
+  function win(app,colour,title,body){return '<div class="win"><div class="hd" style="background:'+colour+'"><span>'+app+'</span><span>'+(title||'')+'</span></div><div class="bd">'+body+'</div></div>';}
+  var BIZNAME = (function(){try{return sessionStorage.getItem('ssotBiz')||''}catch(e){return ''}})();
+  var VALUE = 10800;
+  function esc(t){return t.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function BIZ(){return BIZNAME ? esc(BIZNAME) : 'Your business'}
+  var ALERT = (function(){try{return sessionStorage.getItem('ssotAlert')||'inbox'}catch(e){return 'inbox'}})();
+  function sw(){return '<div class="aswitch">Your alerts go to: <button data-a="inbox" class="'+(ALERT==='inbox'?'on':'')+'">Inbox</button><button data-a="teams" class="'+(ALERT==='teams'?'on':'')+'">Google Chat</button></div>';}
+  function alertBox(body){return ALERT==='teams' ? win('Google Chat','#00832d','Message to you',body) : win('Gmail','#c5221f','Heads-up to you',body);}
+  var BOOK='https://bookings.cloud.microsoft/bookwithme/user/89253a16aa1f4b7ebc536cc0baecd51a@ssotpartners.com.au/meetingtype/czhzhz_PEUGKh9G2pkkDdw2?bookingcode=911fa3b8-5ebc-4a12-8777-e39103b1816c&anonymous&ismsaljsauthenabled&ep=mlink';
+  var OK='<span class="badge ok">&#10003; Uses what you already pay for</span>';
+  var LIC='<span class="badge lic">Connecting your accounts system uses its own official connection. A few systems charge for this; we confirm the cost before you decide.</span>';
+
+  var STEPS = [
+    {mode:'before', edges:[], nodes:[], kicker:'Today', title:'Getting paid takes too much handling',
+     html:'<p>A quote is approved, then someone retypes it as an invoice, checks the bank, and chases late payers by phone at night.</p>'+
+      '<div class="win pains"><div class="hd" style="background:#56657a"><span>Where the week goes</span><span>Sample</span></div><div class="bd">'+
+      '<div class="row"><span>Retyping quotes into invoices</span><b>2 hrs</b></div>'+
+      '<div class="row"><span>Checking who has paid</span><b>1 hr</b></div>'+
+      '<div class="row"><span>Chasing late payers</span><b>2 hrs</b></div></div></div>'+
+      '<label class="biz">Show this demo as<input id="biz" type="text" maxlength="40" autocomplete="off" placeholder="Their business name (optional)" value="'+(BIZNAME?esc(BIZNAME):'')+'"></label>'+
+      '<p class="mt" style="color:var(--muted);font-size:.85rem;margin:0">Tap <b>Today</b> and <b>Connected</b> above to compare.</p>'},
+
+    {edges:['e-outlook'], nodes:['outlook','hub'], kicker:'Step 1', title:'The customer says yes',
+     html:function(){return '<p>The quote email has an <b>Approve quote</b> button. The customer taps it, and Apps Script takes it from there. No forms, no logins.</p>'+
+      win('Gmail','#c5221f','Customer sees','<div class="mt">From: '+BIZ()+' &nbsp;To: Jordan Lee</div><b>Quote Q-218, kitchen reno: $3,850.00</b><div style="margin-top:6px"><span class="pill p-paid" style="font-size:.8rem;padding:5px 12px">Approve quote</span></div><div class="mt" style="margin-top:6px">Questions? Just reply to this email.</div>')+OK+'<p style="font-size:.85rem;color:var(--muted);margin:6px 0 0"><b>Optional upgrade:</b> already have Gemini? It can also read plain replies like "looks good, go ahead".</p>'}},
+
+    {edges:['e-quotes','e-accounts'], nodes:['quotes','accounts','hub'], kicker:'Step 2', title:'The invoice makes itself',
+     html:function(){return '<p>The quote details flow straight into your accounts or ERP system as an invoice. No retyping, no typos.</p>'+
+      win('Accounts / ERP','#2f6f8f','New invoice','<div class="mt">From: '+BIZ()+'</div><div class="row"><span>INV-1042, Jordan Lee</span><span class="pill p-new">Created</span></div><div class="row"><span>Kitchen reno, as quoted Q-218</span><b>$3,850.00</b></div><div class="row"><span class="mt">Due in 14 days</span><span class="mt">incl. GST</span></div>')+LIC}},
+
+    {edges:['e-outlook','e-quotes','e-files'], nodes:['outlook','quotes','files','hub'], kicker:'Step 3', title:'Sent, filed and tracked',
+     html:'<p>The invoice goes out from your own email address. A PDF copy is filed in the customer\'s Google Drive folder, and a line is added to the tracker so everyone sees the same thing.</p>'+
+      win('Google Sheets','#188038','Invoices','<div class="row"><span>INV-1042 Jordan Lee</span><span class="pill p-due">Sent</span></div><div class="row"><span>INV-1039 Patel Builders</span><span class="pill p-paid">Paid</span></div><div class="row"><span>INV-1036 M. Nguyen</span><span class="pill p-over">Overdue</span></div>')+OK},
+
+    {edges:['e-outlook'], nodes:['outlook','hub'], kicker:'Step 4', title:'A polite reminder, right on time',
+     html:function(){return '<p>If it is not paid by the due date, a friendly reminder goes out. You get a short heads-up '+(ALERT==='teams'?'in Google Chat':'in your inbox')+', so nobody has to remember.</p>'+
+      win('Gmail','#c5221f','Sent automatically','<b>Friendly reminder: INV-1042</b><div style="margin-top:4px">Hi Jordan, just a quick reminder that invoice INV-1042 for $3,850.00 was due yesterday. The pay link is below.<br>Thanks, '+BIZ()+'</div>')+
+      sw()+alertBox('<b>Overdue: INV-1042</b><div style="margin-top:4px">Jordan Lee is 1 day overdue. A friendly reminder has been sent.</div>')+OK}},
+
+    {edges:['e-bank','e-accounts','e-quotes','e-outlook'], nodes:['bank','accounts','quotes','outlook','hub'], kicker:'Step 5', title:'Paid, and everyone knows',
+     html:function(){return '<p>Your bank feed marks the invoice paid, the tracker updates itself, and reminders stop.</p>'+
+      sw()+alertBox('<span style="color:var(--green);font-weight:800">&#10003;</span> Jordan Lee paid INV-1042, $3,850.00.')+
+      win('Google Sheets','#188038','Invoices','<div class="row"><span>INV-1042 Jordan Lee</span><span class="pill p-paid">Paid</span></div>')+OK}},
+
+    {edges:['e-dash','e-accounts','e-quotes'], nodes:['dash','accounts','quotes','hub'], kicker:'Step 6', title:'Who owes what, at a glance',
+     html:function(){return '<p>One screen for the whole picture, on your phone or laptop. No spreadsheet to build.</p>'+
+      win(BIZ(),'#b25e09','Sample figures','<div class="kpis"><div class="kpi"><small>Owed to you</small><b>$18,420</b></div><div class="kpi red"><small>Overdue</small><b>$2,150</b></div><div class="kpi green"><small>Paid this month</small><b>$41,300</b></div><div class="kpi"><small>Days to get paid</small><b>12 <span style="font-size:.75rem;color:var(--muted);font-weight:400">was 19</span></b></div></div>'+
+      '<div class="bars"><i style="height:45%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:78%"></i><i style="height:92%"></i></div>')+OK}},
+
+    {edges:['e-outlook','e-quotes','e-files','e-accounts','e-dash','e-bank'], nodes:['outlook','quotes','files','accounts','bank','dash','hub'], kicker:'What it is worth', title:'Your time back, in dollars',
+     html:'<p>Move the sliders to match your business.</p><div class="calc">'+
+      '<label>Hours a week on invoices and chasing: <b id="hv">5</b></label><input id="h" type="range" min="1" max="20" value="5">'+
+      '<label>Cost of that time, per hour: <b id="rv">$45</b></label><input id="r" type="range" min="30" max="150" step="5" value="45">'+
+      '<div class="big"><small>Time back each year</small><b id="out">$10,800</b><small id="hrs">240 hours</small></div></div>'+
+      '<p style="margin:10px 0 6px">And the cash comes in sooner, because nobody forgets to chase.</p>'+OK+
+      '<p style="font-size:.8rem;color:var(--muted);margin:8px 0 0">Based on 48 working weeks. We use your real numbers before recommending anything.</p>'},
+
+    {edges:['e-outlook','e-quotes','e-files','e-accounts','e-dash','e-bank'], nodes:['outlook','quotes','files','accounts','bank','dash','hub'], kicker:'What happens next', title:'Easy to start, easy to stop',
+     html:function(){return '<div class="worth">Worth about <b>'+money(VALUE)+' a year</b> to '+(BIZNAME?esc(BIZNAME):'your business')+'</div>'+
+      '<ol class="next">'+
+      '<li><b>Free 30-minute review.</b> We look at how you get paid today. No cost, no obligation.</li>'+
+      '<li><b>A fixed price for one fix.</b> You know the full cost before anything starts. Any extra licence is flagged up front.</li>'+
+      '<li><b>Pay in two halves.</b> Half to start, half when it is working the way you saw today.</li>'+
+      '<li><b>No lock-in.</b> Support is month to month. Keep it because it works.</li></ol>'+
+      '<div class="safe"><b>Your data stays yours.</b> Everything stays in your own Google Workspace and accounts system. Official connections only, and you can switch it off any time.</div>'+
+      '<a class="bookbtn" href="'+BOOK+'" target="_blank" rel="noopener">Book the free review</a>'+
+      '<button class="sharebtn" id="share" type="button">Share this demo with your partner or office</button>'+
+      '<div class="shared" id="shared"></div>'}}
+  ];
+
+  var i=0, host=document.getElementById('stepHost'), dots=document.getElementById('dots');
+  STEPS.forEach(function(){dots.appendChild(document.createElement('i'))});
+  var forced=null;
+
+  function setMode(m){
+    map.classList.toggle('before',m==='before'); map.classList.toggle('after',m!=='before');
+    document.getElementById('mBefore').classList.toggle('on',m==='before');
+    document.getElementById('mAfter').classList.toggle('on',m!=='before');
+    info.innerHTML = m==='before' ? INFO.you : 'Tap any box to see what it does.';
+  }
+  document.getElementById('mBefore').onclick=function(){forced='before';setMode('before')};
+  document.getElementById('mAfter').onclick=function(){forced='after';setMode('after')};
+
+  function money(v){return '$'+v.toLocaleString('en-AU')}
+  function show(n,keep){
+    i=Math.max(0,Math.min(STEPS.length-1,n)); var s=STEPS[i];
+    forced=null; setMode(s.mode||'after');
+    document.querySelectorAll('.edge').forEach(function(e){e.classList.toggle('on',s.edges.indexOf(e.id)>-1)});
+    document.querySelectorAll('#nodes .node').forEach(function(e){e.classList.toggle('on',s.nodes.indexOf(e.getAttribute('data-k'))>-1)});
+    host.innerHTML='<div class="step"'+(keep?' style="animation:none"':'')+'><div class="kicker">'+s.kicker+'</div><h2>'+s.title+'</h2>'+(typeof s.html==='function'?s.html():s.html)+'</div>';
+    var bz=document.getElementById('biz');
+    if(bz){bz.oninput=function(){BIZNAME=bz.value.trim(); try{sessionStorage.setItem('ssotBiz',BIZNAME)}catch(x){}};}
+    var sh=document.getElementById('share');
+    if(sh){sh.onclick=function(){
+      var url='https://ssotpartners.com.au/show/paid-google/', text='Have a look at this: getting paid faster using the Google Workspace we already have.';
+      if(navigator.share){navigator.share({title:'Get paid faster',text:text,url:url}).catch(function(){});}
+      else {var sms=function(){location.href='sms:?&body='+encodeURIComponent(text+' '+url)};
+        if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){document.getElementById('shared').textContent='Link copied. Paste it into a text or email.'},sms);} else sms();}
+    };}
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});
+    document.getElementById('back').disabled=(i===0);
+    document.getElementById('next').textContent = i===STEPS.length-1 ? 'Start again' : (i===0?'Show me how':'Next');
+    var h=document.getElementById('h'); if(h&&window._hv){h.value=window._hv; document.getElementById('r').value=window._rv;}
+    if(h){var r=document.getElementById('r');
+      var calc=function(){var hv=+h.value, rv=+r.value; window._hv=hv; window._rv=rv; document.getElementById('hv').textContent=hv; document.getElementById('rv').textContent=money(rv);
+        VALUE=hv*rv*48; document.getElementById('out').textContent=money(VALUE); document.getElementById('hrs').textContent=(hv*48)+' hours';};
+      h.oninput=calc; r.oninput=calc; calc();}
+    if(!keep) window.scrollTo({top:0,behavior:'smooth'});
+  }
+  host.addEventListener('click',function(e){var b=e.target.closest('.aswitch button'); if(!b) return;
+    ALERT=b.getAttribute('data-a'); try{sessionStorage.setItem('ssotAlert',ALERT)}catch(x){}
+    NODES_SUB(); show(i,true);});
+  document.getElementById('next').onclick=function(){show(i===STEPS.length-1?0:i+1)};
+  document.getElementById('back').onclick=function(){show(i-1)};
+  var sx=null;
+  host.addEventListener('touchstart',function(e){sx=(e.target.tagName==='INPUT')?null:e.touches[0].clientX},{passive:true});
+  host.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(i+(dx<0?1:-1));sx=null});
+  NODES_SUB(); show(0);
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>More Google reviews, Microsoft 365 | SSOT Partners</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#083d5c">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  :root{--petrol:#083d5c;--orange:#f05a0a;--ink:#1d2b36;--muted:#4a5a66;--bg:#f4f6f8;--line:#dde3e8;--sky:#6ea4c8;--red:#d64541;--green:#1f8a4c;
+        --outlook:#0f6cbd;--excel:#107c41;--files:#0364b8;--acct:#2f6f8f;--bank:#56657a;--dash:#b25e09}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+  .top{background:var(--petrol);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+  .top a{color:#cfe3f0;text-decoration:none;font-size:1.4rem;line-height:1;padding:2px 6px 4px 0}
+  .top .t{flex:1}
+  .top b{display:block;font-size:1.02rem}
+  .top small{color:#cfe3f0;font-size:.78rem}
+  .top img{height:26px;width:auto}
+  .wrap{max-width:520px;margin:0 auto;padding:10px 12px 130px}
+
+  /* diagram */
+  .dia{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(8,61,92,.08);padding:8px 8px 6px;position:relative}
+  .mode{display:flex;justify-content:center;gap:4px;margin:2px 0 4px}
+  .mode button{border:0;background:#eef1f3;color:var(--muted);font:inherit;font-size:.8rem;font-weight:700;padding:5px 14px;border-radius:20px}
+  .mode button.on{background:var(--petrol);color:#fff}
+  svg.map{display:block;width:100%;height:auto;max-height:34vh;margin:0 auto}
+  .edge{stroke:#cfd8de;stroke-width:2.5;fill:none;transition:stroke .3s}
+  .after .edge{stroke:var(--sky);opacity:.75}
+  .before .edge{stroke:#c3ccd3;stroke-dasharray:4 5}
+  .edge.on{stroke:var(--orange)!important;opacity:1!important;stroke-width:3.5;stroke-dasharray:7 6!important;animation:flow .9s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-13}}
+  .node rect{fill:#fff;stroke:var(--line);stroke-width:1.5;transition:stroke .3s,transform .3s}
+  .node .bar{stroke:none}
+  .node text{font-size:11px;font-weight:700;fill:var(--ink)}
+  .node text.sub{font-size:8.5px;font-weight:400;fill:var(--muted)}
+  .node.on rect.box{stroke:var(--orange);stroke-width:2.5}
+  .node{cursor:pointer}
+  .hub circle.ring{fill:var(--petrol)}
+  .hub text{fill:#fff;font-size:8.5px;font-weight:700}
+  .before .hub,.after .you{display:none}
+  .you circle{fill:#eef1f3;stroke:#c3ccd3;stroke-width:1.5}
+  .you text{font-size:9px;font-weight:700;fill:var(--muted)}
+  .warn{display:none}
+  .before .warn{display:block}
+  .warn circle{fill:var(--red)}
+  .warn text{fill:#fff;font-size:9px;font-weight:800}
+  .info{min-height:34px;font-size:.85rem;color:var(--muted);text-align:center;padding:2px 8px 4px}
+  .info b{color:var(--petrol)}
+
+  /* step card */
+  .step{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(8,61,92,.08);margin-top:10px;padding:14px 14px 16px;animation:pop .35s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .kicker{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:800}
+  .step h2{color:var(--petrol);font-size:1.25rem;line-height:1.2;margin:3px 0 6px}
+  .step p{margin:0 0 10px;color:var(--ink)}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;border-radius:20px;padding:4px 10px;margin-top:4px}
+  .badge.ok{background:#e8f4ec;color:var(--green)}
+  .badge.lic{background:#fff2e9;color:#a64208}
+
+  .aswitch{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted);margin:2px 0 6px}
+  .aswitch button{border:1px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:20px}
+  .aswitch button.on{background:var(--petrol);border-color:var(--petrol);color:#fff}
+  .biz{display:block;font-size:.8rem;font-weight:700;color:var(--petrol);margin:10px 0 8px}
+  .biz input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink)}
+  .biz input:focus{outline:none;border-color:var(--orange)}
+  .win .hd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .worth{background:#e8f4ec;color:var(--green);border-radius:10px;padding:10px 12px;font-size:.92rem;margin-bottom:6px}
+  .worth b{color:var(--green)}
+  ol.next{margin:8px 0 10px;padding-left:22px}
+  ol.next li{margin:0 0 8px;font-size:.92rem}
+  ol.next li b{color:var(--petrol)}
+  .safe{background:#eef4f8;border-left:4px solid var(--sky);border-radius:8px;padding:10px 12px;font-size:.86rem;color:var(--ink);margin-bottom:12px}
+  .safe b{color:var(--petrol)}
+  .bookbtn{display:block;text-align:center;background:var(--petrol);color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px}
+  .sharebtn{display:block;width:100%;margin-top:8px;background:#fff;border:1.5px solid var(--line);color:var(--petrol);font:inherit;font-weight:700;font-size:.92rem;padding:12px;border-radius:12px}
+  .shared{font-size:.82rem;color:var(--green);text-align:center;min-height:1em;margin-top:6px}
+  /* app mock windows */
+  .win{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:4px 0 8px;font-size:.84rem}
+  .win .hd{color:#fff;font-weight:700;font-size:.76rem;padding:5px 10px;display:flex;justify-content:space-between}
+  .win .bd{padding:9px 10px;background:#fcfdfd}
+  .win .bd .mt{color:var(--muted);font-size:.76rem}
+  .row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #eef1f3}
+  .row:last-child{border-bottom:0}
+  .pill{font-size:.7rem;font-weight:800;border-radius:12px;padding:2px 8px;white-space:nowrap}
+  .p-due{background:#eef1f3;color:var(--muted)}.p-over{background:#fde8e7;color:var(--red)}.p-paid{background:#e8f4ec;color:var(--green)}.p-new{background:#fff2e9;color:#a64208}
+  .pains .row b{color:var(--red)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+  .kpi small{display:block;color:var(--muted);font-size:.72rem}
+  .kpi b{font-size:1.15rem;color:var(--petrol)}
+  .kpi.red b{color:var(--red)}.kpi.green b{color:var(--green)}
+  .bars{display:flex;align-items:flex-end;gap:5px;height:54px;margin-top:8px}
+  .bars i{flex:1;background:var(--sky);border-radius:3px 3px 0 0;opacity:.8}
+  .bars i:last-child{background:var(--orange);opacity:1}
+
+  /* calculator */
+  .calc label{display:block;font-size:.85rem;color:var(--muted);margin-top:8px}
+  .calc label b{color:var(--ink)}
+  .calc input[type=range]{width:100%;accent-color:var(--orange)}
+  .big{background:var(--petrol);color:#fff;border-radius:12px;padding:12px;text-align:center;margin-top:10px}
+  .big small{display:block;color:#cfe3f0;font-size:.8rem}
+  .big b{font-size:2rem;line-height:1.1}
+
+  /* nav */
+  .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(244,246,248,.96);border-top:1px solid var(--line);padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .nav .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .nav button{border:0;font:inherit;font-weight:800;border-radius:12px;padding:14px 0}
+  #back{flex:0 0 30%;background:#fff;color:var(--petrol);box-shadow:0 1px 4px rgba(8,61,92,.12)}
+  #next{flex:1;background:var(--orange);color:#fff;box-shadow:0 4px 14px rgba(240,90,10,.3)}
+  #back:disabled{opacity:.35}
+  .dots{display:flex;justify-content:center;gap:5px;margin-bottom:8px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:#cfd8de}
+  .dots i.on{background:var(--orange);width:18px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="../" aria-label="Back to menu">&lsaquo;</a>
+  <div class="t"><b>More Google reviews</b><small>Using Microsoft 365</small></div>
+  <img src="../../ssot-logo-reversed-compact.svg" alt="SSOT Partners">
+</div>
+
+<div class="wrap">
+  <div class="dia" id="dia">
+    <div class="mode"><button id="mBefore">Today</button><button id="mAfter" class="on">Connected</button></div>
+    <svg class="map after" id="map" viewBox="0 0 340 236" role="img" aria-label="How your systems connect">
+      <g id="edges">
+        <path class="edge" id="e-outlook"  d="M106 34 C140 34 140 118 150 118"/>
+        <path class="edge" id="e-sms"      d="M106 118 L144 118"/>
+        <path class="edge" id="e-accounts" d="M106 202 C140 202 140 118 150 118"/>
+        <path class="edge" id="e-google"   d="M234 34 C200 34 200 118 190 118"/>
+        <path class="edge" id="e-excel"    d="M234 118 L196 118"/>
+        <path class="edge" id="e-dash"     d="M234 202 C200 202 200 118 190 118"/>
+      </g>
+      <g class="hub node" data-k="hub">
+        <circle class="ring" cx="170" cy="118" r="30"/>
+        <circle cx="170" cy="104" r="5" fill="#f05a0a"/>
+        <text x="170" y="122" text-anchor="middle">Power</text>
+        <text x="170" y="132" text-anchor="middle">Automate</text>
+      </g>
+      <g class="you node" data-k="you">
+        <circle cx="170" cy="118" r="30"/>
+        <circle cx="170" cy="108" r="7" fill="#c3ccd3" stroke="none"/>
+        <path d="M157 130 q13 -14 26 0" fill="#c3ccd3" stroke="none"/>
+        <text x="170" y="160" text-anchor="middle">You, trying</text>
+        <text x="170" y="171" text-anchor="middle">to remember</text>
+      </g>
+      <g id="nodes"></g>
+    </svg>
+    <div class="info" id="info">Tap any box to see what it does.</div>
+  </div>
+
+  <div id="stepHost"></div>
+</div>
+
+<div class="nav"><div class="in" style="flex-direction:column;align-items:stretch;gap:0">
+  <div class="dots" id="dots"></div>
+  <div style="display:flex;gap:10px"><button id="back">Back</button><button id="next">Next</button></div>
+</div></div>
+
+<script>
+(function(){
+  var NODES = [
+    {k:'outlook', x:56,  y:34,  name:'Outlook',        sub:'Email & alerts',     c:'#0f6cbd'},
+    {k:'sms',     x:56,  y:118, name:'Text messages',  sub:'Optional SMS',       c:'#7a4fb5'},
+    {k:'accounts',x:56,  y:202, name:'Jobs / Accounts',sub:'Job marked done',    c:'#2f6f8f'},
+    {k:'google',  x:284, y:34,  name:'Google profile', sub:'Your reviews',       c:'#e37400'},
+    {k:'excel',   x:284, y:118, name:'Excel',          sub:'Review tracker',     c:'#107c41'},
+    {k:'dash',    x:284, y:202, name:'Dashboard',      sub:'Reviews at a glance',c:'#b25e09'}
+  ];
+  var INFO = {
+    outlook:'<b>Outlook.</b> Thank-you emails go out from your own address, and your heads-ups arrive here. Use Teams? They can go there instead.',
+    sms:'<b>Text messages.</b> Optional. Some customers answer a text faster than an email. Needs a business SMS service, a few cents a message.',
+    accounts:'<b>Your job or accounts system.</b> Xero, MYOB, your job app. When a job is marked done or paid, that starts it.',
+    google:'<b>Your Google Business Profile.</b> Google gives you a short review link, and emails you when a new review arrives. We use both.',
+    excel:'<b>Excel on SharePoint.</b> A simple tracker: who was asked, who reviewed, which replies are waiting.',
+    dash:'<b>Dashboard.</b> New reviews, your star rating and replies waiting, on one screen.',
+    hub:'<b>Power Automate</b> joins the dots. It comes with most Microsoft 365 business plans.',
+    you:'<b>Right now, it depends on you remembering.</b> Busy weeks mean nobody asks, and reviews sit unanswered.'
+  };
+  var WARN = {outlook:'!', accounts:'!', google:'!'};
+  var CALC=function(){var h=document.getElementById('h'), r=document.getElementById('r');
+    var f=function(){var hv=+h.value, rv=+r.value; window._hv=hv; window._rv=rv; document.getElementById('hv').textContent=hv; document.getElementById('rv').textContent=rv+'%';
+      VALUE=Math.round(hv*12*rv/100); document.getElementById('out').textContent=VALUE.toLocaleString('en-AU'); document.getElementById('hrs').textContent='from '+(hv*12).toLocaleString('en-AU')+' customers asked';};
+    h.oninput=f; r.oninput=f; f();};
+  var VALUE=72;
+  var SHARE={url:'https://ssotpartners.com.au/show/reviews-365/', title:'More Google reviews', text:'Have a look at this: more Google reviews using the Microsoft 365 we already have.'};
+  var SMSB='<span class="badge lic">Text messages need a business SMS service, a few cents each. Email costs nothing extra.</span>';
+  var FAIR='<div class="safe"><b>Done the honest way.</b> Every customer gets the same ask. No filtering out unhappy customers, and no paid reviews. That keeps you within Google\'s rules.</div>';
+
+
+  var ns='http://www.w3.org/2000/svg', g=document.getElementById('nodes');
+  NODES.forEach(function(n){
+    var e=document.createElementNS(ns,'g'); e.setAttribute('class','node'); e.setAttribute('data-k',n.k); e.id='n-'+n.k;
+    e.innerHTML='<rect class="box" x="'+(n.x-50)+'" y="'+(n.y-17)+'" width="100" height="34" rx="7"/>'+
+      '<rect class="bar" x="'+(n.x-50)+'" y="'+(n.y-17)+'" width="5" height="34" rx="2" fill="'+n.c+'"/>'+
+      '<text x="'+(n.x-39)+'" y="'+(n.y-2)+'">'+n.name+'</text>'+
+      '<text class="sub" x="'+(n.x-39)+'" y="'+(n.y+10)+'">'+n.sub+'</text>'+
+      (WARN[n.k]?'<g class="warn"><circle cx="'+(n.x+46)+'" cy="'+(n.y-19)+'" r="7"/><text x="'+(n.x+46)+'" y="'+(n.y-16)+'" text-anchor="middle">!</text></g>':'');
+    g.appendChild(e);
+  });
+
+  var map=document.getElementById('map'), info=document.getElementById('info');
+  function NODES_SUB(){var t=document.querySelector('#n-outlook text.sub'); if(t) t.textContent = ALERT==='teams' ? 'Email, Teams alerts' : 'Email & alerts';}
+  map.addEventListener('click',function(ev){
+    var t=ev.target.closest('.node'); if(!t) return;
+    info.innerHTML=INFO[t.getAttribute('data-k')]||'';
+  });
+
+  function win(app,colour,title,body){return '<div class="win"><div class="hd" style="background:'+colour+'"><span>'+app+'</span><span>'+(title||'')+'</span></div><div class="bd">'+body+'</div></div>';}
+  var BIZNAME = (function(){try{return sessionStorage.getItem('ssotBiz')||''}catch(e){return ''}})();
+  function esc(t){return t.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function BIZ(){return BIZNAME ? esc(BIZNAME) : 'Your business'}
+  var ALERT = (function(){try{return sessionStorage.getItem('ssotAlert')||'inbox'}catch(e){return 'inbox'}})();
+  function sw(){return '<div class="aswitch">Your alerts go to: <button data-a="inbox" class="'+(ALERT==='inbox'?'on':'')+'">Inbox</button><button data-a="teams" class="'+(ALERT==='teams'?'on':'')+'">Teams</button></div>';}
+  function alertBox(body){return ALERT==='teams' ? win('Teams','#5b5fc7','Message to you',body) : win('Outlook','#0f6cbd','Heads-up to you',body);}
+  var BOOK='https://bookings.cloud.microsoft/bookwithme/user/89253a16aa1f4b7ebc536cc0baecd51a@ssotpartners.com.au/meetingtype/czhzhz_PEUGKh9G2pkkDdw2?bookingcode=911fa3b8-5ebc-4a12-8777-e39103b1816c&anonymous&ismsaljsauthenabled&ep=mlink';
+  var OK='<span class="badge ok">&#10003; Uses what you already pay for</span>';
+  var LIC='<span class="badge lic">Connecting some accounts and ERP systems needs a Power Automate Premium licence. We confirm the cost before you decide.</span>';
+
+  var STEPS = [
+    {mode:'before', edges:[], nodes:[], kicker:'Today', title:'Reviews depend on someone remembering',
+     html:'<p>Happy customers mean to leave a review, then forget. Nobody has time to ask after every job, and some reviews never get a reply.</p>'+
+      '<div class="win pains"><div class="hd" style="background:#56657a"><span>How it goes now</span><span>Sample</span></div><div class="bd">'+
+      '<div class="row"><span>Jobs where nobody asked for a review</span><b>Most</b></div>'+
+      '<div class="row"><span>Reviews with no reply</span><b>7</b></div>'+
+      '<div class="row"><span>Reviews in the last 3 months</span><b>2</b></div></div></div>'+
+      '<label class="biz">Show this demo as<input id="biz" type="text" maxlength="40" autocomplete="off" placeholder="Their business name (optional)" value="'+(BIZNAME?esc(BIZNAME):'')+'"></label>'+
+      '<p class="mt" style="color:var(--muted);font-size:.85rem;margin:0">Tap <b>Today</b> and <b>Connected</b> above to compare.</p>'},
+
+    {edges:['e-accounts'], nodes:['accounts','hub'], kicker:'Step 1', title:'The job is finished',
+     html:function(){return '<p>When a job is marked done, or the invoice is paid, in your job or accounts system, Power Automate notices.</p>'+
+      win('Jobs / Accounts','#2f6f8f','Today','<div class="mt">'+BIZ()+'</div><div class="row"><span>JOB-311 Mrs Chen, hot water</span><span class="pill p-paid">Done</span></div><div class="row"><span>JOB-312 Patel Builders</span><span class="pill p-due">In progress</span></div>')+LIC}},
+
+    {edges:['e-outlook','e-sms'], nodes:['outlook','sms','hub'], kicker:'Step 2', title:'A thank-you with a one-tap review link',
+     html:function(){return '<p>A couple of hours later, the customer gets a short thank-you from your own email address, or a text if you prefer. One tap takes them to your Google review page.</p>'+
+      win('Outlook','#0f6cbd','Sent automatically','<div class="mt">From: '+BIZ()+' &nbsp;To: Mrs Chen</div><b>Thanks for choosing us today</b><div style="margin-top:4px">Hi Mrs Chen, thanks for having us out today. If we did a good job, a quick Google review helps a small business like ours a lot.</div><div style="margin-top:8px"><span class="pill p-new" style="font-size:.8rem;padding:5px 12px">Leave a review</span></div>')+
+      '<p style="font-size:.88rem;margin:0 0 6px">No reply after a few days? One gentle reminder, then it stops.</p>'+SMSB}},
+
+    {edges:['e-google','e-outlook','e-excel'], nodes:['google','outlook','excel','hub'], kicker:'Step 3', title:'A new review comes in',
+     html:function(){return '<p>Google already emails you when someone leaves a review. Power Automate picks up that email, logs it in the tracker and picks a matching reply from your templates.</p>'+
+      win('Outlook','#0f6cbd','From Google','<b>New review for '+BIZ()+'</b><div style="margin-top:4px"><span style="color:#e37400">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Mrs Chen</div><div style="margin-top:2px">"Fast, tidy and friendly. Hot water back on the same day."</div>')+OK}},
+
+    {edges:['e-outlook','e-google'], nodes:['outlook','google','hub'], kicker:'Step 4', title:'You approve the reply',
+     html:function(){return '<p>You get the review and a ready-made reply from your own templates, with their name filled in. Tweak it if you like, then tap through to post it on Google. Nothing is posted without you.</p>'+
+      sw()+alertBox('<b>Reply waiting: Mrs Chen, 5 stars</b><div style="margin-top:4px;font-style:italic">"Thanks so much, Mrs Chen. Glad we could get your hot water back on the same day. See you next time!"</div><div style="margin-top:8px"><span class="pill p-paid" style="font-size:.8rem;padding:5px 12px">Open in Google to post</span></div>')+
+      '<p style="font-size:.88rem;margin:0 0 6px">A grumble? You hear about it straight away, so you can fix it first and reply calmly.</p>'+OK+'<p style="font-size:.85rem;color:var(--muted);margin:6px 0 0"><b>Optional upgrade:</b> already have Microsoft Copilot? It can write a personal reply for each review.</p>'}},
+
+    {edges:['e-excel','e-dash'], nodes:['excel','dash','hub'], kicker:'Step 5', title:'Your reviews at a glance',
+     html:function(){return '<p>One screen, on your phone or laptop, plus a short summary email each month.</p>'+
+      win(BIZ(),'#b25e09','Sample figures','<div class="kpis"><div class="kpi green"><small>New this month</small><b>9</b></div><div class="kpi"><small>Star rating</small><b>4.8</b></div><div class="kpi"><small>Total reviews</small><b>41 <span style="font-size:.75rem;color:var(--muted);font-weight:400">was 23</span></b></div><div class="kpi red"><small>Replies waiting</small><b>1</b></div></div>'+
+      '<div class="bars"><i style="height:20%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:62%"></i><i style="height:75%"></i><i style="height:92%"></i></div>')+OK}},
+
+    {edges:['e-outlook','e-sms','e-accounts','e-google','e-excel','e-dash'], nodes:['outlook','sms','accounts','google','excel','dash','hub'], kicker:'What it is worth', title:'More reviews, every month',
+     html:'<p>Move the sliders to match your business.</p><div class="calc">'+
+      '<label>Jobs finished a month: <b id="hv">60</b></label><input id="h" type="range" min="10" max="300" step="5" value="60">'+
+      '<label>Customers who leave a review when asked: <b id="rv">10%</b></label><input id="r" type="range" min="5" max="30" value="10">'+
+      '<div class="big"><small>New reviews each year</small><b id="out">72</b><small id="hrs">from 720 customers asked</small></div></div>'+
+      '<p style="margin:10px 0 6px">Fresh reviews help you show up higher on Google Maps, and they help win the quote when a customer is comparing you with someone else.</p>'+OK+
+      '<p style="font-size:.8rem;color:var(--muted);margin:8px 0 0">A rough guide only. Results vary by business. We look at your real numbers first.</p>'},
+
+    {edges:['e-outlook','e-sms','e-accounts','e-google','e-excel','e-dash'], nodes:['outlook','sms','accounts','google','excel','dash','hub'], kicker:'What happens next', title:'Easy to start, easy to stop',
+     html:function(){return '<div class="worth">About <b>'+VALUE.toLocaleString('en-AU')+' new reviews a year</b> for '+(BIZNAME?esc(BIZNAME):'your business')+'</div>'+
+      '<ol class="next">'+
+      '<li><b>Free 30-minute review.</b> We look at how you ask for reviews today. No cost, no obligation.</li>'+
+      '<li><b>A fixed price for one fix.</b> You know the full cost before anything starts. Any extra licence or SMS cost is flagged up front.</li>'+
+      '<li><b>Pay in two halves.</b> Half to start, half when it is working the way you saw today.</li>'+
+      '<li><b>No lock-in.</b> Support is month to month. Keep it because it works.</li></ol>'+
+      FAIR+
+      '<div class="safe"><b>Your data stays yours.</b> Everything stays in your own Microsoft 365, Google profile and accounts system. Official connections only, and you can switch it off any time.</div>'+
+      '<a class="bookbtn" href="'+BOOK+'" target="_blank" rel="noopener">Book the free review</a>'+
+      '<button class="sharebtn" id="share" type="button">Share this demo with your partner or office</button>'+
+      '<div class="shared" id="shared"></div>'}}
+  ];
+
+  var i=0, host=document.getElementById('stepHost'), dots=document.getElementById('dots');
+  STEPS.forEach(function(){dots.appendChild(document.createElement('i'))});
+  var forced=null;
+
+  function setMode(m){
+    map.classList.toggle('before',m==='before'); map.classList.toggle('after',m!=='before');
+    document.getElementById('mBefore').classList.toggle('on',m==='before');
+    document.getElementById('mAfter').classList.toggle('on',m!=='before');
+    info.innerHTML = m==='before' ? INFO.you : 'Tap any box to see what it does.';
+  }
+  document.getElementById('mBefore').onclick=function(){forced='before';setMode('before')};
+  document.getElementById('mAfter').onclick=function(){forced='after';setMode('after')};
+
+  function money(v){return '$'+v.toLocaleString('en-AU')}
+  function show(n,keep){
+    i=Math.max(0,Math.min(STEPS.length-1,n)); var s=STEPS[i];
+    forced=null; setMode(s.mode||'after');
+    document.querySelectorAll('.edge').forEach(function(e){e.classList.toggle('on',s.edges.indexOf(e.id)>-1)});
+    document.querySelectorAll('#nodes .node').forEach(function(e){e.classList.toggle('on',s.nodes.indexOf(e.getAttribute('data-k'))>-1)});
+    host.innerHTML='<div class="step"'+(keep?' style="animation:none"':'')+'><div class="kicker">'+s.kicker+'</div><h2>'+s.title+'</h2>'+(typeof s.html==='function'?s.html():s.html)+'</div>';
+    var bz=document.getElementById('biz');
+    if(bz){bz.oninput=function(){BIZNAME=bz.value.trim(); try{sessionStorage.setItem('ssotBiz',BIZNAME)}catch(x){}};}
+    var sh=document.getElementById('share');
+    if(sh){sh.onclick=function(){
+      var url=SHARE.url, text=SHARE.text;
+      if(navigator.share){navigator.share({title:SHARE.title,text:text,url:url}).catch(function(){});}
+      else {var sms=function(){location.href='sms:?&body='+encodeURIComponent(text+' '+url)};
+        if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){document.getElementById('shared').textContent='Link copied. Paste it into a text or email.'},sms);} else sms();}
+    };}
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});
+    document.getElementById('back').disabled=(i===0);
+    document.getElementById('next').textContent = i===STEPS.length-1 ? 'Start again' : (i===0?'Show me how':'Next');
+    var h=document.getElementById('h'); if(h&&window._hv){h.value=window._hv; document.getElementById('r').value=window._rv;}
+    if(h) CALC();
+    if(!keep) window.scrollTo({top:0,behavior:'smooth'});
+  }
+  host.addEventListener('click',function(e){var b=e.target.closest('.aswitch button'); if(!b) return;
+    ALERT=b.getAttribute('data-a'); try{sessionStorage.setItem('ssotAlert',ALERT)}catch(x){}
+    NODES_SUB(); show(i,true);});
+  document.getElementById('next').onclick=function(){show(i===STEPS.length-1?0:i+1)};
+  document.getElementById('back').onclick=function(){show(i-1)};
+  var sx=null;
+  host.addEventListener('touchstart',function(e){sx=(e.target.tagName==='INPUT')?null:e.touches[0].clientX},{passive:true});
+  host.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(i+(dx<0?1:-1));sx=null});
+  NODES_SUB(); show(0);
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})}
+})();
+</script>
+</body>
+</html>
