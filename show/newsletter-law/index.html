@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#083d5c">
+<title>Sample client newsletter</title>
+<style>
+:root{--brand:#1f3a5f;--accent:#b08d57;--ink:#1d2b36;--muted:#5a6670;--line:#dde3e8;--bg:#eef1f4;--petrol:#083d5c;--orange:#f05a0a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+.strip{background:var(--petrol);color:#fff;font-size:13px;padding:10px 16px;text-align:center;line-height:1.4}
+.strip b{color:#ffb27f}
+.wrap{max-width:640px;margin:0 auto;padding:16px 12px 32px}
+.inbox{background:#fff;border:1px solid var(--line);border-radius:12px 12px 0 0;padding:12px 16px;font-size:14px;line-height:1.5}
+.inbox .from{display:flex;align-items:center;gap:10px}
+.inbox .av{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.inbox .who b{display:block}
+.inbox .who span{color:var(--muted);font-size:13px}
+.inbox .subj{font-weight:700;margin-top:8px;font-size:15px}
+.mail{background:#fff;border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;overflow:hidden}
+.mh{background:var(--brand);color:#fff;padding:26px 24px 22px;text-align:center}
+.mono{width:58px;height:58px;margin:0 auto 10px;border:2px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Georgia,"Times New Roman",serif;font-size:22px;letter-spacing:.04em;color:#fff}
+.mh .fn{font-family:Georgia,"Times New Roman",serif;font-size:24px;letter-spacing:.02em}
+.mh .tag{font-size:13px;opacity:.85;margin-top:4px;letter-spacing:.06em;text-transform:uppercase}
+.issue{background:#f7f4ee;color:var(--muted);font-size:12px;text-align:center;padding:8px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.mb{padding:24px 24px 8px}
+.mb p{line-height:1.6;margin:0 0 14px}
+h2{font-family:Georgia,"Times New Roman",serif;color:var(--brand);font-size:21px;margin:6px 0 8px;line-height:1.3}
+.art{border-top:1px solid var(--line);padding:20px 0 6px}
+.art .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.art ul{margin:0 0 14px;padding-left:20px;line-height:1.6}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:6px;margin:4px 0 16px}
+.box{background:#f7f4ee;border-left:4px solid var(--accent);padding:16px 18px;margin:8px 0 22px;border-radius:4px}
+.box h2{font-size:18px;margin-top:0}
+.sign{padding:4px 24px 22px;line-height:1.6}
+.sign .nm{font-family:Georgia,"Times New Roman",serif;font-size:18px;color:var(--brand)}
+.mf{background:#f4f6f8;color:var(--muted);font-size:12px;line-height:1.55;padding:18px 24px;text-align:center;border-top:1px solid var(--line)}
+.mf a{color:var(--muted)}
+.how{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px;margin-top:20px}
+.how h3{margin:0 0 8px;color:var(--petrol);font-size:17px}
+.how ol{margin:0 0 12px;padding-left:20px;line-height:1.55}
+.how p{line-height:1.5;margin:0 0 12px}
+.how .ssot{font-weight:800;color:var(--petrol)}
+.how .ssot span{color:var(--orange)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.btns a{flex:1;min-width:140px;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:10px;border:2px solid var(--petrol);color:var(--petrol)}
+.btns a.main{background:var(--orange);border-color:var(--orange);color:#fff}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}
+@media (max-width:480px){.mb,.sign{padding-left:18px;padding-right:18px}.mh .fn{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="strip">Sample newsletter <span id="forLine">for a local law firm</span>, prepared by <b>SSOT Partners</b>. Example content only.</div>
+<div class="wrap">
+
+  <div class="inbox">
+    <div class="from">
+      <div class="av" data-initials>EP</div>
+      <div class="who"><b data-firm>Example &amp; Partners Lawyers</b><span>to you · Summer update</span></div>
+    </div>
+    <div class="subj">Is your will still right for you? Plus three things worth a look this summer</div>
+  </div>
+
+  <div class="mail">
+    <div class="mh">
+      <div class="mono" data-initials>EP</div>
+      <div class="fn" data-firm>Example &amp; Partners Lawyers</div>
+      <div class="tag"><span data-area>Your local</span> lawyers</div>
+    </div>
+    <div class="issue">Client update · Summer edition</div>
+
+    <div class="mb">
+      <p>Hello,</p>
+      <p>As the year winds down, it's a good time to check that your important paperwork still matches your life. Here are a few short reads, and as always, we're only a phone call away.</p>
+
+      <div class="art">
+        <div class="k">Wills and estates</div>
+        <h2>Is your will still right for you?</h2>
+        <p>Life moves on, but wills often don't. Marriage, separation, a new grandchild, buying or selling a home, or starting a business can all change what your will should say. Some of these events can even affect whether your current will still works the way you meant it to.</p>
+        <p>A quick review usually takes less time than people expect.</p>
+        <a class="cta" href="#" onclick="return false">Book a will review</a>
+      </div>
+
+      <div class="art">
+        <div class="k">Planning ahead</div>
+        <h2>Who decides if you can't?</h2>
+        <p>An enduring power of attorney and a medical treatment decision maker let someone you trust handle your money and health decisions if you're ever unable to. Without them, your family may need to apply to a tribunal, which takes time at the worst possible moment.</p>
+      </div>
+
+      <div class="art">
+        <div class="k">Business</div>
+        <h2>Owed money? Act early</h2>
+        <ul>
+          <li>Keep invoices, emails and any signed terms together.</li>
+          <li>A clear, firm letter often resolves things without going near a court.</li>
+          <li>Time limits apply to recovering debts, so don't let it drift.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Moving in together, or marrying again?</h2>
+        <p style="margin:0">A financial agreement sets out what happens to property if the relationship ends. It's far easier to agree while everyone is on good terms. Call us for a confidential chat.</p>
+      </div>
+    </div>
+
+    <div class="sign">
+      <p style="margin:0 0 4px">Warm regards,</p>
+      <div class="nm" data-name>The team</div>
+      <div data-firm>Example &amp; Partners Lawyers</div>
+      <p style="margin:10px 0 0"><a class="cta" href="#" onclick="return false" style="margin:0">Call us or book a time</a></p>
+    </div>
+
+    <div class="mf">
+      You're receiving this because you're a client of <span data-firm>Example &amp; Partners Lawyers</span>.<br>
+      This newsletter is general information only, not legal advice. Please contact us about your own situation.<br>
+      <a href="#" onclick="return false">Update your details</a> · <a href="#" onclick="return false">Unsubscribe</a>
+    </div>
+  </div>
+
+  <div class="how">
+    <h3>How it works behind the scenes</h3>
+    <p><b>We set it up and load it once:</b></p>
+    <ol>
+      <li>Your client list, grouped by type of matter. Sensitive matters are left out.</li>
+      <li>Branded templates like this one, with sign-up and unsubscribe handled automatically.</li>
+      <li>A 12-month topic plan and a starter pack of articles that don't date.</li>
+      <li>Friendly check-ins at the right time, like a will review after five years.</li>
+      <li>A simple report: who opened, who replied, who booked.</li>
+    </ol>
+    <p><b>Your office:</b> about an hour a month. Add one timely piece or resend a favourite, then click send.</p>
+    <p>You approve every template before anything goes out. Everything stays in your name and on your account.</p>
+    <div class="btns">
+      <a class="main" href="https://bookings.cloud.microsoft/bookwithme/user/89253a16aa1f4b7ebc536cc0baecd51a@ssotpartners.com.au/meetingtype/czhzhz_PEUGKh9G2pkkDdw2?bookingcode=911fa3b8-5ebc-4a12-8777-e39103b1816c&amp;anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" id="book" target="_blank" rel="noopener">Book a 20-minute chat</a>
+      <a href="../helpers/">Meet your helpers</a>
+    </div>
+    <p class="small"><span class="ssot">SSOT <span>Partners</span></span> · Your Source of Truth</p>
+  </div>
+
+  <p class="small">Sample business and content only.</p>
+</div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), d={};
+  try{d=JSON.parse(sessionStorage.getItem('nlLaw')||'{}')}catch(e){}
+  ['firm','area','name','color'].forEach(function(k){var v=q.get(k);if(v)d[k]=v.slice(0,60)});
+  try{sessionStorage.setItem('nlLaw',JSON.stringify(d))}catch(e){}
+  function set(sel,txt){document.querySelectorAll(sel).forEach(function(el){el.textContent=txt})}
+  if(d.firm){
+    set('[data-firm]',d.firm);
+    document.getElementById('forLine').textContent='for '+d.firm;
+    var w=d.firm.replace(/&/g,' ').split(/\s+/).filter(function(x){return /^[A-Za-z]/.test(x)&&!/^(and|the|of|lawyers?|legal|pty|ltd|solicitors?)$/i.test(x)});
+    var ini=(w[0]?w[0][0]:'')+(w[1]?w[1][0]:'');
+    if(w.length===1)ini=w[0].slice(0,2);
+    set('[data-initials]',ini.toUpperCase());
+    document.title='Sample client newsletter for '+d.firm;
+  }
+  if(d.area)set('[data-area]',d.area);
+  if(d.name)set('[data-name]',d.name);
+  if(d.color&&/^[0-9a-fA-F]{6}$/.test(d.color))document.documentElement.style.setProperty('--brand','#'+d.color);
+})();
+</script>
+</body>
+</html>
