@@ -132,6 +132,7 @@ h2{font-family:Georgia,"Times New Roman",serif;color:var(--brand);font-size:21px
     </ol>
     <p><b>Your office:</b> about an hour a month. Add one timely piece or resend a favourite, then click send.</p>
     <p>You approve every template before anything goes out. Everything stays in your name and on your account.</p>
+    <div id="tryHost"></div>
     <div class="btns">
       <a class="main" href="https://bookings.cloud.microsoft/bookwithme/user/89253a16aa1f4b7ebc536cc0baecd51a@ssotpartners.com.au/meetingtype/czhzhz_PEUGKh9G2pkkDdw2?bookingcode=911fa3b8-5ebc-4a12-8777-e39103b1816c&amp;anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" id="book" target="_blank" rel="noopener">Book a 20-minute chat</a>
       <a href="../helpers/">Meet your helpers</a>
@@ -141,6 +142,7 @@ h2{font-family:Georgia,"Times New Roman",serif;color:var(--brand);font-size:21px
 
   <p class="small">Sample business and content only.</p>
 </div>
+<script src="../try-it.js"></script>
 <script>
 (function(){
   var q=new URLSearchParams(location.search), d={};
@@ -160,6 +162,8 @@ h2{font-family:Georgia,"Times New Roman",serif;color:var(--brand);font-size:21px
   if(d.area)set('[data-area]',d.area);
   if(d.name)set('[data-name]',d.name);
   if(d.color&&/^[0-9a-fA-F]{6}$/.test(d.color))document.documentElement.style.setProperty('--brand','#'+d.color);
+  var th=document.getElementById('tryHost');
+  if(th&&window.SSOTTry){th.innerHTML=SSOTTry.html('newsletter','law'); SSOTTry.wire('newsletter',function(){return d.firm||''});}
 })();
 </script>
 </body>

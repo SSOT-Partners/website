@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New client intake, sample | SSOT Partners</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#083d5c">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+:root{--brand:#1f3a5f;--ink:#1d2b36;--muted:#4a5a66;--line:#dde3e8;--bg:#eef1f4;--petrol:#083d5c;--orange:#f05a0a;--green:#1f8a4c;--red:#d64541}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.strip{background:var(--petrol);color:#fff;font-size:13px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));text-align:center}
+.wrap{max-width:520px;margin:0 auto;padding:14px 12px 40px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(8,61,92,.08);padding:16px;margin-bottom:12px}
+.k{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}
+h1{font-size:1.25rem;margin:4px 0 8px;color:var(--petrol)}
+h2{font-size:1.05rem;margin:0 0 8px;color:var(--petrol)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.86rem}
+.vs div{border-radius:10px;padding:10px}
+.vs .a{background:#fde8e7}.vs .b{background:#e8f4ec}
+.vs b{display:block;margin-bottom:4px}
+.form .head{background:var(--brand);color:#fff;border-radius:10px 10px 0 0;margin:-16px -16px 14px;padding:14px 16px}
+.form .head b{display:block;font-size:1.05rem}.form .head small{opacity:.85}
+label{display:block;font-size:.8rem;font-weight:700;color:var(--petrol);margin:0 0 10px}
+input,select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;color:var(--ink);background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--orange)}
+.fine{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+.go{width:100%;border:0;background:var(--orange);color:#fff;font:inherit;font-weight:800;padding:13px;border-radius:12px;margin-top:4px}
+.go:disabled{opacity:.6}
+.msg{font-size:.88rem;margin-top:8px;min-height:1em}.msg.ok{color:var(--green);font-weight:700}.msg.bad{color:var(--red)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.mini{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 10px;font-size:.88rem}
+.mini .hd{background:#0f6cbd;color:#fff;font-size:.75rem;font-weight:700;padding:6px 10px;display:flex;justify-content:space-between}
+.mini .bd{padding:10px}
+.mini .row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eef1f3;padding:4px 0}
+.mini .row span:first-child{color:var(--muted)}
+.mini ol{margin:6px 0 0;padding-left:18px}
+.pill{font-size:.7rem;font-weight:800;border-radius:12px;padding:2px 8px;background:#fde8e7;color:var(--red)}
+#out{display:none}
+.bookbtn{display:block;text-align:center;background:var(--petrol);color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;margin-top:10px}
+.lnk{display:block;text-align:center;color:var(--petrol);font-weight:700;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="strip">Sample new-client form <span id="forLine">for a local law firm</span>, prepared by <b>SSOT Partners</b>. Example only.</div>
+<div class="wrap">
+
+  <div class="card">
+    <div class="k">New clients</div>
+    <h1>No more scribbled phone notes</h1>
+    <div class="vs">
+      <div class="a"><b>Today</b>A new client rings. Someone jots it down, retypes it later, and the conflict check waits until someone remembers.</div>
+      <div class="b"><b>With this</b>The client fills in a short form on their phone. Two emails go out straight away, complete and tidy.</div>
+    </div>
+  </div>
+
+  <div class="card form">
+    <div class="head"><b id="firmHead">Example &amp; Partners Lawyers</b><small>New client details · takes about a minute</small></div>
+    <label>Your name<input id="client" maxlength="40" value="Sam Citizen" autocomplete="off"></label>
+    <label>What do you need help with?<select id="matter">
+      <option value="wills">Wills and estates</option>
+      <option value="poa">Powers of attorney</option>
+      <option value="property">Buying or selling property</option>
+      <option value="debt">Recovering money owed</option>
+      <option value="business">Business or contracts</option>
+      <option value="estate">A deceased estate</option>
+      <option value="other">Something else</option>
+    </select></label>
+    <label>Anyone else involved? <span style="font-weight:400;color:var(--muted)">(optional, for our conflict check)</span><input id="other" maxlength="40" value="Alex Citizen" autocomplete="off"></label>
+    <label>How soon?<select id="urgency"><option value="week">This week</option><option value="month" selected>In the next month</option><option value="none">No rush</option></select></label>
+    <label>Best way to reach you<select id="contact"><option value="phone">Phone call</option><option value="email">Email</option><option value="either" selected>Either is fine</option></select></label>
+    <p class="fine">Sample form: please use made-up details, not a real client's.</p>
+  </div>
+
+  <div class="card" id="sendCard">
+    <h2 id="sendHead">Where should the two emails go?</h2>
+    <div id="liveFields">
+      <label>Your first name<input id="first" maxlength="30" autocomplete="given-name"></label>
+      <label>Your firm<input id="biz" maxlength="50" autocomplete="organization"></label>
+      <label>Your email<input id="email" type="email" maxlength="254" autocomplete="email" inputmode="email"></label>
+      <label>Demo code (from James)<input id="code" maxlength="30" autocomplete="off" autocapitalize="characters"></label>
+      <div class="hp" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off"></div>
+    </div>
+    <button class="go" id="go" type="button">Send the form</button>
+    <div class="msg" id="msg" role="status"></div>
+    <p class="fine" id="liveFine">You'll get both emails: the one the firm receives and the one the client receives. Sent once. We don't keep your address.</p>
+  </div>
+
+  <div id="out">
+    <div class="card">
+      <h2>What just happened</h2>
+      <div class="mini"><div class="hd"><span>To the firm</span><span>Instantly</span></div><div class="bd" id="pFirm"></div></div>
+      <div class="mini"><div class="hd" style="background:#1f8a4c"><span>To the client</span><span>Instantly</span></div><div class="bd" id="pClient"></div></div>
+      <p style="font-size:.9rem;margin:6px 0 0">It's also added to your new-client list, so nothing gets lost and you can see every enquiry at a glance.</p>
+    </div>
+    <div class="card">
+      <h2>Easy to start</h2>
+      <p style="font-size:.92rem;margin:0 0 8px">We set up the form, the two emails and the list in your own Microsoft 365 or Google account, then show your team how it works. Your client details never leave your accounts.</p>
+      <a class="bookbtn" target="_blank" rel="noopener" href="https://bookings.cloud.microsoft/bookwithme/user/89253a16aa1f4b7ebc536cc0baecd51a@ssotpartners.com.au/meetingtype/czhzhz_PEUGKh9G2pkkDdw2?bookingcode=911fa3b8-5ebc-4a12-8777-e39103b1816c&amp;anonymous&amp;ismsaljsauthenabled&amp;ep=mlink">Book a 20-minute chat</a>
+      <a class="lnk" href="../newsletter-law/">See the client newsletter sample</a>
+    </div>
+  </div>
+
+</div>
+<script src="../try-it.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function esc(t){return String(t||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  // Personalise from ?firm=&name= (shared with the newsletter sample)
+  var d={}; try{d=JSON.parse(sessionStorage.getItem('nlLaw')||'{}')}catch(e){}
+  var q=new URLSearchParams(location.search);
+  ['firm','name'].forEach(function(k){var v=q.get(k); if(v) d[k]=v.slice(0,60)});
+  try{sessionStorage.setItem('nlLaw',JSON.stringify(d))}catch(e){}
+  if(d.firm){ $('firmHead').textContent=d.firm; $('forLine').textContent='for '+d.firm; $('biz').value=d.firm; }
+  if(d.name){ $('first').value=d.name.split(' ')[0]; }
+
+  var live = window.SSOTTry && SSOTTry.live;
+  if(!live){ $('liveFields').style.display='none'; $('liveFine').style.display='none'; $('sendHead').textContent='Send it, as the client would'; }
+
+  var STEPS={wills:'Send the will questionnaire',poa:'Send the attorney information sheet',property:'Ask for the contract of sale',debt:'Ask for invoices and signed terms',business:'Ask for the documents to review',estate:'Ask for the will and death certificate',other:'Call to understand the matter'};
+  function preview(){
+    var client=$('client').value.trim()||'Sam Citizen', other=$('other').value.trim();
+    var m=$('matter'), ml=m.options[m.selectedIndex].text, u=$('urgency'), c=$('contact');
+    var firm=$('biz').value.trim()||d.firm||'Example & Partners Lawyers';
+    $('pFirm').innerHTML='<b>New client: '+esc(client)+'</b> '+(u.value==='week'?'<span class="pill">Urgent</span>':'')+
+      '<div class="row"><span>Matter</span><span>'+esc(ml)+'</span></div><div class="row"><span>Timing</span><span>'+esc(u.options[u.selectedIndex].text)+'</span></div>'+
+      '<div class="row"><span>Contact by</span><span>'+esc(c.options[c.selectedIndex].text)+'</span></div>'+
+      '<div style="margin-top:6px"><b>Next steps</b><ol><li>Conflict check: '+esc(client)+(other?' and '+esc(other):'')+'</li><li>'+esc(STEPS[m.value])+'</li><li>Send the costs disclosure</li></ol></div>';
+    $('pClient').innerHTML='<b>Thanks, '+esc(client)+'. We\'ve got your details.</b><div style="margin-top:4px">'+esc(firm)+' will be in touch within one business day. Before any work starts, you\'ll get our costs in writing.</div>';
+    $('out').style.display='block';
+    setTimeout(function(){$('out').scrollIntoView({behavior:'smooth',block:'start'})},50);
+  }
+
+  $('go').onclick=function(){
+    var msg=$('msg');
+    if(!$('client').value.trim()){msg.className='msg bad';msg.textContent='Please add a (made-up) client name.';return;}
+    if(!live){ preview(); return; }
+    var data={template:'intake', first:$('first').value.trim(), biz:$('biz').value.trim(), email:$('email').value.trim(), code:$('code').value.trim(), website:$('website').value,
+      client:$('client').value.trim(), other:$('other').value.trim(), matter:$('matter').value, urgency:$('urgency').value, contact:$('contact').value};
+    if(!data.first||!data.biz||!/^\S+@\S+\.\S+$/.test(data.email)||!data.code){msg.className='msg bad';msg.textContent='Please fill in your name, firm, email and the demo code.';return;}
+    $('go').disabled=true; msg.className='msg'; msg.textContent='Sending...';
+    SSOTTry.post(data).then(function(j){
+      if(j.ok){ msg.className='msg ok'; msg.innerHTML='Sent! Two emails are on their way to '+esc(data.email)+'.'; $('code').value=''; preview(); }
+      else { msg.className='msg bad'; msg.textContent=j.msg||'That didn\'t work. Please try again.'; $('go').disabled=false; }
+    });
+  };
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})}
+})();
+</script>
+</body>
+</html>

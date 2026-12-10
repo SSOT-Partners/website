@@ -161,6 +161,7 @@
   <div style="display:flex;gap:10px"><button id="back">Back</button><button id="next">Next</button></div>
 </div></div>
 
+<script src="../try-it.js"></script>
 <script>
 (function(){
   var NODES = [
@@ -238,7 +239,7 @@
     {edges:['e-outlook'], nodes:['outlook','hub'], kicker:'Step 4', title:'A polite reminder, right on time',
      html:function(){return '<p>If it is not paid by the due date, a friendly reminder goes out. You get a short heads-up '+(ALERT==='teams'?'in Google Chat':'in your inbox')+', so nobody has to remember.</p>'+
       win('Gmail','#c5221f','Sent automatically','<b>Friendly reminder: INV-1042</b><div style="margin-top:4px">Hi Jordan, just a quick reminder that invoice INV-1042 for $3,850.00 was due yesterday. The pay link is below.<br>Thanks, '+BIZ()+'</div>')+
-      sw()+alertBox('<b>Overdue: INV-1042</b><div style="margin-top:4px">Jordan Lee is 1 day overdue. A friendly reminder has been sent.</div>')+OK}},
+      sw()+alertBox('<b>Overdue: INV-1042</b><div style="margin-top:4px">Jordan Lee is 1 day overdue. A friendly reminder has been sent.</div>')+OK+(window.SSOTTry?SSOTTry.html('paid'):'')}},
 
     {edges:['e-bank','e-accounts','e-quotes','e-outlook'], nodes:['bank','accounts','quotes','outlook','hub'], kicker:'Step 5', title:'Paid, and everyone knows',
      html:function(){return '<p>Your bank feed marks the invoice paid, the tracker updates itself, and reminders stop.</p>'+
@@ -293,6 +294,7 @@
     host.innerHTML='<div class="step"'+(keep?' style="animation:none"':'')+'><div class="kicker">'+s.kicker+'</div><h2>'+s.title+'</h2>'+(typeof s.html==='function'?s.html():s.html)+'</div>';
     var bz=document.getElementById('biz');
     if(bz){bz.oninput=function(){BIZNAME=bz.value.trim(); try{sessionStorage.setItem('ssotBiz',BIZNAME)}catch(x){}};}
+    if(window.SSOTTry) SSOTTry.wire('paid',function(){return BIZNAME});
     var sh=document.getElementById('share');
     if(sh){sh.onclick=function(){
       var url='https://ssotpartners.com.au/show/paid-google/', text='Have a look at this: getting paid faster using the Google Workspace we already have.';

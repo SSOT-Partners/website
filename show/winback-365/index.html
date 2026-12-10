@@ -161,6 +161,7 @@
   <div style="display:flex;gap:10px"><button id="back">Back</button><button id="next">Next</button></div>
 </div></div>
 
+<script src="../try-it.js"></script>
 <script>
 (function(){
   var NODES = [
@@ -242,7 +243,7 @@
 
     {edges:['e-outlook','e-optout'], nodes:['outlook','optout','hub'], kicker:'Step 3', title:'A friendly check-in goes out',
      html:function(){return '<p>Each message goes from your own email address, one at a time, and the opt-out list is checked first. Short, useful, never spammy.</p>'+
-      win('Outlook','#0f6cbd','Sent automatically','<div class="mt">From: '+BIZ()+' &nbsp;To: Tom Baker</div><b>Time for your hot water check?</b><div style="margin-top:4px">Hi Tom, it has been a year since we serviced your hot water system. A quick check keeps it running safely. Book a time that suits you below.</div><div style="margin-top:8px"><span class="pill p-new" style="font-size:.8rem;padding:5px 12px">Book a time</span></div><div class="mt" style="margin-top:8px">Don\'t want these? Unsubscribe.</div>')+SPAM}},
+      win('Outlook','#0f6cbd','Sent automatically','<div class="mt">From: '+BIZ()+' &nbsp;To: Tom Baker</div><b>Time for your hot water check?</b><div style="margin-top:4px">Hi Tom, it has been a year since we serviced your hot water system. A quick check keeps it running safely. Book a time that suits you below.</div><div style="margin-top:8px"><span class="pill p-new" style="font-size:.8rem;padding:5px 12px">Book a time</span></div><div class="mt" style="margin-top:8px">Don\'t want these? Unsubscribe.</div>')+SPAM+(window.SSOTTry?SSOTTry.html('winback'):'')}},
 
     {edges:['e-bookings','e-outlook'], nodes:['bookings','outlook','hub'], kicker:'Step 4', title:'They book, and you get a heads-up',
      html:function(){return '<p>The customer picks a time on your booking page, or just replies. Either way, you hear about it straight away, with their history.</p>'+
@@ -302,6 +303,7 @@
     host.innerHTML='<div class="step"'+(keep?' style="animation:none"':'')+'><div class="kicker">'+s.kicker+'</div><h2>'+s.title+'</h2>'+(typeof s.html==='function'?s.html():s.html)+'</div>';
     var bz=document.getElementById('biz');
     if(bz){bz.oninput=function(){BIZNAME=bz.value.trim(); try{sessionStorage.setItem('ssotBiz',BIZNAME)}catch(x){}};}
+    if(window.SSOTTry) SSOTTry.wire('winback',function(){return BIZNAME});
     var sh=document.getElementById('share');
     if(sh){sh.onclick=function(){
       var url=SHARE.url, text=SHARE.text;

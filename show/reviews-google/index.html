@@ -161,6 +161,7 @@
   <div style="display:flex;gap:10px"><button id="back">Back</button><button id="next">Next</button></div>
 </div></div>
 
+<script src="../try-it.js"></script>
 <script>
 (function(){
   var NODES = [
@@ -238,7 +239,7 @@
     {edges:['e-outlook','e-sms'], nodes:['outlook','sms','hub'], kicker:'Step 2', title:'A thank-you with a one-tap review link',
      html:function(){return '<p>A couple of hours later, the customer gets a short thank-you from your own email address, or a text if you prefer. One tap takes them to your Google review page.</p>'+
       win('Gmail','#c5221f','Sent automatically','<div class="mt">From: '+BIZ()+' &nbsp;To: Mrs Chen</div><b>Thanks for choosing us today</b><div style="margin-top:4px">Hi Mrs Chen, thanks for having us out today. If we did a good job, a quick Google review helps a small business like ours a lot.</div><div style="margin-top:8px"><span class="pill p-new" style="font-size:.8rem;padding:5px 12px">Leave a review</span></div>')+
-      '<p style="font-size:.88rem;margin:0 0 6px">No reply after a few days? One gentle reminder, then it stops.</p>'+SMSB}},
+      '<p style="font-size:.88rem;margin:0 0 6px">No reply after a few days? One gentle reminder, then it stops.</p>'+SMSB+(window.SSOTTry?SSOTTry.html():'')}},
 
     {edges:['e-google','e-outlook','e-excel'], nodes:['google','outlook','excel','hub'], kicker:'Step 3', title:'A new review comes in',
      html:function(){return '<p>Google already emails you when someone leaves a review. Apps Script picks up that email, logs it in the tracker and picks a matching reply from your templates.</p>'+
@@ -298,6 +299,7 @@
     host.innerHTML='<div class="step"'+(keep?' style="animation:none"':'')+'><div class="kicker">'+s.kicker+'</div><h2>'+s.title+'</h2>'+(typeof s.html==='function'?s.html():s.html)+'</div>';
     var bz=document.getElementById('biz');
     if(bz){bz.oninput=function(){BIZNAME=bz.value.trim(); try{sessionStorage.setItem('ssotBiz',BIZNAME)}catch(x){}};}
+    if(window.SSOTTry) SSOTTry.wire('reviews',function(){return BIZNAME});
     var sh=document.getElementById('share');
     if(sh){sh.onclick=function(){
       var url=SHARE.url, text=SHARE.text;

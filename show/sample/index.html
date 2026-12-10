@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample | SSOT Partners</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#083d5c">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  body{margin:0;background:#f4f6f8;color:#1d2b36;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .top{background:#083d5c;color:#fff;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));font-weight:700}
+  .wrap{max-width:520px;margin:0 auto;padding:14px 12px 40px}
+  .note{background:#fff2e9;color:#a64208;border-radius:10px;padding:10px 12px;font-size:.9rem;margin-bottom:12px}
+  .card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(8,61,92,.08);padding:16px}
+  .card h1{font-size:1.1rem;margin:0 0 2px}
+  .card small{color:#4a5a66}
+  .stars{display:flex;gap:6px;margin:14px 0}
+  .stars button{border:0;background:none;font-size:2.2rem;line-height:1;color:#c3ccd3;padding:0;cursor:pointer}
+  .stars button.on{color:#e37400}
+  textarea{width:100%;box-sizing:border-box;min-height:90px;font:inherit;font-size:16px;border:1.5px solid #dde3e8;border-radius:10px;padding:10px}
+  .go{width:100%;margin-top:12px;border:0;background:#1a73e8;color:#fff;font:inherit;font-weight:700;padding:12px;border-radius:20px}
+  .slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .slots button{border:1.5px solid #dde3e8;background:#fff;border-radius:10px;padding:10px;font:inherit;font-size:.9rem;color:#1d2b36}
+  .slots button.on{border-color:#0f6cbd;background:#eef5fc;font-weight:700}
+  .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eef1f3;font-size:.92rem}
+  .row.tot{font-weight:800;border-bottom:0;font-size:1.05rem}
+  .pill{display:inline-block;background:#fde8e7;color:#d64541;font-size:.75rem;font-weight:800;border-radius:12px;padding:2px 8px}
+  .done{display:none;text-align:center;padding:10px 0}
+  .done b{display:block;color:#1f8a4c;font-size:1.1rem;margin-bottom:6px}
+  .back{display:block;text-align:center;background:#083d5c;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="top">SSOT Partners · sample</div>
+<div class="wrap">
+  <div class="note" id="note"></div>
+  <div class="card" id="form"></div>
+  <div class="card done" id="done"></div>
+  <a class="back" id="back" href="../">See how it all works</a>
+</div>
+<script>
+(function(){
+  var biz='Your business'; try{biz=sessionStorage.getItem('ssotBiz')||biz}catch(e){}
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  var a=new URLSearchParams(location.search).get('a');
+  var M={
+    review:{note:'For a real business, this button opens <b>their own Google review page</b>. One tap, then stars and a few words.',
+      form:'<h1>'+esc(biz)+'</h1><small>Rate and review</small><div class="stars" id="stars"></div><textarea placeholder="Share details of your own experience (sample only, nothing is posted)"></textarea><button class="go" type="button">Post</button>',
+      done:'<b>That\'s it. About a minute.</b>For a real business, the owner gets a heads-up with a ready-made reply to approve. Nothing here was posted anywhere.',
+      back:'../reviews-365/'},
+    book:{note:'For a real business, this opens <b>their own booking page</b> (for example Microsoft Bookings or Google Calendar), showing only the times they want to offer.',
+      form:'<h1>'+esc(biz)+'</h1><small>Pick a time that suits you</small><div class="slots"><button type="button">Tue 9:00am</button><button type="button">Tue 1:30pm</button><button type="button">Wed 10:00am</button><button type="button">Thu 3:00pm</button></div><button class="go" type="button">Confirm booking</button>',
+      done:'<b>Booked. No phone tag.</b>For a real business, it lands straight in their calendar, the customer gets a confirmation, and the owner gets a heads-up. Nothing here was booked.',
+      back:'../winback-365/'},
+    pay:{note:'For a real business, this opens <b>the invoice in their own accounts system</b> (for example Xero or MYOB) with its secure pay button.',
+      form:'<h1>'+esc(biz)+'</h1><small>Invoice INV-1042 <span class="pill">1 day overdue</span></small><div style="margin-top:12px"><div class="row"><span>Kitchen renovation, stage 2</span><span>$3,500.00</span></div><div class="row"><span>GST</span><span>$350.00</span></div><div class="row tot"><span>Amount due</span><span>$3,850.00</span></div></div><button class="go" type="button">Pay now</button>',
+      done:'<b>Paid, and everyone knows.</b>For a real business, the payment is matched in their accounts, the reminders stop, and the owner sees it on their dashboard. No money moved here.',
+      back:'../paid-365/'}
+  };
+  var m=M[a]||M.review;
+  document.getElementById('note').innerHTML='<b>This is a sample.</b> '+m.note;
+  document.getElementById('form').innerHTML=m.form;
+  document.getElementById('done').innerHTML=m.done;
+  document.getElementById('back').href=m.back;
+  var s=document.getElementById('stars');
+  if(s){for(var i=1;i<=5;i++){(function(k){var x=document.createElement('button');x.type='button';x.textContent='★';x.setAttribute('aria-label',k+' stars');
+    x.onclick=function(){[].forEach.call(s.children,function(c,j){c.classList.toggle('on',j<k)})};s.appendChild(x);})(i);}}
+  document.querySelectorAll('.slots button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.slots button').forEach(function(x){x.classList.toggle('on',x===b)})}});
+  document.querySelector('.go').onclick=function(){document.getElementById('form').style.display='none';document.getElementById('done').style.display='block';};
+})();
+</script>
+</body>
+</html>
