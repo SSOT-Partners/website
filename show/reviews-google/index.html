@@ -218,7 +218,7 @@
   var ALERT = (function(){try{return sessionStorage.getItem('ssotAlert')||'inbox'}catch(e){return 'inbox'}})();
   function sw(){return '<div class="aswitch">Your alerts go to: <button data-a="inbox" class="'+(ALERT==='inbox'?'on':'')+'">Inbox</button><button data-a="teams" class="'+(ALERT==='teams'?'on':'')+'">Google Chat</button></div>';}
   function alertBox(body){return ALERT==='teams' ? win('Google Chat','#00832d','Message to you',body) : win('Gmail','#c5221f','Heads-up to you',body);}
-  var BOOK='https://bookings.cloud.microsoft/bookwithme/user/89253a16aa1f4b7ebc536cc0baecd51a@ssotpartners.com.au/meetingtype/czhzhz_PEUGKh9G2pkkDdw2?bookingcode=911fa3b8-5ebc-4a12-8777-e39103b1816c&anonymous&ismsaljsauthenabled&ep=mlink';
+  var BOOK='https://bookings.cloud.microsoft/book/SSOTPartners@ssotpartners.com.au/';
   var OK='<span class="badge ok">&#10003; Uses what you already pay for</span>';
   var LIC='<span class="badge lic">Connecting your accounts system uses its own official connection. A few systems charge for this; we confirm the cost before you decide.</span>';
 

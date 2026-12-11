@@ -219,7 +219,7 @@
   var ALERT = (function(){try{return sessionStorage.getItem('ssotAlert')||'inbox'}catch(e){return 'inbox'}})();
   function sw(){return '<div class="aswitch">Your alerts go to: <button data-a="inbox" class="'+(ALERT==='inbox'?'on':'')+'">Inbox</button><button data-a="teams" class="'+(ALERT==='teams'?'on':'')+'">Teams</button></div>';}
   function alertBox(body){return ALERT==='teams' ? win('Teams','#5b5fc7','Message to you',body) : win('Outlook','#0f6cbd','Heads-up to you',body);}
-  var BOOK='https://bookings.cloud.microsoft/bookwithme/user/89253a16aa1f4b7ebc536cc0baecd51a@ssotpartners.com.au/meetingtype/czhzhz_PEUGKh9G2pkkDdw2?bookingcode=911fa3b8-5ebc-4a12-8777-e39103b1816c&anonymous&ismsaljsauthenabled&ep=mlink';
+  var BOOK='https://bookings.cloud.microsoft/book/SSOTPartners@ssotpartners.com.au/';
   var OK='<span class="badge ok">&#10003; Uses what you already pay for</span>';
   var LIC='<span class="badge lic">Connecting some accounts and ERP systems needs a Power Automate Premium licence. We confirm the cost before you decide.</span>';
 
