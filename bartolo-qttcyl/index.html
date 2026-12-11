@@ -98,7 +98,18 @@
   /* Gallery */
   .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
   .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
-  @media (max-width:600px){ .gallery{grid-template-columns:1fr 1fr} .gallery img:last-child{grid-column:span 2;aspect-ratio:2/1} }
+  @media (max-width:600px){ .gallery{grid-template-columns:1fr 1fr} }
+
+
+  .ig-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,#2a2723,#4a3f33);color:#fff;text-decoration:none;text-align:center}
+  .ig-tile span{font-size:34px}
+  .ig-tile b{font-size:17px}
+  .ig-tile small{opacity:.75}
+  @media (max-width:600px){ .ig-tile{grid-column:span 2;aspect-ratio:2/1} }
+  .insta{padding:56px 0;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .insta-box{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .insta h2{margin-bottom:8px}
+  .insta p{color:var(--ink-2);margin:0}
 
   /* Reviews */
   .reviews{background:var(--ink);color:#fff}
@@ -166,7 +177,7 @@
   <div class="wrap">
     <p class="eyebrow">Hair salon · Mentone</p>
     <h1>Your style, crafted one‑on‑one</h1>
-    <p class="lead">A personal, unhurried appointment with Brian Bartolo in his private salon studio. Cutting, colour, styling and natural keratin smoothing, with almost 40 years of experience.</p>
+    <p class="lead">A personal, unhurried appointment with Brian Bartolo in his private home studio in Mentone. Cutting, colour, styling and natural keratin smoothing, with almost 40 years of experience.</p>
     <div class="cta">
       <a class="btn btn-brass" href="tel:0423472155">Call 0423 472 155</a>
       <a class="btn btn-ghost" href="https://www.instagram.com/bartolosalon/" target="_blank" rel="noopener">Message on Instagram</a>
@@ -180,7 +191,7 @@
     <div>
       <p class="kicker">Meet Brian</p>
       <h2>A personal, creative time in the chair</h2>
-      <p>Bartolo Salon opened in 2007 and has grown from a shopfront into a stylish salon studio, where it's just you and Brian.</p>
+      <p>Bartolo Salon opened in 2007 and has moved from a shopfront into a private home studio in Mentone, where it's just you and Brian.</p>
       <p>Brian has refined his craft over 38 years. He starts by listening, getting to know you and what suits you, and builds the cut and colour around that. He keeps up with the trends, but style is the backbone of his work.</p>
       <p>Expect a calm, one-on-one appointment and a look that brings out the best in you. (And maybe a cuddle with Stella, the salon dog.)</p>
       <div class="facts">
@@ -264,11 +275,11 @@
 <section id="work">
   <div class="wrap">
     <p class="kicker">Recent work</p>
-    <h2>From the salon</h2>
+    <h2>From the studio</h2>
     <div class="gallery">
       <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9STN7E6UqMnjtKp5elCdcSyvKv9BrA2w77d98wj-usTLuFI1zsyYyHAylxe1SKile7Tuu4HhWO-Vy9fDNudhVmpugt-47_-EM58KnYyvo0qFLCrI8XMQFElYAZDRJGGFat4v_E2=w800" alt="Textured bob" loading="lazy">
       <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RfjPgPnw9b9n97qumgJFkE13gqPhrezbr7tfkga0sVQ2pb0sJIqtFIOu57bM59k0Kcr0DOgUlqnAVVE-9pEyLHtm_xe9B9fvFmE3vi1NrNwMsUbPuf5FbMU2E5HusWk-I97qbI_Q=w800" alt="Layered bob from behind" loading="lazy">
-      <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RV8CmEzLL14gh7GKj1LUDS8Me3mM-ndteSM131rZOuyXuubtlYrxsDel1QAOVL03gNvVq2yKGH-XSgCklOeZdRXL8DS8NBudUq8tJMIy_VCtDZovRkkTOjv6zgI4dt47OXMTAaTg=w800" alt="Inside the salon" loading="lazy">
+      <a class="ig-tile" href="https://www.instagram.com/bartolosalon/" target="_blank" rel="noopener"><span>📷</span><b>More on Instagram</b><small>@bartolosalon</small></a>
     </div>
   </div>
 </section>
@@ -291,10 +302,21 @@
   </div>
 </section>
 
+<section class="insta" id="instagram">
+  <div class="wrap insta-box">
+    <div>
+      <p class="kicker">Instagram</p>
+      <h2>See Brian's latest work</h2>
+      <p>New cuts, colour and smoothing results, posted regularly.</p>
+    </div>
+    <a class="btn btn-brass" href="https://www.instagram.com/bartolosalon/" target="_blank" rel="noopener">Follow @bartolosalon</a>
+  </div>
+</section>
+
 <section id="visit">
   <div class="wrap">
     <p class="kicker">Visit</p>
-    <h2>Find the salon</h2>
+    <h2>Book your visit</h2>
     <div class="visit" style="margin-top:30px">
       <div class="panel">
         <h3>Opening hours</h3>
@@ -311,14 +333,14 @@
       <div class="panel">
         <h3>Contact</h3>
         <ul class="contact-list">
-          <li>📍 <a href="https://www.google.com/maps/search/Bartolo+Salon+Mentone" target="_blank" rel="noopener">103/146 Collins Street, Mentone VIC 3194</a></li>
+          <li>📍 Private home studio, Mentone<br><small style="color:var(--muted)">Your address is sent when you book.</small></li>
           <li>📞 <a href="tel:0423472155">0423 472 155</a></li>
           <li>✉️ <a href="mailto:brian@bartolosalon.com.au">brian@bartolosalon.com.au</a></li>
           <li>📷 <a href="https://www.instagram.com/bartolosalon/" target="_blank" rel="noopener">@bartolosalon</a></li>
         </ul>
         <div class="cta">
           <a class="btn btn-dark" href="tel:0423472155">Call to book</a>
-          <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=Bartolo+Salon+Mentone" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-line" href="https://www.instagram.com/bartolosalon/" target="_blank" rel="noopener">Message on Instagram</a>
         </div>
       </div>
     </div>
@@ -327,13 +349,13 @@
 
 <footer>
   <a class="mark" href="#top"><b>BARTOLO</b><small>SALON</small></a>
-  <div>103/146 Collins Street, Mentone · 0423 472 155</div>
+  <div>Private home studio, Mentone · By appointment · 0423 472 155</div>
   <div style="margin-top:6px;opacity:.7">© Bartolo Salon</div>
 </footer>
 
 <div class="callbar">
   <a class="btn btn-brass" href="tel:0423472155">Call to book</a>
-  <a class="btn btn-dark" href="https://www.google.com/maps/dir/?api=1&destination=Bartolo+Salon+Mentone" target="_blank" rel="noopener">Directions</a>
+  <a class="btn btn-dark" href="https://www.instagram.com/bartolosalon/" target="_blank" rel="noopener">Instagram</a>
 </div>
 
 </body>
