@@ -1,7 +1,7 @@
 /* "Send me the real email" box for the /show demo pages.
    Talks only to the locked-down SSOT demo sender. Hidden until API is set. */
 (function(){
-  var API = ''; // e.g. 'https://<project>.supabase.co/functions/v1/send-demo' (set once the backend is live)
+  var API = 'https://sverybqlwqixbnthbbrs.supabase.co/functions/v1/clever-function';
 
   var CSS = '.try{background:#fff;border:1.5px dashed #f05a0a;border-radius:12px;padding:12px;margin:10px 0}'+
     '.try>button.open{width:100%;border:0;background:#f05a0a;color:#fff;font:inherit;font-weight:800;padding:12px;border-radius:10px}'+
