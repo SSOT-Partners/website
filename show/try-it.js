@@ -38,7 +38,7 @@
         (nl?'<label>Your industry<select name="industry">'+IND.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===(ind||'law')?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>':'')+
         '<label>Your email<input name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required></label>'+
         '<label>Demo code (from James)<input name="code" maxlength="30" autocomplete="off" autocapitalize="characters" required></label>'+
-        '<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>'+
+        '<div class="hp" aria-hidden="true"><input name="hp_zq" tabindex="-1" autocomplete="off" aria-hidden="true"></div>'+
         '<button type="submit" class="send">Send it to me</button>'+
         '<div class="msg" role="status"></div>'+
         '<p class="fine">One sample email, sent once. We don\'t keep your address or add you to any list.</p>'+
@@ -50,7 +50,7 @@
       box.querySelector('.open').onclick=function(){box.classList.add('on'); var b=f.biz; if(!b.value&&getBiz) b.value=getBiz()||''; f.first.focus();};
       f.onsubmit=function(e){
         e.preventDefault();
-        var d={template:template, industry:(f.industry?f.industry.value:''), first:f.first.value.trim(), biz:f.biz.value.trim(), email:f.email.value.trim(), code:f.code.value.trim(), website:f.website.value};
+        var d={template:template, industry:(f.industry?f.industry.value:''), first:f.first.value.trim(), biz:f.biz.value.trim(), email:f.email.value.trim(), code:f.code.value.trim(), website:f.hp_zq.value};
         if(!d.first||!d.biz||!/^\S+@\S+\.\S+$/.test(d.email)||!d.code){msg.className='msg bad';msg.textContent='Please fill in all four boxes.';return;}
         btn.disabled=true; msg.className='msg'; msg.textContent='Sending...';
         fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})

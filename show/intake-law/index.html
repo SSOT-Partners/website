@@ -81,7 +81,7 @@ input:focus,select:focus{outline:none;border-color:var(--orange)}
       <label>Your firm<input id="biz" maxlength="50" autocomplete="organization"></label>
       <label>Your email<input id="email" type="email" maxlength="254" autocomplete="email" inputmode="email"></label>
       <label>Demo code (from James)<input id="code" maxlength="30" autocomplete="off" autocapitalize="characters"></label>
-      <div class="hp" aria-hidden="true"><input id="website" tabindex="-1" autocomplete="off"></div>
+      <div class="hp" aria-hidden="true"><input id="hp_zq" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
     </div>
     <button class="go" id="go" type="button">Send the form</button>
     <div class="msg" id="msg" role="status"></div>
@@ -138,7 +138,7 @@ input:focus,select:focus{outline:none;border-color:var(--orange)}
     var msg=$('msg');
     if(!$('client').value.trim()){msg.className='msg bad';msg.textContent='Please add a (made-up) client name.';return;}
     if(!live){ preview(); return; }
-    var data={template:'intake', first:$('first').value.trim(), biz:$('biz').value.trim(), email:$('email').value.trim(), code:$('code').value.trim(), website:$('website').value,
+    var data={template:'intake', first:$('first').value.trim(), biz:$('biz').value.trim(), email:$('email').value.trim(), code:$('code').value.trim(), website:$('hp_zq').value,
       client:$('client').value.trim(), other:$('other').value.trim(), matter:$('matter').value, urgency:$('urgency').value, contact:$('contact').value};
     if(!data.first||!data.biz||!/^\S+@\S+\.\S+$/.test(data.email)||!data.code){msg.className='msg bad';msg.textContent='Please fill in your name, firm, email and the demo code.';return;}
     $('go').disabled=true; msg.className='msg'; msg.textContent='Sending...';
