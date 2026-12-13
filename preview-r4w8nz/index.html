@@ -90,6 +90,17 @@
   .svc .go{font-weight:800;color:var(--orange);text-decoration:none;font-size:.95rem}
   .svc .go:hover{text-decoration:underline}
   .svc .tag{font-size:.74rem;font-weight:700;color:var(--muted);margin-top:-6px;margin-bottom:12px}
+  .helphead{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:end;margin-bottom:8px}
+  .hj img{height:280px;width:auto;display:block;margin:0 auto}
+  .helphead .say{margin-bottom:16px;max-width:340px}
+  .helphead .say:after{left:-9px;top:auto;bottom:14px;margin:0;border:9px solid transparent;border-right-color:var(--petrol);border-left:0}
+  .more-h{color:var(--petrol);font-size:1.2rem;margin:36px 0 14px}
+  @media(max-width:800px){
+    .helphead{grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:start}
+    .hj img{height:190px}
+    .helphead .say{font-size:.85rem;margin-bottom:12px}
+    .helphead .say:after{bottom:auto;top:16px}
+  }
   .svc.alt{background:var(--bg);border-color:transparent}
 
   /* tools */
@@ -175,7 +186,7 @@
 <header class="bar"><div class="in">
   <a href="#top" aria-label="SSOT Partners home"><img src="../ssot-logo-reversed-compact.svg" alt="SSOT Partners"></a>
   <nav>
-    <a href="#what">What we do</a>
+    <a href="#what">Helpers</a>
     <a href="../show/">Demos</a>
     <a href="#how">How it works</a>
     <a href="#about">About</a>
@@ -217,9 +228,15 @@
 
 <section id="what" aria-labelledby="what-h">
   <div class="in">
-    <p class="k">What we set up</p>
-    <h2 id="what-h">Pick the one job that would help most.</h2>
-    <p class="sub">Each one is a small, fixed-price job. Most have a live demo you can try on your phone right now.</p>
+    <div class="helphead">
+      <div class="hj"><img src="../img/cartoon-james-present.svg" alt="Cartoon James introducing his automation helpers"></div>
+      <div>
+        <div class="say">These are my helpers. You pick one, I set it up and keep an eye on it.</div>
+        <p class="k">Your automation helpers</p>
+        <h2 id="what-h">Meet your automation helpers. Each one does one job.</h2>
+        <p class="sub">Each helper is a small, fixed-price job, and you can try every one on your phone right now.</p>
+      </div>
+    </div>
     <div class="grid3">
       <div class="svc"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div>
         <h3>More Google reviews</h3><p>Every finished job gets a friendly review request, and you're reminded to reply. More fresh reviews help you show up, and get picked.</p><a class="go" href="../show/reviews-365/#try">Try the demo &rsaquo;</a></div>
@@ -231,7 +248,10 @@
         <h3>New client form</h3><p>No more paper forms retyped by hand. New clients fill it in on their phone and you get a tidy summary in your inbox.</p><div class="tag">Law &middot; Vet &middot; Physio &middot; Financial adviser</div><a class="go" href="../show/intake/">Try the demo &rsaquo;</a></div>
       <div class="svc"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8l9 6 9-6"/></svg></div>
         <h3>Client newsletter</h3><p>A short, friendly email that keeps you front of mind. We set it up and load the first issue; after that it's a few minutes a month.</p><a class="go" href="../show/newsletter-law/">See a sample &rsaquo;</a></div>
-      <div class="svc"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+    </div>
+    <h3 class="more-h">More ways we help</h3>
+    <div class="grid3">
+      <div class="svc alt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
         <h3>Google tune-up</h3><p>Your Google profile done properly, your details the same everywhere, and a plan for reviews. So locals searching nearby find you.</p><a class="go" href="https://bookings.cloud.microsoft/book/SSOTPartners@ssotpartners.com.au/" target="_blank" rel="noopener">Ask about it &rsaquo;</a></div>
       <div class="svc alt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
         <h3>Websites and letterbox flyers</h3><p>A fast, phone-first website you can actually update, plus an A5 flyer with a QR code, so you can see who responds.</p><a class="go" href="https://bookings.cloud.microsoft/book/SSOTPartners@ssotpartners.com.au/" target="_blank" rel="noopener">Ask about it &rsaquo;</a></div>
@@ -296,6 +316,7 @@
     <p class="k">Questions</p>
     <h2 id="faq-h">Fair questions</h2>
     <details><summary>Is this AI?</summary><p>No. It's simple automation: clear rules you set, like "when a job's done, send the review request". It does the same thing every time, and you approve what goes out.</p></details>
+    <details><summary>What's the difference between automation and AI?</summary><p><b>Automation</b> follows rules you set: "when an invoice is 7 days overdue, send this reminder". It does exactly that, the same way every time, and you can see and change every rule. <b>AI</b> makes its own guesses, like writing a reply or deciding what a message means, so its answers can vary and need checking. Everything we set up is automation: predictable, simple to check, and easy to switch off. If you ever want AI for a particular job, we'll talk it through, but you never need it to get started.</p></details>
     <details><summary>Do I need to buy new software?</summary><p>Usually not. We build on Microsoft 365 or Google Workspace and the apps you already use. If something extra would genuinely help, we'll explain why and what it costs before you decide.</p></details>
     <details><summary>How much does it cost?</summary><p>Every job is quoted at a fixed price before we start, so there are no surprises. The first 30-minute review is free and there's no obligation.</p></details>
     <details><summary>I'm not very techy. Is that a problem?</summary><p>Not at all, that's who we built this for. We set it up, show you and your team how it works in plain English, and keep an eye on it afterwards.</p></details>
