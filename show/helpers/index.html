@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#083d5c">
-<title>Meet your helpers</title>
+<title>Meet your automation helpers</title>
 <style>
 :root{--petrol:#083d5c;--orange:#f05a0a;--ink:#1d2b36;--muted:#4a5a66;--bg:#f4f6f8;--line:#cfd8df;--sky:#6ea4c8}
 *{box-sizing:border-box}
@@ -24,6 +24,11 @@ a.pick b{display:block;color:var(--petrol);font-size:1.1rem}
 a.pick span{color:var(--muted);font-size:.95rem}
 a.pick i{margin-left:auto;color:var(--orange);font-style:normal;font-size:1.4rem}
 .other{font-size:.95rem;color:var(--muted);line-height:1.45;margin-top:18px}
+.guide{display:flex;align-items:center;gap:6px;margin:4px 0 14px}
+.guide img{height:160px;width:auto;flex:0 0 auto;margin-left:-8px}
+.guide .say{position:relative;flex:1;background:var(--petrol);color:#fff;border-radius:14px;padding:10px 12px;font-size:.92rem;line-height:1.4}
+.guide .say b{color:#ffb07f}
+.guide .say:before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:var(--petrol);border-left:0}
 .small{font-size:12px;color:var(--muted);text-align:center;margin-top:20px}
 </style>
 </head>
@@ -34,8 +39,9 @@ a.pick i{margin-left:auto;color:var(--orange);font-style:normal;font-size:1.4rem
 </header>
 <main>
 <svg width="0" height="0" style="position:absolute"><defs><g id="face"><circle cx="-14" cy="-4" r="6" fill="#fff"/><circle cx="14" cy="-4" r="6" fill="#fff"/><circle cx="-13" cy="-3" r="3" fill="#1d2b36"/><circle cx="15" cy="-3" r="3" fill="#1d2b36"/><path d="M-10 12 Q0 20 10 12" stroke="#1d2b36" stroke-width="3" fill="none" stroke-linecap="round"/></g></defs></svg>
-  <h1>Meet your helpers</h1>
-  <p class="lead">Each one does <b>one job</b>, using the software you already have. Pick a problem to see how they'd fix it.</p>
+  <h1>Meet your automation helpers</h1>
+  <div class="guide"><img src="../james/present.svg" alt="Cartoon James introducing his helpers"><div class="say">These are my helpers. Each one does <b>one job</b>, using the software you already have. I set them up and keep an eye on them.</div></div>
+  <p class="lead">Pick a problem to see how they'd fix it.</p>
 
   <a class="pick" href="https://demo.profitailab.com" target="_blank" rel="noopener">
     <svg viewBox="-40 -40 80 80"><rect x="-30" y="-34" width="60" height="70" rx="26" fill="#f05a0a"/><use href="#face"/></svg>
