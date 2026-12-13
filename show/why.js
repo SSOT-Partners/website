@@ -2,6 +2,7 @@
    Plain benefits, each backed by a sourced figure (see product/industry-reviews/outcome-stats.md).
    Rules: quote figures with their year, never round up, no claims we can't source. */
 (function(){
+  var HEAD = new URL('james/head.svg', (document.currentScript && document.currentScript.src) || location.href).href;
   var W = {
     reviews: {
       h: 'More good reviews means more people find you, and more of them pick you.',
@@ -88,6 +89,7 @@
     '.why li small{display:block;margin-top:3px;font-size:.72rem;color:#4a5a66}'+
     '.why .you{background:#e8f4ec;color:#1f8a4c;border-radius:10px;padding:10px 12px;font-size:.9rem;margin:0 0 12px}'+
     '.why .you b{color:#1f8a4c}'+
+    '.why .meet img{width:34px;height:34px;vertical-align:middle;margin-right:8px}'+
     '.why .meet{display:block;text-align:center;color:#083d5c;font-weight:800;font-size:.9rem;margin:0 0 12px;text-decoration:none}'+
     '.why .noai{background:#eef4f8;color:#083d5c;border-radius:10px;padding:10px 12px;font-size:.88rem;margin:0 0 12px}'+
     '.why button.x{width:100%;border:0;background:#f05a0a;color:#fff;font:inherit;font-weight:800;padding:12px;border-radius:10px;cursor:pointer}';
@@ -101,7 +103,7 @@
     var bg=document.createElement('div'); bg.className='why-bg'; bg.setAttribute('role','dialog'); bg.setAttribute('aria-modal','true');
     bg.innerHTML='<div class="why"><div class="k">What\'s in it for you</div><h2>'+d.h+'</h2><ol>'+
       d.pts.map(function(p){return '<li><b>'+p[0]+'</b><p>'+p[1]+'</p>'+(p[2]?'<small>Source: '+p[2]+'</small>':'')+'</li>'}).join('')+
-      '</ol><div class="you"><b>What it takes from you:</b> '+d.you+'</div><div class="noai"><b>Does this use AI?</b> Not unless you want it. This helper runs on simple automation: clear rules you set, like "when a job\'s done, send the review request". It does the same thing every time, and you approve what goes out. AI can be added on request, but it\'s not necessary.</div><a class="meet" href="/#about">Who sets this up? Meet James &rsaquo;</a><button type="button" class="x">Got it, show me how it works</button></div>';
+      '</ol><div class="you"><b>What it takes from you:</b> '+d.you+'</div><div class="noai"><b>Does this use AI?</b> Not unless you want it. This helper runs on simple automation: clear rules you set, like "when a job\'s done, send the review request". It does the same thing every time, and you approve what goes out. AI can be added on request, but it\'s not necessary.</div><a class="meet" href="/#about"><img src="'+HEAD+'" alt="">Who sets this up? Meet James &rsaquo;</a><button type="button" class="x">Got it, show me how it works</button></div>';
     document.body.appendChild(bg);
     function close(){bg.classList.remove('on');}
     b.onclick=function(){bg.classList.add('on'); if(!b._p){b._p=1; ping('why');}};

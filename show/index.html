@@ -45,6 +45,11 @@
   .tags .more{font-size:.72rem;color:var(--muted);align-self:center}
   .tryline{background:#fff4ec;border:1.5px dashed var(--orange);border-radius:12px;padding:10px 12px;font-size:.88rem;margin:0 0 14px;text-align:center}
   .tryline b{color:var(--orange)}
+  .guide{display:flex;align-items:center;gap:6px;margin:0 0 14px}
+  .guide img{height:150px;width:auto;flex:0 0 auto;margin-left:-6px}
+  .guide .say{position:relative;flex:1;background:var(--petrol);color:#fff;border-radius:14px;padding:10px 12px;font-size:.88rem;line-height:1.35}
+  .guide .say b{color:#ffb07f}
+  .guide .say:before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:var(--petrol);border-left:0}
   .about{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 18px;box-shadow:0 2px 10px rgba(8,61,92,.08);font-size:.92rem}
   .about .k{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:800}
   .about p{margin:6px 0 8px}
@@ -79,12 +84,12 @@
       <li>Business first, tech second: 25+ years in retail and consumer goods</li>
       <li>Fixed quotes, and a free 30-minute review to start</li>
     </ul>
-    <a class="meet" href="/#about"><img src="/img/cartoon-james-wave.svg" alt=""><span>G'day, I'm James. I set up and look after your helpers. <em>Meet me &rsaquo;</em></span></a>
+    <a class="meet" href="/#about"><img src="james/wave.svg" alt=""><span>G'day, I'm James. I set up and look after your helpers. <em>Meet me &rsaquo;</em></span></a>
   </section>
 
   <h1>See how it works</h1>
   <p class="lead">Short walk-throughs using the tools you already have.</p>
-  <div class="tryline"><b>Try it on your phone:</b> tap the orange button on any demo, and the real email lands in your inbox within a minute.</div>
+  <div class="guide"><img src="james/point.svg" alt="Cartoon James pointing"><div class="say"><b>Try it on your phone:</b> tap the orange button on any demo, and the real email lands in your inbox within a minute.</div></div>
 
   <a class="card helpers" href="helpers/">
     <div class="ico"><svg viewBox="-40 -40 80 80"><rect x="-30" y="-34" width="60" height="70" rx="26" fill="#fff"/><circle cx="-14" cy="-4" r="6" fill="#083d5c"/><circle cx="14" cy="-4" r="6" fill="#083d5c"/><path d="M-10 12 Q0 20 10 12" stroke="#083d5c" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>
