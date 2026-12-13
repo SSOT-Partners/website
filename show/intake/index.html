@@ -51,7 +51,7 @@ input:focus,select:focus{outline:none;border-color:var(--orange)}
   <div class="card">
     <div class="k">New client form</div>
     <h1 id="h1">No more scribbled phone notes</h1>
-    <div class="pick" role="tablist" aria-label="Pick a business"><button type="button" data-k="law">Law firm</button><button type="button" data-k="vet">Vet</button><button type="button" data-k="physio">Physio</button></div>
+    <div class="pick" role="tablist" aria-label="Pick a business"><button type="button" data-k="law">Law firm</button><button type="button" data-k="vet">Vet</button><button type="button" data-k="physio">Physio</button><button type="button" data-k="adviser">Adviser</button></div>
     <div class="vs">
       <div class="a"><b>Today</b><span id="today"></span></div>
       <div class="b"><b>With this</b><span id="withThis"></span></div>
@@ -131,7 +131,16 @@ input:focus,select:focus{outline:none;border-color:var(--orange)}
       other:null,pick:['Referral or claim',[['none','None'],['gp','GP referral (care plan)'],['work','WorkCover'],['tac','TAC'],['fund','Private health fund']]],
       urgency:[['week','As soon as possible'],['month','In the next couple of weeks'],['none','No rush']],
       check:function(c){return 'Create the patient file for '+c+' and check the referral details'},last:'Send the new-patient health form',
-      clientLine:'will be in touch within one business day to book your first appointment. Please bring any scans or referral letters.'}
+      clientLine:'will be in touch within one business day to book your first appointment. Please bring any scans or referral letters.'},
+    adviser:{biz:'Example Wealth & Lending',bizLbl:'Your practice',sub:'New client fact-find',h1:'No more paper fact-finds',
+      today:'A new client rings. Someone takes notes, posts out a thick paper fact-find, and then chases it for weeks.',
+      withThis:'The client fills in the basics on their phone. You get a tidy summary, they get the next steps straight away.',
+      to:'To the practice',list:'new-client list',matterLbl:'What would you like help with?',
+      reasons:[['retire','Planning for retirement','Send the online fact-find'],['super','Super and consolidating funds','Ask for the latest super statements'],['insure','Life or income insurance','Send the insurance needs questionnaire'],['invest','Investing or saving','Send the risk-profile questionnaire'],['loan','Buying a home (home loan)','Send the home-loan document checklist'],['refi','Refinancing a loan','Ask for the latest loan statement'],['review','Review of an existing plan','Pull last year\'s advice'],['other','Something else','Call to understand what\'s needed']],
+      other:['Partner\'s name (optional)','Alex Citizen'],pick:['Your situation',[['single','Single'],['couple','Couple'],['family','Family with children'],['business','Business owner'],['retired','Retired or nearly retired']]],
+      urgency:[['week','This week'],['month','In the next month'],['none','No rush']],
+      check:function(c,o){return 'Send '+c+(o?' and '+o:'')+' the Financial Services Guide and fact-find link'},last:'Set the annual review reminder',
+      clientLine:'will be in touch within one business day to arrange a first meeting. No account numbers by email: you\'ll get a secure upload link.'}
   };
   function opts(sel,list,selIdx){sel.innerHTML=list.map(function(o,i){return '<option value="'+o[0]+'"'+(i===selIdx?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')}
   var q=new URLSearchParams(location.search), d={};
@@ -144,14 +153,14 @@ input:focus,select:focus{outline:none;border-color:var(--orange)}
     kind=k; P=K[k];
     [].forEach.call(document.querySelectorAll('.pick button'),function(b){b.classList.toggle('on',b.getAttribute('data-k')===k)});
     var name=(k==='law'&&d.firm)?d.firm:P.biz;
-    $('firmHead').textContent=name; $('forLine').textContent='for '+(k==='law'&&d.firm?d.firm:(k==='law'?'a local law firm':k==='vet'?'a local vet clinic':'a local physio clinic'));
+    $('firmHead').textContent=name; $('forLine').textContent='for '+(k==='law'&&d.firm?d.firm:(k==='law'?'a local law firm':k==='vet'?'a local vet clinic':k==='adviser'?'a local financial adviser':'a local physio clinic'));
     $('formSub').textContent=P.sub+' · takes about a minute';
     $('h1').textContent=P.h1; $('today').textContent=P.today; $('withThis').textContent=P.withThis;
     $('bizLbl').textContent=P.bizLbl; $('toBiz').textContent=P.to; $('listName').textContent=P.list; $('matterLbl').textContent=P.matterLbl;
     if(!$('biz').dataset.typed) $('biz').value=(k==='law'&&d.firm)?d.firm:'';
     opts($('matter'),P.reasons,0); opts($('urgency'),P.urgency,1);
     $('otherWrap').style.display=P.other?'':'none'; if(P.other){$('otherLbl').textContent=P.other[0]; $('other').value=P.other[1];} else $('other').value='';
-    $('pickWrap').style.display=P.pick?'':'none'; if(P.pick){$('pickLbl').textContent=P.pick[0]; opts($('pick'),P.pick[1],k==='physio'?1:0);}
+    $('pickWrap').style.display=P.pick?'':'none'; if(P.pick){$('pickLbl').textContent=P.pick[0]; opts($('pick'),P.pick[1],(k==='physio'||k==='adviser')?1:0);}
     $('out').style.display='none'; $('msg').textContent=''; $('go').disabled=false;
     try{history.replaceState(null,'','?kind='+k+location.hash)}catch(e){}
   }
