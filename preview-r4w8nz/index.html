@@ -138,6 +138,10 @@
   .two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
   @media(max-width:800px){.two{grid-template-columns:1fr}}
   .about p{margin:0 0 14px}
+  .about .me{display:flex;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 16px;box-shadow:0 2px 10px rgba(8,61,92,.06)}
+  .about .me img{width:96px;height:96px;flex:0 0 96px}
+  .about .me p{margin:0}
+  @media(max-width:600px){.about .me img{width:76px;height:76px;flex-basis:76px}}
   .ticks{list-style:none;margin:0;padding:0}
   .ticks li{position:relative;padding:10px 0 10px 30px;border-bottom:1px solid var(--line)}
   .ticks li:last-child{border-bottom:0}
@@ -295,7 +299,10 @@
       <p class="k">Who we are</p>
       <h2 id="about-h">Local, personal, business first.</h2>
       <p><b>SSOT Partners helps local, owner-run businesses spend less time on admin and more time with customers.</b> We're based in Cheltenham and work with businesses right across Melbourne, usually 1 to 50 people with no IT team.</p>
-      <p>SSOT is run by James, with 25+ years in retail and consumer goods. That means we start with how your business makes money, then find the tech that helps.</p>
+      <div class="me">
+        <img src="../img/cartoon-james-head.svg" alt="Cartoon of James from SSOT Partners">
+        <p><b>G'day, I'm James.</b> I run SSOT, with 25+ years in retail and consumer goods. That means I start with how your business makes money, then find the tech that helps.</p>
+      </div>
       <p>SSOT stands for <b>Single Source of Truth</b>: your business information in one place, correct, up to date and easy to find. That's our promise: <b>Your Source of Truth</b>.</p>
     </div>
     <div>
