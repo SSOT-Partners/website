@@ -55,7 +55,20 @@
     }
   };
 
-  var seg = (location.pathname.match(/\/show\/([^\/]+)\//)||[])[1]||'';
+  // Demo counter: anonymous tally of opens and "Why" taps, live site only (see demo-sender 0002_demo_counter.sql).
+  // James's own phone: open any demo with #me once and it stops counting that device.
+  var API='https://sverybqlwqixbnthbbrs.supabase.co/functions/v1/clever-function';
+  var seg = (location.pathname.match(/\/show\/([^\/]+)\//)||[])[1]||(/\/show\/?$/.test(location.pathname)?'home':'');
+  try{ if(location.hash==='#me') localStorage.setItem('ssot-me','1'); }catch(e){}
+  function ping(ev){
+    try{
+      if(!/(^|\.)ssotpartners\.com\.au$/.test(location.hostname) || localStorage.getItem('ssot-me')) return;
+      var k=(new URLSearchParams(location.search).get('kind')||'').slice(0,10);
+      fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({ping:ev,page:seg,kind:k})}).catch(function(){});
+    }catch(e){}
+  }
+  if(seg) ping('open');
+
   var kind = seg.indexOf('review')===0?'reviews':seg.indexOf('paid')===0?'paid':seg.indexOf('winback')===0?'winback':seg.indexOf('intake')===0?'intake':seg.indexOf('newsletter')===0?'newsletter':'';
   var d = W[kind]; if(!d) return;
 
@@ -89,7 +102,7 @@
       '</ol><div class="you"><b>What it takes from you:</b> '+d.you+'</div><button type="button" class="x">Got it, show me how it works</button></div>';
     document.body.appendChild(bg);
     function close(){bg.classList.remove('on');}
-    b.onclick=function(){bg.classList.add('on');};
+    b.onclick=function(){bg.classList.add('on'); if(!b._p){b._p=1; ping('why');}};
     bg.onclick=function(e){if(e.target===bg)close();};
     bg.querySelector('.x').onclick=close;
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
