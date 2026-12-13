@@ -34,8 +34,9 @@
 
   /* top bar */
   .bar{position:sticky;top:0;z-index:20;background:rgba(8,61,92,.97);backdrop-filter:blur(6px)}
-  .bar .in{display:flex;align-items:center;gap:14px;height:60px}
-  .bar img{height:30px;width:auto;display:block}
+  .bar .in{display:flex;align-items:center;gap:14px;height:72px}
+  .bar img{height:46px;width:auto;display:block}
+  @media(max-width:480px){.bar img{height:40px}}
   .bar nav{margin-left:auto;display:flex;gap:22px;align-items:center}
   .bar nav a{color:var(--pale);text-decoration:none;font-size:.92rem;font-weight:600}
   .bar nav a:hover{color:#fff}

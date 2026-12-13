@@ -88,7 +88,6 @@
   <!-- cap -->
   <path d="M100 118 c0 -40 26 -64 60 -64 s60 24 60 64z" fill="#083d5c"/>
   <path d="M118 74 c12 -14 26 -20 42 -20" stroke="#0b4a6e" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <circle cx="160" cy="54" r="5" fill="#f05a0a"/>
   <!-- brim -->
   <path d="M94 118 c18 -8 42 -12 66 -12 s48 4 66 12 c-2 8 -6 12 -10 12 c-18 -6 -36 -8 -56 -8 s-38 2 -56 8 c-4 0 -8 -4 -10 -12z" fill="#f05a0a"/>
   <!-- cap logo -->
