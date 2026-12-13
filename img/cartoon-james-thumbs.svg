@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 640" role="img" aria-label="Cartoon James from SSOT Partners giving a thumbs up">
+  <title>Cartoon James, SSOT Partners</title>
+  <defs>
+    <style>.ssot{font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;font-weight:800}</style>
+  </defs>
+  <!-- ground shadow -->
+  <ellipse cx="160" cy="618" rx="96" ry="12" fill="#083d5c" opacity=".12"/>
+
+  <!-- legs -->
+  <path d="M128 470 h26 v80 h-26z" fill="#f0c29d"/>
+  <path d="M166 470 h26 v80 h-26z" fill="#f0c29d"/>
+  <!-- ankle socks -->
+  <rect x="126" y="546" width="30" height="12" rx="3" fill="#fff"/>
+  <rect x="164" y="546" width="30" height="12" rx="3" fill="#fff"/>
+
+  <!-- clean white sneakers: laces, stitching, small petrol heel tab -->
+  <g>
+    <path d="M122 566 c0 -8 6 -12 14 -12 h18 c6 0 10 4 12 10 c14 2 28 8 32 18 v14 h-76 z" fill="#ffffff" stroke="#8a98a3" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M120 596 h80 v8 c0 3 -2 5 -5 5 h-70 c-3 0 -5 -2 -5 -5z" fill="#e9eef2" stroke="#8a98a3" stroke-width="2"/>
+    <path d="M122 590 c20 2 44 2 72 -2" stroke="#8a98a3" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/>
+    <path d="M132 556 c-2 8 -2 16 2 22 c10 4 22 6 34 4" stroke="#8a98a3" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M142 560 l12 6 M154 560 l-12 6 M148 566 l12 6 M160 566 l-12 6" stroke="#4a5a66" stroke-width="2" stroke-linecap="round"/>
+    <path d="M172 574 c8 2 16 6 22 12" stroke="#8a98a3" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <rect x="121" y="562" width="5" height="12" rx="2" fill="#083d5c"/>
+  </g>
+  <g>
+    <path d="M160 566 c0 -8 6 -12 14 -12 h18 c6 0 10 4 12 10 c14 2 28 8 32 18 v14 h-76 z" fill="#ffffff" stroke="#8a98a3" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M158 596 h80 v8 c0 3 -2 5 -5 5 h-70 c-3 0 -5 -2 -5 -5z" fill="#e9eef2" stroke="#8a98a3" stroke-width="2"/>
+    <path d="M160 590 c20 2 44 2 72 -2" stroke="#8a98a3" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/>
+    <path d="M170 556 c-2 8 -2 16 2 22 c10 4 22 6 34 4" stroke="#8a98a3" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M180 560 l12 6 M192 560 l-12 6 M186 566 l12 6 M198 566 l-12 6" stroke="#4a5a66" stroke-width="2" stroke-linecap="round"/>
+    <path d="M210 574 c8 2 16 6 22 12" stroke="#8a98a3" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <rect x="159" y="562" width="5" height="12" rx="2" fill="#083d5c"/>
+  </g>
+
+  <!-- shorts -->
+  <path d="M106 372 h108 l6 104 h-56 l-4 -40 l-4 40 h-56 z" fill="#c9b48a"/>
+  <path d="M160 384 v48" stroke="#a8935f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M112 384 h96" stroke="#a8935f" stroke-width="3"/>
+
+  <!-- left arm (hanging) -->
+  <path d="M74 280 c-6 30 -8 66 -6 96 l20 2 c0 -28 2 -62 8 -92z" fill="#f0c29d"/>
+  <path d="M94 238 c-14 8 -20 24 -22 42 l24 6 c2 -14 4 -26 10 -36z" fill="#083d5c"/>
+  <circle cx="78" cy="384" r="13" fill="#f0c29d"/>
+  <path d="M72 280 l24 6" stroke="#f05a0a" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- right arm (thumbs up) -->
+  <path d="M240 250 L264 304" stroke="#f0c29d" stroke-width="20" stroke-linecap="round"/>
+  <path d="M264 304 L282 252" stroke="#f0c29d" stroke-width="19" stroke-linecap="round"/>
+  <path d="M214 230 c16 -2 28 4 36 12 l-14 22 c-8 -6 -16 -10 -26 -12z" fill="#083d5c"/>
+  <path d="M249 243 l-13 21" stroke="#f05a0a" stroke-width="5" stroke-linecap="round"/>
+  <rect x="270" y="228" width="26" height="26" rx="9" fill="#f0c29d"/>
+  <path d="M273 236 h20 M273 243 h20" stroke="#d9a57e" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="274" y="206" width="9" height="28" rx="4.5" fill="#f0c29d"/>
+
+  <!-- polo shirt -->
+  <path d="M100 232 c16 -10 36 -14 60 -14 s44 4 60 14 l-4 146 h-112z" fill="#083d5c"/>
+  <!-- collar -->
+  <path d="M136 220 l24 24 l-16 16 l-18 -30z" fill="#0b4a6e" stroke="#06324b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M184 220 l-24 24 l16 16 l18 -30z" fill="#0b4a6e" stroke="#06324b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M160 246 v34" stroke="#06324b" stroke-width="3"/>
+  <circle cx="160" cy="258" r="2.5" fill="#cfe3f0"/><circle cx="160" cy="272" r="2.5" fill="#cfe3f0"/>
+  <!-- chest logo -->
+  <text x="190" y="290" class="ssot" font-size="15" fill="#ffffff" text-anchor="middle" letter-spacing="1">SSOT</text>
+  <circle cx="190" cy="298" r="2.6" fill="#f05a0a"/>
+  <path d="M174 298 h12 M194 298 h12" stroke="#f05a0a" stroke-width="2" stroke-linecap="round"/>
+  <!-- hem -->
+  <path d="M104 372 h112" stroke="#06324b" stroke-width="4"/>
+
+  <!-- neck -->
+  <path d="M146 196 h28 v28 c-8 6 -20 6 -28 0z" fill="#e3ad85"/>
+
+  <!-- head -->
+  <ellipse cx="102" cy="150" rx="10" ry="14" fill="#f0c29d"/>
+  <ellipse cx="218" cy="150" rx="10" ry="14" fill="#f0c29d"/>
+  <path d="M104 130 c0 -26 24 -44 56 -44 s56 18 56 44 v26 c0 34 -24 54 -56 54 s-56 -20 -56 -54z" fill="#f0c29d"/>
+  <!-- sideburns / short hair under cap (brown, touch of grey) -->
+  <path d="M106 118 c-2 10 -2 22 0 34 l8 -4 c-2 -10 -2 -20 0 -28z" fill="#6b4a32"/>
+  <path d="M214 118 c2 10 2 22 0 34 l-8 -4 c2 -10 2 -20 0 -28z" fill="#6b4a32"/>
+  <path d="M107 140 l6 -2 M213 140 l-6 -2" stroke="#9a8c80" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- cap -->
+  <path d="M100 118 c0 -40 26 -64 60 -64 s60 24 60 64z" fill="#083d5c"/>
+  <path d="M118 74 c12 -14 26 -20 42 -20" stroke="#0b4a6e" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- brim -->
+  <path d="M94 118 c18 -8 42 -12 66 -12 s48 4 66 12 c-2 8 -6 12 -10 12 c-18 -6 -36 -8 -56 -8 s-38 2 -56 8 c-4 0 -8 -4 -10 -12z" fill="#f05a0a"/>
+  <!-- cap badge: small app mark, no patch (four lines merging into one orange line) -->
+  <g transform="translate(160 89) scale(0.088) translate(-205 -119)" fill="none" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#FFFFFF" d="M28 26 H188 C233 26 228 79 276 79 H320"/>
+    <path stroke="#6EA4C8" d="M28 88 H178 C214 88 207 124 247 124 H320"/>
+    <path stroke="#6EA4C8" d="M28 150 H178 C214 150 207 114 247 114 H320"/>
+    <path stroke="#FFFFFF" d="M28 212 H188 C233 212 228 159 276 159 H320"/>
+    <path stroke="#F05A00" d="M222 212 V150 C222 118 243 100 277 100 H382"/>
+    <g stroke="none" fill="#FFFFFF"><circle cx="28" cy="26" r="25"/><circle cx="28" cy="88" r="25"/><circle cx="28" cy="150" r="25"/><circle cx="28" cy="212" r="25"/></g>
+    <circle cx="382" cy="100" r="25" fill="#F05A00" stroke="none"/>
+  </g>
+
+  <!-- face -->
+  <path d="M128 140 q10 -7 20 -1" stroke="#6b4a32" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M172 139 q10 -6 20 1" stroke="#6b4a32" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="139" cy="154" rx="6" ry="7" fill="#1d2b36"/>
+  <ellipse cx="181" cy="154" rx="6" ry="7" fill="#1d2b36"/>
+  <circle cx="141" cy="151" r="2" fill="#fff"/><circle cx="183" cy="151" r="2" fill="#fff"/>
+  <path d="M157 160 q-5 12 2 15" stroke="#d4956a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="124" cy="176" rx="9" ry="5" fill="#f2a58a" opacity=".55"/>
+  <ellipse cx="196" cy="176" rx="9" ry="5" fill="#f2a58a" opacity=".55"/>
+  <!-- big smile -->
+  <path d="M134 180 q26 26 52 0 q-26 6 -52 0z" fill="#7a2a1e" stroke="#7a2a1e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M138 181.5 q22 5 44 0 l-2 6 q-20 4 -40 0z" fill="#ffffff"/>
+</svg>
