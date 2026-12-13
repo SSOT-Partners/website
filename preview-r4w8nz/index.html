@@ -133,6 +133,9 @@
     .say:after{left:-9px;bottom:auto;top:16px;margin:0;border:9px solid transparent;border-right-color:var(--petrol);border-left:0}
     .guide2 .say{order:2}
   }
+  .faqgrid{align-items:start}
+  .faqgrid .guide2{position:sticky;top:90px}
+  @media(max-width:800px){.faqgrid .guide2{position:static}}
   /* about */
   .about{background:var(--bg)}
   .two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
@@ -319,9 +322,12 @@
 </section>
 
 <section aria-labelledby="faq-h">
-  <div class="in" style="max-width:780px">
+  <div class="in" style="max-width:1000px">
     <p class="k">Questions</p>
     <h2 id="faq-h">Fair questions</h2>
+    <div class="howgrid faqgrid">
+    <div class="guide2"><div class="say">No silly questions here. If yours isn't listed, just ask me.</div><img src="../img/cartoon-james-think.svg" alt="Cartoon James thinking about a question"></div>
+    <div>
     <details><summary>Is this AI?</summary><p>No. It's simple automation: clear rules you set, like "when a job's done, send the review request". It does the same thing every time, and you approve what goes out.</p></details>
     <details><summary>What's the difference between automation and AI?</summary><p><b>Automation</b> follows rules you set: "when an invoice is 7 days overdue, send this reminder". It does exactly that, the same way every time, and you can see and change every rule. <b>AI</b> makes its own guesses, like writing a reply or deciding what a message means, so its answers can vary and need checking. Everything we set up is automation: predictable, simple to check, and easy to switch off. If you ever want AI for a particular job, we'll talk it through, but you never need it to get started.</p></details>
     <details><summary>Do I need to buy new software?</summary><p>Usually not. We build on Microsoft 365 or Google Workspace and the apps you already use. If something extra would genuinely help, we'll explain why and what it costs before you decide.</p></details>
@@ -329,6 +335,8 @@
     <details><summary>I'm not very techy. Is that a problem?</summary><p>Not at all, that's who we built this for. We set it up, show you and your team how it works in plain English, and keep an eye on it afterwards.</p></details>
     <details><summary>What happens to my data?</summary><p>It stays in your own accounts. We connect through official, secure connections, never by asking for your passwords. You own everything we set up, and you can switch it off at any time.</p></details>
     <details><summary>How long does it take?</summary><p>Most first jobs are small and quick to set up. We'll give you a realistic timeline with your quote, and test everything with you before it goes live.</p></details>
+  </div>
+    </div>
   </div>
 </section>
 
