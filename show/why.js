@@ -101,7 +101,7 @@
     var bg=document.createElement('div'); bg.className='why-bg'; bg.setAttribute('role','dialog'); bg.setAttribute('aria-modal','true');
     bg.innerHTML='<div class="why"><div class="k">What\'s in it for you</div><h2>'+d.h+'</h2><ol>'+
       d.pts.map(function(p){return '<li><b>'+p[0]+'</b><p>'+p[1]+'</p>'+(p[2]?'<small>Source: '+p[2]+'</small>':'')+'</li>'}).join('')+
-      '</ol><div class="you"><b>What it takes from you:</b> '+d.you+'</div><div class="noai"><b>Is this AI?</b> No. It\'s simple automation: clear rules you set, like "when a job\'s done, send the review request". It does the same thing every time, and you approve what goes out.</div><a class="meet" href="/#about">Who sets this up? Meet James &rsaquo;</a><button type="button" class="x">Got it, show me how it works</button></div>';
+      '</ol><div class="you"><b>What it takes from you:</b> '+d.you+'</div><div class="noai"><b>Does this use AI?</b> Not unless you want it. This helper runs on simple automation: clear rules you set, like "when a job\'s done, send the review request". It does the same thing every time, and you approve what goes out. AI can be added on request, but it\'s not necessary.</div><a class="meet" href="/#about">Who sets this up? Meet James &rsaquo;</a><button type="button" class="x">Got it, show me how it works</button></div>';
     document.body.appendChild(bg);
     function close(){bg.classList.remove('on');}
     b.onclick=function(){bg.classList.add('on'); if(!b._p){b._p=1; ping('why');}};
