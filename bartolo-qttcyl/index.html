@@ -25,9 +25,11 @@
   /* Header */
   header{position:sticky;top:0;z-index:10;background:rgba(28,27,25,.92);backdrop-filter:blur(8px);color:#fff}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .mark{text-decoration:none;line-height:1;text-align:center}
-  .mark b{display:block;font:600 20px/1 Inter,sans-serif;letter-spacing:.42em;margin-right:-.42em}
-  .mark small{display:block;font:400 9px/1 Inter,sans-serif;letter-spacing:.6em;margin:5px -.6em 0 0;opacity:.8}
+  .mark{text-decoration:none;line-height:1;display:flex;align-items:center;gap:12px;color:#fff}
+  .mark .mono{width:42px;height:42px;flex:none}
+  .mark b{display:block;font:500 19px/1 Inter,sans-serif;letter-spacing:.42em;margin-right:-.42em}
+  .mark small{display:block;font:400 8.5px/1 Inter,sans-serif;letter-spacing:.4em;margin:6px -.4em 0 0;color:#e8d9c3}
+  @media (max-width:420px){ .mark .mono{width:36px;height:36px} .mark b{font-size:16px} .mark small{font-size:7.5px} }
   nav{display:flex;gap:22px;align-items:center;font-size:14px}
   nav a{text-decoration:none;opacity:.85}
   nav .links{display:flex;gap:22px}
@@ -159,7 +161,7 @@
 
 <header>
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Bartolo Salon home"><b>BARTOLO</b><small>SALON</small></a>
+    <a class="mark" href="#top" aria-label="Bartolo Salon home"><svg class="mono" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="none" stroke="#e8d9c3" stroke-width="2"/><text x="36" y="50" text-anchor="middle" font-family="'Cormorant Garamond',Didot,'Bodoni 72',Georgia,serif" font-weight="600" font-size="40" fill="#e8d9c3">B</text><line x1="10" y1="36" x2="62" y2="36" stroke="#1c1b19" stroke-width="3"/></svg><span class="word"><b>BARTOLO</b><small>SALON · MENTONE</small></span></a>
     <nav>
       <span class="links">
         <a href="#smoothing">Smoothing</a>
