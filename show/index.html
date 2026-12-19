@@ -60,6 +60,13 @@
   .about .meet img{height:64px;width:auto;flex:0 0 auto}
   .about .meet span{flex:1}
   .about .meet em{font-style:normal;color:var(--orange)}
+  .meetd summary{list-style:none;cursor:pointer}
+  .meetd summary::-webkit-details-marker{display:none}
+  .meetd em i{font-style:normal}
+  .meetd .m2,.meetd[open] .m1{display:none}
+  .meetd[open] .m2{display:inline}
+  .meetd .bio{padding:4px 0 2px;font-size:.9rem}
+  .meetd .bio p{margin:6px 0 4px}
   .about li:before{content:"\2713";position:absolute;left:0;color:var(--orange);font-weight:800}
   .safe{background:#fff;border-left:4px solid var(--sky);border-radius:8px;padding:12px 14px;font-size:.88rem;margin-top:18px;box-shadow:0 2px 10px rgba(8,61,92,.06)}
   .safe b{color:var(--petrol)}
@@ -98,7 +105,10 @@
       <li>Business first, tech second: 25+ years in retail and consumer goods</li>
       <li>Fixed quotes, and a free 30-minute review to start</li>
     </ul>
-    <a class="meet" href="/#about"><img src="james/wave.svg" alt=""><span>G'day, I'm James. I set up and look after your helpers. <em>Meet me &rsaquo;</em></span></a>
+    <details class="meetd"><summary class="meet"><img src="james/wave.svg" alt=""><span>G'day, I'm James. I set up and look after your helpers. <em><i class="m1">Meet me &rsaquo;</i><i class="m2">Show less</i></em></span></summary>
+      <div class="bio"><p>I run SSOT, with 25+ years in retail and consumer goods. That means I start with how your business makes money, then find the tech that helps. I work with businesses right across Melbourne, usually 1 to 50 people with no IT team.</p>
+        <ul><li>A real person who comes to you</li><li>Fixed quotes, agreed before we start</li><li>A small number of clients at a time</li><li>Plain English, no jargon</li><li>You own everything we set up</li></ul></div>
+    </details>
   </section>
 
   <h1>See how it works</h1>
