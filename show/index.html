@@ -5,12 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>See how it works | SSOT Partners</title>
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#083d5c">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-title" content="SSOT Demos">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-startup-image" href="splash/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <style>
   :root{--petrol:#083d5c;--orange:#f05a0a;--ink:#1d2b36;--muted:#4a5a66;--bg:#f4f6f8;--line:#dde3e8;--sky:#6ea4c8}
   *{box-sizing:border-box}
@@ -85,6 +97,29 @@
   details.area[open] summary{border-bottom:1px solid var(--line)}
   details.area .inner{padding:10px 10px 2px;background:#f8fafb}
   details.area .inner .card{box-shadow:0 1px 6px rgba(8,61,92,.07)}
+  /* polish 19 Dec */
+  header .brand{padding-top:max(22px,calc(env(safe-area-inset-top) + 10px))}
+  .about p.short{margin:6px 0 4px;font-size:.96rem}
+  details.area{--ac:var(--orange)}
+  details.area .aico{background:var(--ac)}
+  details.area .at em{color:var(--ac)}
+  details.area .chev{border-color:var(--ac)}
+  details.area[open]{box-shadow:0 4px 18px rgba(8,61,92,.12)}
+  details.area[open] summary{border-bottom-color:transparent;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 9%,#fff),#fff)}
+  details.area .inner .card .ico{background:var(--ac)}
+  details.area .inner .card{align-items:flex-start}
+  details.area .inner .card .ico{margin-top:2px}
+  details.area[open] .inner{animation:slidein .28s ease-out}
+  @keyframes slidein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .tags .more{flex-basis:100%;margin-bottom:-2px}
+  .card.soon{opacity:1;position:relative;background:#fbfcfd;border:1.5px dashed #d5dde3;box-shadow:none}
+  .card.soon .ico{background:#9aa8b3!important}
+  .card.soon b{color:#5d6d79}
+  .card.soon .ribbon{position:absolute;top:10px;right:10px;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);border:1.5px solid var(--orange);border-radius:20px;padding:2px 8px;background:#fff}
+  .card.soon b{padding-right:96px}
+  .card,details.area summary,a.trybig,.tag,.meet{transition:transform .12s ease,box-shadow .2s ease}
+  a.card:active,details.area summary:active,a.trybig:active,a.tag:active,.meet:active{transform:scale(.98)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   footer{color:#6b7b86;font-size:.85rem;text-align:center;margin-top:18px}
   footer b{color:#4a5a66}
 </style>
@@ -98,16 +133,10 @@
 <main>
   <section class="about" aria-label="About SSOT Partners">
     <div class="k">Who we are</div>
-    <p><b>SSOT Partners helps local, owner-run businesses spend less time on admin and more time with customers.</b> We connect the tools you already use, like your email, accounts and calendar, so everyday jobs happen on their own: getting paid, getting reviews, keeping in touch.</p>
-    <p>SSOT stands for <b>Single Source of Truth</b>: your business information in one place, correct, up to date and easy to find. That's our promise: <b>Your Source of Truth</b>.</p>
-    <ul>
-      <li>Local, based in Cheltenham, Melbourne</li>
-      <li>Business first, tech second: 25+ years in retail and consumer goods</li>
-      <li>Fixed quotes, and a free 30-minute review to start</li>
-    </ul>
+    <p class="short"><b>Local help for owner-run businesses.</b> We connect the tools you already use, so everyday jobs like getting paid and getting reviews happen on their own.</p>
     <details class="meetd"><summary class="meet"><img src="james/wave.svg" alt=""><span>G'day, I'm James. I set up and look after your helpers. <em><i class="m1">Meet me &rsaquo;</i><i class="m2">Show less</i></em></span></summary>
-      <div class="bio"><p>I run SSOT, with 25+ years in retail and consumer goods. That means I start with how your business makes money, then find the tech that helps. I work with businesses right across Melbourne, usually 1 to 50 people with no IT team.</p>
-        <ul><li>A real person who comes to you</li><li>Fixed quotes, agreed before we start</li><li>A small number of clients at a time</li><li>Plain English, no jargon</li><li>You own everything we set up</li></ul></div>
+      <div class="bio"><p>SSOT stands for <b>Single Source of Truth</b>: your business information in one place, correct and easy to find.</p><p>I run SSOT, with 25+ years in retail and consumer goods. That means I start with how your business makes money, then find the tech that helps. I work with businesses right across Melbourne, usually 1 to 50 people with no IT team.</p>
+        <ul><li>Local, based in Cheltenham</li><li>A real person who comes to you</li><li>Fixed quotes, agreed before we start</li><li>A small number of clients at a time</li><li>Plain English, no jargon</li><li>You own everything we set up</li></ul></div>
     </details>
   </section>
 
@@ -122,7 +151,7 @@
   </a>
 
   <h2>Pick an area of your business</h2>
-  <details class="area" data-area="sales">
+  <details class="area" data-area="sales" style="--ac:#f05a0a">
     <summary><div class="aico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><div class="at"><b>Win more work</b><em>Sales</em><span>Never miss a lead · Win back past customers</span></div><i class="chev" aria-hidden="true"></i></summary>
     <div class="inner">
     <div class="card partner">
@@ -135,11 +164,11 @@
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
       <div><b><a href="winback-365/#try">Win back past customers</a></b><span>Friendly check-ins at the right time of year.</span>
         <a class="trybig" href="winback-365/#try">Try it on your phone &rsaquo;</a>
-        <div class="tags"><span class="more">Or walk through it:</span><a class="tag" href="helpers/winback.html">Simple version</a><a class="tag ms" href="winback-365/">Microsoft 365</a><a class="tag g" href="winback-google/">Google</a></div></div>
+        <div class="tags"><span class="more">Or walk through it</span><a class="tag" href="helpers/winback.html">Simple</a><a class="tag ms" href="winback-365/">Microsoft</a><a class="tag g" href="winback-google/">Google</a></div></div>
     </div>
     </div>
   </details>
-  <details class="area" data-area="marketing">
+  <details class="area" data-area="marketing" style="--ac:#2477b3">
     <summary><div class="aico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div class="at"><b>Get found</b><em>Marketing</em><span>Digital health check · Google reviews · Client newsletter</span></div><i class="chev" aria-hidden="true"></i></summary>
     <div class="inner">
     <div class="card">
@@ -152,7 +181,7 @@
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div>
       <div><b><a href="reviews-365/#try">More Google reviews</a></b><span>Every finished job gets a simple review link.</span>
         <a class="trybig" href="reviews-365/#try">Try it on your phone &rsaquo;</a>
-        <div class="tags"><span class="more">Or walk through it:</span><a class="tag" href="helpers/reviews.html">Simple version</a><a class="tag ms" href="reviews-365/">Microsoft 365</a><a class="tag g" href="reviews-google/">Google</a></div></div>
+        <div class="tags"><span class="more">Or walk through it</span><a class="tag" href="helpers/reviews.html">Simple</a><a class="tag ms" href="reviews-365/">Microsoft</a><a class="tag g" href="reviews-google/">Google</a></div></div>
     </div>
     <div class="card">
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8l9 6 9-6"/></svg></div>
@@ -162,23 +191,23 @@
     </div>
     </div>
   </details>
-  <details class="area" data-area="finance">
+  <details class="area" data-area="finance" style="--ac:#178a68">
     <summary><div class="aico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div><div class="at"><b>Get paid</b><em>Finance</em><span>Get paid faster · Trade account applications</span></div><i class="chev" aria-hidden="true"></i></summary>
     <div class="inner">
     <div class="card">
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
       <div><b><a href="paid-365/#try">Get paid faster</a></b><span>Quotes become invoices, reminders go out on time.</span>
         <a class="trybig" href="paid-365/#try">Try it on your phone &rsaquo;</a>
-        <div class="tags"><span class="more">Or walk through it:</span><a class="tag" href="helpers/paid.html">Simple version</a><a class="tag ms" href="paid-365/">Microsoft 365</a><a class="tag g" href="paid-google/">Google</a></div></div>
+        <div class="tags"><span class="more">Or walk through it</span><a class="tag" href="helpers/paid.html">Simple</a><a class="tag ms" href="paid-365/">Microsoft</a><a class="tag g" href="paid-google/">Google</a></div></div>
     </div>
-    <div class="card soon">
+    <div class="card soon"><i class="ribbon">Coming soon</i>
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div>
       <div><b>Trade account applications</b><span>New trade customers apply on their phone, and the account lands in your system ready to approve.</span>
-        <div class="tags"><span class="tag soon">Coming soon</span></div></div>
+        <div class="tags"></div></div>
     </div>
     </div>
   </details>
-  <details class="area" data-area="admin">
+  <details class="area" data-area="admin" style="--ac:#7357c4">
     <summary><div class="aico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><div class="at"><b>Less admin</b><em>Admin</em><span>New client form · Faster staff forms</span></div><i class="chev" aria-hidden="true"></i></summary>
     <div class="inner">
     <div class="card">
@@ -187,10 +216,10 @@
         <a class="trybig" href="intake/">Try it on your phone &rsaquo;</a>
         <div class="tags"><span class="tag">Law</span><span class="tag">Vet</span><span class="tag">Physio</span><span class="tag">Adviser</span></div></div>
     </div>
-    <div class="card soon">
+    <div class="card soon"><i class="ribbon">Coming soon</i>
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h3"/><path d="M15 15l2 2 3-4"/></svg></div>
       <div><b>Faster staff forms</b><span>Expense claims, job sheets, leave requests: a helper inside the tools you already use fills in the routine parts, so your team just checks and sends.</span>
-        <div class="tags"><span class="tag soon">Coming soon</span><span class="tag ms">Microsoft Forms</span><span class="tag">Jotform</span></div></div>
+        <div class="tags"><span class="tag ms">Microsoft Forms</span><span class="tag">Jotform</span></div></div>
     </div>
     </div>
   </details>
