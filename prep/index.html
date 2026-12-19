@@ -164,7 +164,9 @@ function save(){
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null'); if(d) f.querySelectorAll('input,textarea').forEach((el,i)=>{if(i>=d.length)return; if(el.type==='checkbox'||el.type==='radio') el.checked=d[i]; else el.value=d[i];});}catch(e){}
 progress();
 f.addEventListener('input',save); f.addEventListener('change',save);
-function subject(){const b=(f.querySelector('[name=Business]').value||'').trim(); return 'Pre-review answers'+(b?' – '+b:'');}
+const HEALTH=new URLSearchParams(location.search).get('for')==='health';
+if(HEALTH){const h=document.querySelector('h1'); if(h) h.textContent='Before your free digital health check';}
+function subject(){const b=(f.querySelector('[name=Business]').value||'').trim(); return (HEALTH?'Health check request':'Pre-review answers')+(b?' – '+b:'');}
 document.getElementById('send').onclick=()=>{
   location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(collect());
 };
