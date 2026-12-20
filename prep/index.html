@@ -165,8 +165,8 @@ try{const d=JSON.parse(localStorage.getItem(KEY)||'null'); if(d) f.querySelector
 progress();
 f.addEventListener('input',save); f.addEventListener('change',save);
 const HEALTH=new URLSearchParams(location.search).get('for')==='health';
-if(HEALTH){const h=document.querySelector('h1'); if(h) h.textContent='Before your free digital health check';}
-function subject(){const b=(f.querySelector('[name=Business]').value||'').trim(); return (HEALTH?'Health check request':'Pre-review answers')+(b?' – '+b:'');}
+if(HEALTH){const h=document.querySelector('h1'); if(h) h.textContent='Before your free visibility check';}
+function subject(){const b=(f.querySelector('[name=Business]').value||'').trim(); return (HEALTH?'Visibility check request':'Pre-review answers')+(b?' – '+b:'');}
 document.getElementById('send').onclick=()=>{
   location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(collect());
 };

@@ -2,7 +2,7 @@
 <html lang="en-AU"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Digital health check | SSOT Partners</title>
+<title>Visibility check | SSOT Partners</title>
 <style>
 :root{--navy:#083d5c;--orange:#f05a0a;--ink:#1d2b36;--grey:#4a5b68;--soft:#f3f7fa;--g:#178a68;--a:#e09b0b;--r:#d63031}
 *{box-sizing:border-box}
@@ -62,7 +62,7 @@ textarea{min-height:64px;resize:vertical}
 </style></head><body>
 
 <div id="check">
-  <div class="top"><img src="logo.svg" alt="SSOT Partners" style="filter:brightness(0) invert(1)"><h1>Quick digital health check</h1><p>5–10 minutes. Tick what you find; the lights set themselves.</p></div>
+  <div class="top"><img src="logo.svg" alt="SSOT Partners" style="filter:brightness(0) invert(1)"><h1>Quick visibility check</h1><p>5–10 minutes. Tick what you find; the lights set themselves.</p></div>
 
   <div class="card">
     <label class="f" for="biz">Business name</label><input type="text" id="biz" placeholder="e.g. Bayside Barbers">
@@ -145,7 +145,7 @@ function build(){
   const fixes=[];AREAS.forEach(A=>(S.t[A.k]||[]).forEach(j=>{const f=A.items[j][1];if(!fixes.includes(f))fixes.push(f)}));
   const what=esc(S.what||"your service"), where=esc(S.where||"your suburb");
   $("page").innerHTML=`
-  <header><img src="logo.svg" alt="SSOT Partners" style="filter:brightness(0) invert(1)"><div class="t"><h1>Digital health check</h1><p>${esc(S.biz||"Your business")} · ${d}</p></div></header>
+  <header><img src="logo.svg" alt="SSOT Partners" style="filter:brightness(0) invert(1)"><div class="t"><h1>Visibility check</h1><p>${esc(S.biz||"Your business")} · ${d}</p></div></header>
   <main>
    <div class="score"><div><div class="big">${g}<small> of ${L.filter(x=>x!=="n").length}</small></div><div class="dots">${L.map(c=>`<i style="background:${COL[c]}"></i>`).join("")}</div></div>
     <p>How you show up when locals look for a <b>${what}</b> near <b>${where}</b>: on Google, in reviews, on your website and when they ask AI who&rsquo;s best nearby. Green means looking good. Amber and red are where customers may be slipping past you.</p></div>
