@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Moorabbin Spring Works: forged in fire, fitted in Moorabbin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--soot:#13110f;--soot2:#1d1a17;--rule:#3a332c;--ash:#b9afa3;--bone:#f3ece2;--ember:#ff7a1f;--hot:#ffc861;--ink:#211c17;--mute:#6a5f53}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--soot);color:var(--bone);font:400 18px/1.6 Barlow,system-ui,sans-serif}
+.w{width:min(1120px,100% - 40px);margin:0 auto}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.6vw,60px)}
+h3{font-size:27px;font-weight:700;line-height:1.1}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+section{padding:clamp(64px,9vw,112px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:3px;font-weight:600;text-decoration:none;border:2px solid var(--ember);background:var(--ember);color:#1b0e04;font-family:inherit;font-size:18px;cursor:pointer}
+.btn:hover{background:var(--hot);border-color:var(--hot)}
+.btn.line{background:none;color:var(--bone);border-color:#7b6e60}
+.btn.line:hover{border-color:var(--bone)}
+.draft{background:var(--hot);color:#251600;font-size:15px;font-weight:600;padding:8px 0;text-align:center}
+header{position:sticky;top:0;z-index:5;background:rgba(19,17,15,.96);border-bottom:1px solid var(--rule)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{font:900 23px/1 "Big Shoulders Display",Impact,sans-serif;text-decoration:none}
+nav{display:flex;align-items:center;gap:26px;font-size:16px}
+nav a:not(.btn){text-decoration:none;color:var(--ash)}
+nav a:not(.btn):hover{color:var(--bone)}
+nav .btn{min-height:44px;padding:6px 18px;font-size:16px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;padding:clamp(48px,7vw,88px) 0 0;background:radial-gradient(75% 60% at 50% 100%,#6b2606 0,#351506 38%,var(--soot) 76%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .w{position:relative}
+.hero h1{font-size:clamp(58px,10vw,128px);line-height:.88}
+.hero h1 span{display:block}
+.hero h1 .f{color:var(--ember)}
+.hero p{font-size:clamp(18px,2vw,21px);margin:26px 0 30px;color:#e2d6c7;max-width:54ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.pack{display:block;width:min(940px,118%);margin:18px auto 0;transform:translateX(0)}
+.glow{animation:heat 4.5s ease-in-out infinite}
+@keyframes heat{50%{opacity:.5}}
+.line2{border-block:1px solid var(--rule);background:var(--soot2)}
+.line2 .w{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding:22px 0;color:var(--ash);font-size:17px}
+.line2 b{color:var(--bone);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.two>*{min-width:0}
+.stack>*+*{margin-top:20px}
+.ash{color:var(--ash)}
+.slot{border:2px dashed #75614d;background:repeating-linear-gradient(135deg,#231e19 0 14px,#1d1915 14px 28px);color:var(--ash);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:22px;font-size:16px;line-height:1.45}
+.slot b{color:var(--bone);font-weight:600;font-size:18px}
+.r169{aspect-ratio:16/9}.r43{aspect-ratio:4/3}.r11{aspect-ratio:1}
+.steps{list-style:none;counter-reset:s;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.steps li{counter-increment:s;padding:24px 22px 0 0;border-top:6px solid}
+.steps li:nth-child(1){border-color:#ffd98a}.steps li:nth-child(2){border-color:#ff7a1f}.steps li:nth-child(3){border-color:#a13c12}.steps li:nth-child(4){border-color:#76808a}
+.steps h3::before{content:counter(s) ". "}
+.steps p{margin-top:10px;color:var(--ash);font-size:17px}
+.light{background:var(--bone);color:var(--ink)}
+.light .ash{color:var(--mute)}
+.jobs{margin:40px 0 0;border-top:2px solid var(--ink)}
+.jobs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid #cfc3b3;align-items:baseline}
+.jobs dt{font:700 28px/1.1 "Big Shoulders Display",Impact,sans-serif}
+.jobs dd{margin:0;color:#4c4339}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
+figure{margin:0}
+blockquote{margin:0;font-size:19px;line-height:1.5}
+figcaption{margin-top:14px;color:var(--ash);font-size:16px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:16px}
+input,textarea{font:inherit;font-weight:400;padding:12px;border:1px solid #9d8f7d;border-radius:3px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:110px}
+.contact{margin:26px 0 0;display:grid;gap:16px}
+.contact dt{font-weight:600}.contact dd{margin:0;color:#4c4339}
+.notes{background:#fff3d6;color:#33240a;padding:48px 0}
+.notes h2{font-size:32px}
+.notes ul{margin:18px 0 0;padding-left:20px;columns:2;column-gap:48px}
+.notes li{margin-bottom:10px;break-inside:avoid}
+footer{padding:36px 0 110px;color:var(--ash);font-size:16px}
+.mbar{display:none}
+@media(max-width:860px){
+ nav a:not(.btn){display:none}
+ .two,.quotes{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+ .notes ul{columns:1}
+}
+@media(max-width:560px){
+ .steps{grid-template-columns:1fr}
+ .jobs div{grid-template-columns:1fr}
+ .hero .cta .btn{flex:1 1 100%}
+ .pack{width:112%;margin-left:-6%}
+ .mbar{display:flex;gap:10px;position:fixed;inset:auto 0 0;padding:10px 12px;background:rgba(19,17,15,.97);border-top:1px solid var(--rule);z-index:6}
+ .mbar .btn{flex:1;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="draft">Draft for Gordon and Jen. Nothing here is live.</div>
+<header><div class="w">
+  <a class="logo" href="#top">Moorabbin Spring Works</a>
+  <nav aria-label="Main"><a href="#forge">The forge</a><a href="#work">What we do</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a class="btn" href="tel:0395533446">Call Gordon</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="top">
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="w">
+    <h1><span class="f">Forged in fire.</span><span>Fitted in Moorabbin.</span></h1>
+    <p>Springs made by hand in our own workshop, to suit your vehicle and the way you use it. Utes, 4WDs, trucks, race cars and the classics nobody stocks parts for.</p>
+    <div class="cta"><a class="btn" href="tel:0395533446">Call (03) 9553 3446</a><a class="btn line" href="#quote">Tell us about your vehicle</a></div>
+    <svg class="pack" viewBox="0 0 800 300" role="img" aria-label="A leaf spring pack glowing hot from the furnace">
+      <defs>
+        <linearGradient id="m" gradientUnits="userSpaceOnUse" x1="50" x2="750" y1="0" y2="0"><stop offset="0" stop-color="#59524b"/><stop offset=".2" stop-color="#a8370b"/><stop offset=".38" stop-color="#ff7a1f"/><stop offset=".5" stop-color="#ffe0a0"/><stop offset=".62" stop-color="#ff7a1f"/><stop offset=".8" stop-color="#a8370b"/><stop offset="1" stop-color="#59524b"/></linearGradient>
+        <filter id="b" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+        <g id="l" fill="none" stroke="url(#m)" stroke-width="18"><path d="M60 90Q400 250 740 90"/><path d="M130 141.5Q400 242.4 670 141.5"/><path d="M200 186.3Q400 241.7 600 186.3"/><path d="M270 224.3Q400 247.7 530 224.3"/></g>
+      </defs>
+      <use href="#l" class="glow" filter="url(#b)"/>
+      <use href="#l"/>
+      <g fill="none" stroke="#59524b" stroke-width="11"><circle cx="50" cy="80" r="15"/><circle cx="750" cy="80" r="15"/></g>
+      <g fill="#2b2622" stroke="#6e645a" stroke-width="2"><rect x="368" y="152" width="14" height="106" rx="3"/><rect x="418" y="152" width="14" height="106" rx="3"/><rect x="356" y="246" width="88" height="14" rx="3"/></g>
+    </svg>
+  </div>
+</section>
+
+<div class="line2"><div class="w"><span><b>About 75 years</b> in business</span><span><b>4.6 stars</b> from 25 Google reviews</span><span><b>Family owned</b> in Moorabbin</span></div></div>
+
+<section id="forge"><div class="w">
+  <div class="two">
+    <div class="stack">
+      <h2>Most springs come in a box. Ours start in a furnace.</h2>
+      <p class="ash">When a part is worn out, discontinued or was never quite right, we can make one. We heat the steel, shape it by hand and set it for your vehicle, your load and your ride height.</p>
+      <p class="ash">It's an old trade, and not many workshops still do it.</p>
+    </div>
+    <div class="slot r169"><b>Forging video goes here, 45 seconds</b>Furnace door opens, steel comes out glowing, hammer, sparks, then the finished spring going onto the vehicle.</div>
+  </div>
+  <ol class="steps">
+    <li><h3>Heat</h3><p>The steel goes into the furnace until it glows and can be worked.</p></li>
+    <li><h3>Shape</h3><p>It's formed by hand to the curve your vehicle needs.</p></li>
+    <li><h3>Harden</h3><p>Heating and cooling gives the steel its spring and its strength.</p></li>
+    <li><h3>Fit</h3><p>It goes onto your vehicle, and we check the height and the ride.</p></li>
+  </ol>
+</div></section>
+
+<section class="light" id="work"><div class="w">
+  <h2>What we make and mend</h2>
+  <dl class="jobs">
+    <div><dt>Utes and 4WDs</dt><dd>Sitting low with a load on, or set up for towing and touring. We restore the height and firm up the ride.</dd></div>
+    <div><dt>Vintage and classic cars</dt><dd>Can't buy the spring any more? Bring us the old one and we'll talk about making it again.</dd></div>
+    <div><dt>Trucks</dt><dd>Leaf springs repaired, reset or replaced, for light and heavy vehicles.</dd></div>
+    <div><dt>Race and custom builds</dt><dd>Springs made for the way the car is built and driven.</dd></div>
+    <div><dt>Everyday cars and vans</dt><dd>Worn or broken springs sorted, with a straight answer on what needs doing and what doesn't.</dd></div>
+  </dl>
+</div></section>
+
+<section id="story"><div class="w two">
+  <div class="slot r43"><b>Old black-and-white photo goes here</b>The workshop in its early days, or the family out the front.</div>
+  <div class="stack">
+    <h2>Same trade. Same suburb. Same family.</h2>
+    <p class="ash">Moorabbin Spring Works has been looking after springs for about 75 years. Cars have changed a lot in that time. Hot steel, a good eye and doing the job properly haven't.</p>
+    <p class="ash">These days it's Gordon you'll talk to, and Gordon who'll look at your vehicle.</p>
+    <a class="btn line" href="tel:0395533446">Talk to Gordon</a>
+  </div>
+</div></section>
+
+<section id="reviews" style="background:var(--soot2)"><div class="w">
+  <h2>What customers say</h2>
+  <div class="quotes">
+    <figure><blockquote>"When you need the job done right just see Gordon at Moorabbin Spring works… Simply over the top service. Great job and at a reasonable price."</blockquote><figcaption>George, Google review</figcaption></figure>
+    <figure><blockquote>"Gordon was very helpful and knowledgeable. He sorted out my long running rear sag issues on bt50 trade ute… It has completely changed the ride quality."</blockquote><figcaption>Kyle, Google review</figcaption></figure>
+    <figure><blockquote>"Excellent knowledge, good price and incredibly helpful. Gordon was good enough to squeeze me in at short notice as we were off travelling."</blockquote><figcaption>Google review</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="light" id="quote"><div class="w two" style="align-items:start">
+  <div>
+    <h2>Tell us what you drive</h2>
+    <p class="ash" style="margin-top:18px">Send the details, or ring and have a chat. A photo of the old spring helps.</p>
+    <dl class="contact">
+      <div><dt>Phone</dt><dd><a href="tel:0395533446">(03) 9553 3446</a></dd></div>
+      <div><dt>Workshop</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=62+Levanswell+Rd+Moorabbin+VIC+3189" target="_blank" rel="noopener">62 Levanswell Rd, Moorabbin VIC 3189</a></dd></div>
+      <div><dt>Hours</dt><dd>Monday to Friday, 8 am to 5 pm</dd></div>
+    </dl>
+    <div class="slot r169" style="margin-top:28px;color:#d6cbbd"><b>Photo of Gordon goes here</b>At the furnace or beside a finished job.</div>
+  </div>
+  <form id="f">
+    <label>Your name<input type="text" autocomplete="name"></label>
+    <label>Phone<input type="tel" autocomplete="tel"></label>
+    <label>Vehicle<input type="text" placeholder="Year, make and model"></label>
+    <label>What do you need?<textarea placeholder="Such as: rear sits low when loaded"></textarea></label>
+    <button class="btn" type="submit">Send enquiry</button>
+    <p id="msg" role="status" style="font-size:16px;color:var(--mute)">Draft only. This form doesn't send yet.</p>
+  </form>
+</div></section>
+
+<section class="notes"><div class="w">
+  <h2>Gordon, please check before this goes live</h2>
+  <p style="margin-top:10px">This box comes off the finished site.</p>
+  <ul>
+    <li>Do you heat, shape and harden springs in your own workshop? Are the four steps right?</li>
+    <li>What do you make yourself, and what do you buy in?</li>
+    <li>Is it about 75 years, and has it been in the family, and in Moorabbin, the whole time?</li>
+    <li>Do you want vintage, race and custom work? Any jobs you'd rather not get?</li>
+    <li>Can we say "Australian made"? Where does the steel come from? It's left off for now.</li>
+    <li>Are you one of the only workshops in Victoria doing this? Also left off for now.</li>
+    <li>Do custom springs need approval for road use? If so, we'll say so here.</li>
+    <li>Which name do you want: "Moorabbin Spring Works", or the "Car &amp; Truck Spring Repairs" name on Google?</li>
+    <li>Are the hours right, and where should enquiries be sent?</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="w">Moorabbin Spring Works, 62 Levanswell Rd, Moorabbin VIC 3189</div></footer>
+<div class="mbar"><a class="btn" href="tel:0395533446">Call Gordon</a><a class="btn line" href="#quote">Ask us</a></div>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').textContent="Thanks for trying it. This is a draft, so nothing was sent."});
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var c=document.getElementById('embers'),x=c.getContext('2d'),W,H,p=[],on=true;
+  function size(){var d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  function mk(a){return{x:W*(.2+.6*Math.random()),y:a?H*Math.random():H-60*Math.random(),v:.4+Math.random()*1.1,d:(Math.random()-.5)*.5,r:.7+Math.random()*1.7,p:Math.random()*6}}
+  size();addEventListener('resize',size);for(var i=0;i<(W<600?26:55);i++)p.push(mk(true));
+  new IntersectionObserver(function(e){var was=on;on=e[0].isIntersecting;if(on&&!was)go()}).observe(c);
+  function go(){if(!on)return;x.clearRect(0,0,W,H);p.forEach(function(q,i){q.y-=q.v;q.x+=q.d+Math.sin(q.y/40+q.p)*.3;var a=Math.max(0,Math.min(1,q.y/H));if(q.y<H*.08){p[i]=mk();return}x.globalAlpha=a*.85;x.fillStyle=q.r>1.6?'#ffc861':'#ff7a1f';x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill()});x.globalAlpha=1;requestAnimationFrame(go)}
+  go();
+})();
+</script>
+</body>
+</html>
