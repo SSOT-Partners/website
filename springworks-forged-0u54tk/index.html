@@ -10,7 +10,7 @@
 <style>
 :root{--soot:#13110f;--soot2:#1d1a17;--rule:#3a332c;--ash:#b9afa3;--bone:#f3ece2;--ember:#ff7a1f;--hot:#ffc861;--ink:#211c17;--mute:#6a5f53}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--soot);color:var(--bone);font:400 18px/1.6 Barlow,system-ui,sans-serif}
 .w{width:min(1120px,100% - 40px);margin:0 auto}
 h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1;margin:0;text-wrap:balance}
@@ -27,8 +27,8 @@ section{padding:clamp(64px,9vw,112px) 0}
 .btn.line:hover{border-color:var(--bone)}
 .draft{background:var(--hot);color:#251600;font-size:15px;font-weight:600;padding:8px 0;text-align:center}
 header{position:sticky;top:0;z-index:5;background:rgba(19,17,15,.96);border-bottom:1px solid var(--rule)}
-header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.logo{font:900 23px/1 "Big Shoulders Display",Impact,sans-serif;text-decoration:none}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px}
+.logo{font:900 clamp(28px,3vw,38px)/.95 "Big Shoulders Display",Impact,sans-serif;text-decoration:none}
 nav{display:flex;align-items:center;gap:26px;font-size:16px}
 nav a:not(.btn){text-decoration:none;color:var(--ash)}
 nav a:not(.btn):hover{color:var(--bone)}
@@ -83,6 +83,9 @@ footer{padding:36px 0 110px;color:var(--ash);font-size:16px}
  .steps{grid-template-columns:1fr 1fr;row-gap:36px}
  }
 @media(max-width:560px){
+ .logo{font-size:clamp(26px,8.4vw,34px)}
+ .logo span{display:block}
+ header .w{min-height:88px}
  .steps{grid-template-columns:1fr}
  .jobs div{grid-template-columns:1fr}
  .hero .cta .btn{flex:1 1 100%}
@@ -95,7 +98,7 @@ footer{padding:36px 0 110px;color:var(--ash);font-size:16px}
 <body>
 <div class="draft">Draft for Gordon and Jen. Nothing here is live.</div>
 <header><div class="w">
-  <a class="logo" href="#top">Moorabbin Spring Works</a>
+  <a class="logo" href="#top">Moorabbin <span>Spring Works</span></a>
   <nav aria-label="Main"><a href="#forge">The forge</a><a href="#work">What we do</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a class="btn" href="tel:0395533446">Call Gordon</a></nav>
 </div></header>
 
