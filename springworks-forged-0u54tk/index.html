@@ -23,6 +23,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:3px;font-weight:600;text-decoration:none;border:2px solid var(--ember);background:var(--ember);color:#1b0e04;font-family:inherit;font-size:18px;cursor:pointer}
 .btn:hover{background:var(--hot);border-color:var(--hot)}
 .btn.line{background:none;color:var(--bone);border-color:#7b6e60}
+.hero .btn.line{background:rgba(19,17,15,.72)}
 .btn.line:hover{border-color:var(--bone)}
 .draft{background:var(--hot);color:#251600;font-size:15px;font-weight:600;padding:8px 0;text-align:center}
 header{position:sticky;top:0;z-index:5;background:rgba(19,17,15,.96);border-bottom:1px solid var(--rule)}
@@ -32,17 +33,17 @@ nav{display:flex;align-items:center;gap:26px;font-size:16px}
 nav a:not(.btn){text-decoration:none;color:var(--ash)}
 nav a:not(.btn):hover{color:var(--bone)}
 nav .btn{min-height:44px;padding:6px 18px;font-size:16px;white-space:nowrap}
-.hero{position:relative;overflow:hidden;padding:clamp(48px,7vw,88px) 0 0;background:radial-gradient(75% 60% at 50% 100%,#6b2606 0,#351506 38%,var(--soot) 76%)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .w{position:relative}
+.hero{position:relative;overflow:hidden;padding:clamp(48px,7vw,88px) 0 0;background:var(--soot)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero .w{position:relative;z-index:1}
 .hero h1{font-size:clamp(58px,10vw,128px);line-height:.88}
 .hero h1 span{display:block}
 .hero h1 .f{color:var(--ember)}
 .hero p{font-size:clamp(18px,2vw,21px);margin:26px 0 30px;color:#e2d6c7;max-width:54ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.pack{display:block;width:min(940px,118%);margin:18px auto 0;transform:translateX(0)}
-.glow{animation:heat 4.5s ease-in-out infinite}
-@keyframes heat{50%{opacity:.5}}
+.shot{position:relative;margin-top:clamp(-150px,-9vw,-20px);height:clamp(300px,54vw,700px)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:40% 68%;-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
+.shot span{position:absolute;right:16px;bottom:14px;background:rgba(19,17,15,.85);color:var(--bone);font-size:15px;padding:4px 10px}
 .line2{border-block:1px solid var(--rule);background:var(--soot2)}
 .line2 .w{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;padding:22px 0;color:var(--ash);font-size:17px}
 .line2 b{color:var(--bone);font-weight:600}
@@ -85,11 +86,10 @@ footer{padding:36px 0 110px;color:var(--ash);font-size:16px}
  .steps{grid-template-columns:1fr}
  .jobs div{grid-template-columns:1fr}
  .hero .cta .btn{flex:1 1 100%}
- .pack{width:112%;margin-left:-6%}
  .mbar{display:flex;gap:10px;position:fixed;inset:auto 0 0;padding:10px 12px;background:rgba(19,17,15,.97);border-top:1px solid var(--rule);z-index:6}
  .mbar .btn{flex:1;padding:8px}
 }
-@media(prefers-reduced-motion:reduce){.glow{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -106,18 +106,8 @@ footer{padding:36px 0 110px;color:var(--ash);font-size:16px}
     <h1><span class="f">Forged in fire.</span><span>Fitted in Moorabbin.</span></h1>
     <p>Springs made by hand in our own workshop, to suit your vehicle and the way you use it. Utes, 4WDs, trucks, race cars and the classics nobody stocks parts for.</p>
     <div class="cta"><a class="btn" href="tel:0395533446">Call (03) 9553 3446</a><a class="btn line" href="#quote">Tell us about your vehicle</a></div>
-    <svg class="pack" viewBox="0 0 800 300" role="img" aria-label="A leaf spring pack glowing hot from the furnace">
-      <defs>
-        <linearGradient id="m" gradientUnits="userSpaceOnUse" x1="50" x2="750" y1="0" y2="0"><stop offset="0" stop-color="#59524b"/><stop offset=".2" stop-color="#a8370b"/><stop offset=".38" stop-color="#ff7a1f"/><stop offset=".5" stop-color="#ffe0a0"/><stop offset=".62" stop-color="#ff7a1f"/><stop offset=".8" stop-color="#a8370b"/><stop offset="1" stop-color="#59524b"/></linearGradient>
-        <filter id="b" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
-        <g id="l" fill="none" stroke="url(#m)" stroke-width="18"><path d="M60 90Q400 250 740 90"/><path d="M130 141.5Q400 242.4 670 141.5"/><path d="M200 186.3Q400 241.7 600 186.3"/><path d="M270 224.3Q400 247.7 530 224.3"/></g>
-      </defs>
-      <use href="#l" class="glow" filter="url(#b)"/>
-      <use href="#l"/>
-      <g fill="none" stroke="#59524b" stroke-width="11"><circle cx="50" cy="80" r="15"/><circle cx="750" cy="80" r="15"/></g>
-      <g fill="#2b2622" stroke="#6e645a" stroke-width="2"><rect x="368" y="152" width="14" height="106" rx="3"/><rect x="418" y="152" width="14" height="106" rx="3"/><rect x="356" y="246" width="88" height="14" rx="3"/></g>
-    </svg>
   </div>
+  <div class="shot"><img src="https://images.unsplash.com/photo-1537557209696-c595cc42018d?auto=format&fit=crop&q=75&w=1600" srcset="https://images.unsplash.com/photo-1537557209696-c595cc42018d?auto=format&fit=crop&q=75&w=800 800w, https://images.unsplash.com/photo-1537557209696-c595cc42018d?auto=format&fit=crop&q=75&w=1600 1600w, https://images.unsplash.com/photo-1537557209696-c595cc42018d?auto=format&fit=crop&q=75&w=2200 2200w" sizes="100vw" width="1600" height="1067" fetchpriority="high" alt="A hammer striking glowing steel on an anvil"><span>Stock photo for now. Gordon's goes here.</span></div>
 </section>
 
 <div class="line2"><div class="w"><span><b>About 75 years</b> in business</span><span><b>4.6 stars</b> from 25 Google reviews</span><span><b>Family owned</b> in Moorabbin</span></div></div>
@@ -192,7 +182,7 @@ footer{padding:36px 0 110px;color:var(--ash);font-size:16px}
 
 </main>
 
-<footer><div class="w">Moorabbin Spring Works, 62 Levanswell Rd, Moorabbin VIC 3189</div></footer>
+<footer><div class="w">Moorabbin Spring Works, 62 Levanswell Rd, Moorabbin VIC 3189<br>Placeholder photo: <a href="https://unsplash.com/photos/man-pounding-hammer-on-hot-iron-rod-BINLgyrG_fI" target="_blank" rel="noopener">Hannah Gibbs on Unsplash</a></div></footer>
 <div class="mbar"><a class="btn" href="tel:0395533446">Call Gordon</a><a class="btn line" href="#quote">Ask us</a></div>
 
 <script>
