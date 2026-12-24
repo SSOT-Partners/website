@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tillbrook Pest Control (sample website)</title>
+<meta name="description" content="A sample website for a made-up pest control business, built by SSOT Partners.">
+<meta name="theme-color" content="#4d1223">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mint:#bfe3d3; --mint-pale:#e4f3ec; --grout:#a3cfbc;
+  --ox:#4d1223; --red:#c42b1f; --white:#fff; --ink:#2b1219;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--white);font-size:17px;line-height:1.55}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+h1,h2,h3{color:var(--ox);text-wrap:balance}
+h1,h2{font-stretch:118%;font-weight:850;letter-spacing:-.025em;line-height:1.02}
+h1{font-size:clamp(2.35rem,6.4vw,4.5rem)}
+h2{font-size:clamp(1.75rem,4vw,2.75rem)}
+h3{font-size:1.2rem;font-weight:750;line-height:1.25}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{scroll-margin-top:76px}
+
+.sample{background:var(--ox);color:#fff;font-size:14px;line-height:1.4;text-align:center;padding:8px 16px}
+
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid var(--ox)}
+header .wrap{display:flex;align-items:center;gap:26px;height:66px}
+.brand{margin-right:auto;text-decoration:none;color:var(--ox);line-height:1;display:block}
+.brand b{display:block;font-size:22px;font-weight:900;font-stretch:122%;letter-spacing:-.03em}
+.brand span{display:block;margin-top:4px;font-size:13px;font-weight:600}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:6px;border:2px solid var(--ox);background:var(--ox);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#6a1c33;border-color:#6a1c33}
+.btn.line{background:transparent;color:var(--ox)}
+.btn.line:hover{background:#fff}
+
+/* hero: a tiled kitchen splashback with a bench along the bottom */
+.hero{position:relative;background-color:var(--mint);background-image:linear-gradient(var(--grout) 2px,transparent 2px),linear-gradient(90deg,var(--grout) 2px,transparent 2px);background-size:76px 76px;padding:52px 0 78px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.intro p{font-size:1.16rem;margin:20px 0 26px;max-width:30em;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .intro{background:var(--mint);padding:10px 14px 14px 0;box-shadow:0 0 22px 22px var(--mint)}
+.ask{font-weight:700;color:var(--ox);margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;aspect-ratio:1/1.12;padding:12px 4px 10px;background:#fff;border:0;border-radius:5px;box-shadow:inset 0 -5px 0 #dcebe4,inset 0 3px 0 #fff,0 1px 0 var(--grout);cursor:pointer;color:var(--ox);font-weight:700;font-size:15px;line-height:1.15;text-align:center;transition:background .15s,color .15s}
+form[hidden]{display:none}
+.tile{--cut:#fff;--spot:var(--red)}.tile[aria-pressed=true]{--cut:var(--ox);--spot:#ff6a55}
+.tile svg{flex:1;min-height:0;width:72%}
+.tile:hover{background:var(--mint-pale)}
+.tile[aria-pressed=true]{background:var(--ox);color:#fff;box-shadow:inset 0 -5px 0 #35091a}
+.bench{position:absolute;left:0;right:0;bottom:0;height:20px;background:var(--ox)}
+.walker{position:absolute;bottom:18px;left:0;width:22px;height:22px;color:var(--ox);animation:walk 34s linear infinite}
+.walker:nth-of-type(2){animation-delay:-1.3s}.walker:nth-of-type(3){animation-delay:-2.7s}.walker:nth-of-type(4){animation-delay:-3.9s}.walker:nth-of-type(5){animation-delay:-6.4s}
+.walker svg{display:block;width:100%;transform:rotate(90deg)}
+@keyframes walk{from{transform:translateX(-30px)}to{transform:translateX(100vw)}}
+
+/* answer panel */
+.answer{background:#fff;border-bottom:2px solid var(--ox);scroll-margin-top:66px}
+.answer .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:40px;padding-top:44px;padding-bottom:48px}
+.answer h3{margin-bottom:8px}
+.answer .btn{margin-top:20px}
+.answer .urgent{margin-top:12px;padding-left:12px;border-left:4px solid var(--red);font-weight:600}
+
+.pad{padding:76px 0}
+.visit{background:var(--mint-pale)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:38px;counter-reset:s}
+.steps li{counter-increment:s;border-top:4px solid var(--ox);padding-top:16px}
+.steps li::before{content:counter(s);display:block;font-weight:900;font-stretch:122%;font-size:2.4rem;line-height:1;color:var(--red);margin-bottom:12px}
+.steps p,.kinds p{margin-top:8px}
+
+.kinds{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:start}
+.yearly{background:var(--ox);color:#fff;border-radius:8px;padding:38px 36px 40px}
+.yearly h2{color:#fff}
+.yearly p{margin-top:16px;max-width:34em}
+.bubble{margin-top:26px;background:var(--mint);color:var(--ink);border-radius:16px 16px 16px 3px;padding:14px 18px;max-width:380px;font-size:16px}
+.bubble b{display:block;font-size:14px;margin-bottom:2px}
+.list>div{padding:22px 0;border-bottom:2px solid var(--grout)}
+.list>div:first-child{padding-top:0}
+.list>div:last-child{border-bottom:0}
+
+.reviews{background:var(--mint)}
+.reviews .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.reviews p{margin-top:14px}
+.slot{border:2px dashed var(--ox);border-radius:8px;padding:30px 28px;background:var(--mint-pale)}
+.slot .q{font-size:1.4rem;font-weight:650;line-height:1.35;color:var(--ox);margin:0}
+.slot .who{font-weight:600}
+
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px}
+details{border-bottom:2px solid var(--grout)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:700;font-size:1.1rem;color:var(--ox)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1;font-weight:500}
+details[open] summary::after{content:"\2013"}
+details p{padding:0 40px 20px 0}
+
+.book{background:var(--mint-pale)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.book p{margin-top:16px}
+.phone{display:inline-block;margin-top:18px;font-size:1.9rem;font-weight:850;font-stretch:112%;letter-spacing:-.02em;color:var(--ox);white-space:nowrap}
+form,.done{background:#fff;border-radius:8px;padding:30px;border:2px solid var(--ox)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-weight:650;font-size:16px;display:block;min-width:0}
+.full{grid-column:1/-1}
+input,select,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:2px solid #a08088;border-radius:6px;background:#fff;font-size:16px;font-weight:400}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ox)}
+.done:focus{outline:0}
+
+footer{background:var(--ox);color:#fff;padding:44px 0;font-size:16px}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+footer b{font-size:1.15rem}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border-radius:8px;padding:14px 18px;font-size:16px;line-height:1.4;opacity:0;visibility:hidden;transition:.2s;z-index:30}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.bar{display:none}
+
+@media(max-width:900px){
+  nav{display:none}
+  .hero{padding:32px 0 60px}
+  .hero .wrap,.answer .wrap,.kinds,.reviews .wrap,.faq,.book .wrap,.steps{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:28px}
+  .answer .wrap{gap:26px;padding-top:32px;padding-bottom:36px}
+  .steps{gap:28px}.kinds,.reviews .wrap,.book .wrap{gap:36px}.faq{gap:16px}
+  .pad{padding:56px 0}
+}
+@media(max-width:560px){
+  .hero{background-size:62px 62px}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tile{font-size:14px}
+  .tile:last-child{grid-column:span 2;aspect-ratio:auto}
+  .tile:last-child svg{flex:1 1 0;height:0}
+  .walker{animation-duration:15s}
+  .intro p{font-size:1.06rem;margin:14px 0 20px}
+  .hero .actions .btn{flex:1}
+  .yearly{padding:28px 22px 30px}
+  form{grid-template-columns:minmax(0,1fr);padding:22px 18px}
+  footer .wrap{grid-template-columns:1fr;gap:24px}
+  footer{padding-bottom:104px}
+  header .btn{display:none}
+  .bar{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--ox)}
+}
+@media(max-width:360px){.btn{padding:10px 12px}.tile{font-size:13px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*{transition:none!important}
+  .walker{animation:none;left:8%}.walker:nth-of-type(2){left:14%}.walker:nth-of-type(3){left:21%}.walker:nth-of-type(4){left:26%}.walker:nth-of-type(5){left:38%}
+}
+</style>
+</head>
+<body>
+<div class="sample">Sample website. Tillbrook is a made-up business. Built by SSOT Partners.</div>
+
+<header><div class="wrap">
+  <a class="brand" href="#top"><b>Tillbrook</b><span>Pest Control</span></a>
+  <nav aria-label="Main"><a href="#visit">How a visit works</a><a href="#yearly">Yearly visits</a><a href="#reviews">Reviews</a><a href="#questions">Questions</a></nav>
+  <a class="btn" href="#call" data-call>Call (03) 7010 0142</a>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Seen something in the kitchen?</h1>
+      <p>Tap what you saw. We'll tell you what to do right now, and what we'll do when we get there.</p>
+      <div class="actions"><a class="btn" href="#call" data-call>Call us now</a><a class="btn line" href="#book">Book a visit</a></div>
+    </div>
+    <div>
+      <p class="ask" id="ask">What did you see?</p>
+      <div class="tiles" id="tiles" role="group" aria-labelledby="ask"></div>
+    </div>
+  </div>
+  <div id="walkers" aria-hidden="true"></div>
+  <div class="bench"></div>
+</div>
+
+<div class="answer" id="answer" aria-live="polite"><div class="wrap">
+  <div><h2 id="a-name"></h2><a class="btn" id="a-book" href="#book"></a></div>
+  <div><h3>What to do now</h3><p id="a-now"></p><p class="urgent" id="a-urgent" hidden></p></div>
+  <div><h3>What we'll do</h3><p id="a-we"></p></div>
+</div></div>
+
+<section class="visit pad" id="visit"><div class="wrap">
+  <h2>How a visit works</h2>
+  <ol class="steps">
+    <li><h3>We look first</h3><p>We find where they're living and how they're getting in, inside and out.</p></li>
+    <li><h3>You get the price</h3><p>We tell you what we'd do and what it costs. Nothing starts until you're happy.</p></li>
+    <li><h3>We treat it and show you</h3><p>You'll know what we used, where we put it, and what to do if you see another one.</p></li>
+  </ol>
+</div></section>
+
+<section class="pad" id="yearly"><div class="wrap kinds">
+  <div class="yearly">
+    <h2>Once a year, before it warms up</h2>
+    <p>Most pests get busy in spring. A yearly visit gets in ahead of them, and we remember the date so you don't have to.</p>
+    <div class="bubble"><b>Tillbrook Pest Control</b>Hi Jo, it's nearly a year since your last visit. Would you like to book the next one? Reply YES and we'll call with some times.</div>
+  </div>
+  <div class="list">
+    <div><h3>Homes</h3><p>One-off treatments, yearly visits, and a check before you buy.</p></div>
+    <div><h3>Shops, offices and warehouses</h3><p>Regular visits outside your busy hours, with a written record of each one.</p></div>
+    <div><h3>Rentals and body corporates</h3><p>We arrange access with the tenant and send the report to you.</p></div>
+  </div>
+</div></section>
+
+<section class="reviews pad" id="reviews"><div class="wrap">
+  <div><h2>What locals say</h2><p>On your own site, this is where your real Google reviews go, with a button for customers to add theirs.</p></div>
+  <div class="slot"><p class="q">Your best Google review goes here, word for word.</p><p class="who">Customer's first name, suburb</p></div>
+</div></section>
+
+<section class="pad" id="questions"><div class="wrap faq">
+  <h2>Questions we get a lot</h2>
+  <div>
+    <details open><summary>Is it safe for kids and pets?</summary><p>Tell us who lives there, fish and birds included. Before we start, we'll say what we're using, where it's going, and how long to stay off it.</p></details>
+    <details><summary>Do I need to be home?</summary><p>For the first visit, yes, so you can show us what you've seen. After that, we can often treat outside without you there.</p></details>
+    <details><summary>What if they come back?</summary><p>Call us. Some pests need a second visit, and we'll tell you up front if yours is one of them.</p></details>
+    <details><summary>Should I clean before you come?</summary><p>Clear the floor and the area where you saw them. Hold off mopping afterwards until we say it's fine.</p></details>
+  </div>
+</div></section>
+
+<section class="book pad" id="book"><div class="wrap">
+  <div>
+    <h2>Book a visit</h2>
+    <p>Tell us what you've seen and we'll call you back with a time. If it can't wait, ring us.</p>
+    <a class="phone" href="#call" data-call>(03) 7010 0142</a>
+  </div>
+  <div>
+    <form id="form">
+      <label>Your name<input name="name" autocomplete="off" required></label>
+      <label>Mobile<input name="mobile" type="tel" autocomplete="off" required></label>
+      <label>Suburb<input name="suburb" autocomplete="off" required></label>
+      <label>What did you see?<select name="pest" id="pest"></select></label>
+      <label class="full">Anything else we should know?<textarea name="more"></textarea></label>
+      <button class="btn full" type="submit">Send booking request</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden>
+      <h3>This is what your customer sees next</h3>
+      <div class="bubble" id="done-text"></div>
+      <p>On your own site, the request also lands in your inbox. This is a sample, so nothing was sent or saved.</p>
+      <button class="btn line" id="again" type="button" style="margin-top:20px">Try it again</button>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><b>Tillbrook Pest Control</b><br>Melbourne's south-east<br>Your licence number and memberships go here</div>
+  <div>This is a sample website for a made-up business, by SSOT Partners.<br><a href="https://ssotpartners.com.au/">ssotpartners.com.au</a></div>
+</div></footer>
+
+<div class="bar"><a class="btn" href="#call" data-call>Call now</a><a class="btn line" href="#book">Book a visit</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// Each drawing is half an insect: the right-hand legs are mirrored to make the left.
+const S='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+const svg=b=>`<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
+const mirror=(legs,w)=>`<g ${S} stroke-width="${w}"><path d="${legs}"/><path d="${legs}" transform="matrix(-1 0 0 1 100 0)"/></g>`;
+const cut='stroke="var(--cut)" stroke-width="2.5" fill="none" stroke-linecap="round"';
+const art={
+ ant:svg(mirror('M53 42 70 32 80 18M54 47 74 47 88 56M53 51 70 62 78 82M53 20 61 11 72 10',3.2)+'<g fill="currentColor"><ellipse cx="50" cy="25" rx="10" ry="9"/><ellipse cx="50" cy="45" rx="6.5" ry="11"/><circle cx="50" cy="59" r="4"/><ellipse cx="50" cy="76" rx="12.5" ry="15"/></g>'),
+ roach:svg(mirror('M60 36 76 28 82 16M62 48 82 48 92 58M60 60 78 70 84 90M53 17 64 5 84 4 94 12',3)+'<g fill="currentColor"><ellipse cx="50" cy="19" rx="8" ry="6"/><ellipse cx="50" cy="30" rx="15" ry="11"/><path d="M34 40Q50 30 66 40Q71 66 58 90Q50 97 42 90Q29 66 34 40Z"/></g><path d="M36 39Q50 32 64 39M50 38V92" '+cut+'/>'),
+ rat:svg('<g fill="currentColor"><path d="M6 66Q14 54 27 50Q30 40 38 42Q43 44 42 50Q58 38 74 46Q88 54 86 74Q85 79 78 79H30Q32 74 38 73Q26 74 14 71Q8 70 6 66Z"/></g><path d="M85 74Q99 72 95 58Q92 48 97 38" '+S+' stroke-width="4"/><circle cx="24" cy="59" r="2.4" fill="var(--cut)"/>'),
+ spider:svg(mirror('M55 38 70 24 68 6M57 42 80 34 88 16M57 47 80 54 90 76M55 51 70 66 70 94',3.2)+'<g fill="currentColor"><ellipse cx="50" cy="40" rx="9.5" ry="10"/><circle cx="50" cy="65" r="17"/></g><path d="M50 55V75" stroke="var(--spot)" stroke-width="6" stroke-linecap="round"/>'),
+ termite:svg(mirror('M55 38 68 32 74 24M56 44 72 46 80 54M55 50 68 60 72 72',3)+`<path d="M54 15Q60 5 72 8M46 15Q40 5 28 8" ${S} stroke-width="4" stroke-dasharray=".1 5.4"/>`+'<g fill="currentColor"><circle cx="50" cy="22" r="10.5"/><rect x="42" y="33" width="16" height="20" rx="7"/><path d="M40 54Q50 48 60 54Q67 74 57 91Q50 96 43 91Q33 74 40 54Z"/></g><path d="M39 63H61M38 71H62M39 79H61M42 86H58" '+cut+'/>'),
+ wasp:svg(mirror('M54 40 68 50 72 64M53 34 66 24 70 14M53 16 58 6 66 4',2.8)+'<g fill="currentColor" opacity=".42"><path d="M54 34Q84 34 95 56Q80 64 55 42Z"/><path d="M46 34Q16 34 5 56Q20 64 45 42Z"/></g><g fill="currentColor"><ellipse cx="50" cy="20" rx="9" ry="7.5"/><ellipse cx="50" cy="37" rx="9" ry="11"/><path d="M50 49Q66 54 62 72Q58 86 50 96Q42 86 38 72Q34 54 50 49Z"/></g><path d="M40 60H60M39 69H61M42 78H58" stroke="var(--cut)" stroke-width="4" fill="none"/>'),
+ bug:svg(mirror('M64 36 78 28 84 18M70 48 86 48 92 56M70 60 84 68 86 80M54 14 64 8 74 10',3)+'<g fill="currentColor"><ellipse cx="50" cy="19" rx="9" ry="7"/><path d="M32 32Q50 20 68 32L66 39H34Z"/><ellipse cx="50" cy="64" rx="25" ry="28"/></g><path d="M28 54Q50 60 72 54M26 64Q50 70 74 64M28 74Q50 80 72 74M35 84Q50 88 65 84" '+cut+'/>'),
+ what:svg(mirror('M66 34 82 26 88 14M70 50 92 50M66 66 82 74 88 88',3.2)+'<circle cx="50" cy="50" r="25" fill="currentColor"/><path d="M42 43Q43 35 50.5 35Q59 35 59 43Q59 48 50.5 52V56M50.5 64V64.2" stroke="var(--cut)" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+};
+const pests=[
+ {k:'ant',n:'Ants',now:"Wipe up the trail with soapy water and seal any open food. Skip the spray can. It gets the ones you can see and leaves the nest alone.",we:"Follow the trail back, find where they're nesting and use a bait they carry home."},
+ {k:'roach',n:'Cockroaches',now:"Clear out under the sink, dry up any drips and put the bin outside overnight. Note where you see them after dark.",we:"Check the warm spots behind the fridge, dishwasher and kickboards, then bait where they hide."},
+ {k:'rat',n:'Rats and mice',now:"Bring pet food in at night and put pantry food in hard containers. Note where you hear them and when.",we:"Set locked bait stations or traps, and show you the gaps they're using so they can be blocked."},
+ {k:'spider',n:'Spiders',now:"Leave it alone and keep kids and pets away. Take a photo if you can do it from a safe distance.",we:"Tell you what it is, then treat the eaves, sheds, fences and outdoor furniture where they settle.",u:"Someone bitten? Call Poisons Information on 13 11 26, or 000 in an emergency."},
+ {k:'termite',n:'Termites',now:"Don't spray them or break anything open. Disturbed termites can move and keep eating somewhere else. Take a photo and leave it as it is.",we:"Inspect the whole house, inside, outside and under the floor, then give you a written report with your options."},
+ {k:'wasp',n:'Wasps',now:"Stay well back and keep kids and pets inside. Don't block the hole or hose the nest.",we:"Find the nest, treat it, and tell you when it's fine to go back outside.",u:"Trouble breathing after a sting? Call 000."},
+ {k:'bug',n:'Bed bugs',now:"Stay in the same room, so they don't follow you to another one. Bag the bedding there, then hot wash and hot dry it.",we:"Check the mattress, bed frame and skirting boards, treat the room, and plan a follow-up visit."},
+ {k:'what',n:'Not sure',now:"Take a photo with a coin beside it for size. Droppings, wings and chew marks are useful too.",we:"Look at your photo, tell you what we think it is, and whether it needs a visit at all."}
+];
+const $=id=>document.getElementById(id);
+const tiles=$('tiles');
+tiles.innerHTML=pests.map(p=>`<button class="tile" type="button" data-k="${p.k}">${art[p.k]}<span>${p.n}</span></button>`).join('');
+$('pest').innerHTML=pests.map(p=>`<option value="${p.k}">${p.n}</option>`).join('');
+$('walkers').innerHTML='<i class="walker"></i>'.repeat(5);
+document.querySelectorAll('.walker').forEach(w=>w.innerHTML=art.ant);
+function pick(k){
+  const p=pests.find(x=>x.k===k);
+  tiles.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  $('a-name').textContent=p.n;$('a-now').textContent=p.now;$('a-we').textContent=p.we;
+  $('a-urgent').hidden=!p.u;$('a-urgent').textContent=p.u||'';
+  $('a-book').textContent=k==='what'?'Book a visit':'Book for '+p.n.toLowerCase();
+  $('pest').value=k;
+}
+pick('ant');
+tiles.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  pick(b.dataset.k);
+  const r=$('answer').getBoundingClientRect();
+  if(r.top+180>innerHeight)scrollBy({top:r.top+Math.min(r.height+80,innerHeight-80)-innerHeight});
+});
+let t;
+document.querySelectorAll('[data-call]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();$('toast').textContent='Sample only. On your site, this rings your phone.';
+  $('toast').classList.add('on');clearTimeout(t);t=setTimeout(()=>$('toast').classList.remove('on'),3500);
+}));
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,p=pests.find(x=>x.k===f.pest.value),first=f.elements.name.value.trim().split(/\s+/)[0];
+  const about=p.k==='what'?'your pest problem':'the '+p.n.toLowerCase();
+  $('done-text').textContent=`Hi ${first}, thanks for getting in touch about ${about}. We'll call you soon to find a time. Tillbrook Pest Control`;
+  const b=document.createElement('b');b.textContent='Text message';$('done-text').prepend(b);
+  f.hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'});
+});
+$('again').addEventListener('click',()=>{$('done').hidden=true;$('form').reset();$('form').hidden=false;pick('ant')});
+</script>
+</body>
+</html>

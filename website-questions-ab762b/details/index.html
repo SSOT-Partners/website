@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your website details | SSOT Partners</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../form.css">
+</head>
+<body>
+<header><img src="../ssot-logo-reversed.svg" alt="SSOT Partners, Your Source of Truth"></header>
+<main>
+  <h1>Now the details for your website</h1>
+  <p class="lead">About ten minutes. You can stop and come back on the same phone or computer, and your answers will still be here. We start building once this is done.</p>
+  <div class="top"><p id="count" role="status"></p><div class="track" aria-hidden="true"><i id="bar"></i></div></div>
+  <form id="f" novalidate></form>
+  <button class="btn" id="send" type="button">Send to James by email</button>
+  <button class="btn alt" id="copy" type="button">Share or copy instead</button>
+  <p id="status" role="status"></p>
+  <p class="help">Stuck on something? Call or text James on <a href="tel:+61475449241">0475 449 241</a>.</p>
+  <button class="link" id="clear" type="button">Clear my answers and start again</button>
+  <footer>Your answers stay on this phone or computer until you send them.<br>SSOT Partners, <a href="https://ssotpartners.com.au">ssotpartners.com.au</a></footer>
+</main>
+<script>
+window.FORM={
+ "key": "ssot-web-details-v1",
+ "title": "WEBSITE QUESTIONS, PART 2",
+ "subject": "Website questions 2",
+ "cards": [
+  {
+   "h": "Your business name",
+   "f": [
+    {
+     "k": "Business name",
+     "q": "Exactly as it should appear",
+     "req": 1,
+     "ac": "organization",
+     "pre": "b"
+    },
+    {
+     "k": "ABN",
+     "q": "ABN",
+     "p": "11 digits",
+     "im": "numeric",
+     "abn": 1
+    },
+    {
+     "k": "Name registered",
+     "q": "Is that business name registered with ASIC?",
+     "req": 1,
+     "o": [
+      "Yes",
+      "Not yet!",
+      "Not sure!",
+      "I trade under my own name"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "How customers reach you",
+   "hint": "Only what you want everyone to see.",
+   "f": [
+    {
+     "k": "Phone to show",
+     "q": "Phone number to show",
+     "req": 1,
+     "t": "tel",
+     "ac": "tel"
+    },
+    {
+     "k": "Email to show",
+     "q": "Email to show",
+     "t": "email",
+     "ac": "email"
+    },
+    {
+     "k": "Hours",
+     "q": "Your hours",
+     "req": 1,
+     "t": "area",
+     "p": "e.g. Mon to Fri 8 to 5, Sat by appointment, closed Sunday"
+    },
+    {
+     "k": "Location to show",
+     "q": "What should we show for your location?",
+     "req": 1,
+     "o": [
+      "Full address",
+      "Suburb only",
+      "The areas I travel to"
+     ]
+    },
+    {
+     "k": "Address or areas",
+     "q": "The address, suburb or areas",
+     "req": 1
+    }
+   ]
+  },
+  {
+   "h": "Your services",
+   "f": [
+    {
+     "k": "Services",
+     "q": "List what you offer, most important first",
+     "req": 1,
+     "t": "area",
+     "p": "One per line. Add prices if you want them shown."
+    },
+    {
+     "k": "Prices",
+     "q": "Show prices on the website?",
+     "req": 1,
+     "o": [
+      "Yes",
+      "Only \"from\" prices",
+      "No",
+      "Let's talk about it!"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Why people choose you",
+   "f": [
+    {
+     "k": "Why choose them",
+     "q": "What do happy customers say about you?",
+     "req": 1,
+     "t": "area",
+     "p": "e.g. Turns up on time, explains everything, leaves the place clean."
+    },
+    {
+     "k": "Years in business",
+     "q": "Years in business",
+     "im": "numeric"
+    },
+    {
+     "k": "Licences and memberships",
+     "q": "Licences, insurance or memberships to mention",
+     "t": "area",
+     "p": "Include licence numbers if they need to be shown."
+    }
+   ]
+  },
+  {
+   "h": "Your web address",
+   "hint": "Please don't send passwords, here or by text. We'll never ask for them.",
+   "f": [
+    {
+     "k": "Has web address",
+     "q": "Do you already have a web address?",
+     "req": 1,
+     "o": [
+      "Yes",
+      "No, I need one!",
+      "Not sure!"
+     ]
+    },
+    {
+     "k": "Web address",
+     "q": "What is it, or what would you like?",
+     "p": "e.g. yourbusiness.com.au",
+     "im": "url"
+    },
+    {
+     "k": "Who has the login",
+     "q": "Who can log in to it?",
+     "req": 1,
+     "o": [
+      "I can",
+      "Someone else!",
+      "Not sure!",
+      "I don't have one yet"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Google and social media",
+   "f": [
+    {
+     "k": "Google profile",
+     "q": "Does your business show up on Google Maps?",
+     "req": 1,
+     "o": [
+      "Yes, and I manage it",
+      "Yes, but I can't change it!",
+      "No!",
+      "Not sure!"
+     ]
+    },
+    {
+     "k": "Facebook",
+     "q": "Facebook page name or link"
+    },
+    {
+     "k": "Instagram",
+     "q": "Instagram name or link"
+    }
+   ]
+  },
+  {
+   "h": "Logo and photos",
+   "hint": "Email these to James separately, full size if you can. Texting shrinks them.",
+   "f": [
+    {
+     "k": "Logo",
+     "q": "Do you have a logo?",
+     "req": 1,
+     "o": [
+      "Yes, I have the file",
+      "Yes, but not the file!",
+      "No!"
+     ]
+    },
+    {
+     "k": "Photos",
+     "q": "Do you have photos of your work or your place?",
+     "req": 1,
+     "o": [
+      "Yes, good ones",
+      "A few",
+      "I need to take some!"
+     ]
+    },
+    {
+     "k": "Photo permission",
+     "q": "Are they yours to use, and is everyone in them OK with it?",
+     "req": 1,
+     "o": [
+      "Yes",
+      "Not sure!",
+      "No photos yet"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Keep off the website",
+   "f": [
+    {
+     "k": "Keep off the site",
+     "q": "Anything we should not mention or show?",
+     "req": 1,
+     "t": "area",
+     "p": "e.g. my home address, my old business name. Or just write \"nothing\"."
+    }
+   ]
+  },
+  {
+   "h": "How we keep it quick",
+   "f": [
+    {
+     "k": "Final say",
+     "q": "Who has the final say?",
+     "req": 1,
+     "p": "One name",
+     "pre": "n"
+    },
+    {
+     "k": "One list of changes",
+     "q": "I'll look over the draft and send my changes in one list.",
+     "t": "tick",
+     "req": 1
+    },
+    {
+     "k": "Details checked",
+     "q": "I've checked that the details above are right.",
+     "t": "tick",
+     "req": 1
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="../form.js"></script>
+</body>
+</html>

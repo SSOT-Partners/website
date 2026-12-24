@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your free sample page | SSOT Partners</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../form.css">
+</head>
+<body>
+<header><img src="../ssot-logo-reversed.svg" alt="SSOT Partners, Your Source of Truth"></header>
+<main>
+  <h1>Let’s start your free sample page</h1>
+  <p class="lead">Six quick questions, about two minutes. There’s no obligation. A rough answer is fine.</p>
+  <div class="top"><p id="count" role="status"></p><div class="track" aria-hidden="true"><i id="bar"></i></div></div>
+  <form id="f" novalidate></form>
+  <button class="btn" id="send" type="button">Send to James by email</button>
+  <button class="btn alt" id="copy" type="button">Share or copy instead</button>
+  <p id="status" role="status"></p>
+  <p class="help">Stuck on something? Call or text James on <a href="tel:+61475449241">0475 449 241</a>.</p>
+  <button class="link" id="clear" type="button">Clear my answers and start again</button>
+  <footer>Your answers stay on this phone or computer until you send them.<br>SSOT Partners, <a href="https://ssotpartners.com.au">ssotpartners.com.au</a></footer>
+</main>
+<script>
+window.FORM={
+ "key": "ssot-web-start-v1",
+ "title": "WEBSITE QUESTIONS, PART 1",
+ "subject": "Website questions 1",
+ "cards": [
+  {
+   "h": "About you",
+   "f": [
+    {
+     "k": "Name",
+     "q": "Your name",
+     "req": 1,
+     "ac": "name",
+     "pre": "n"
+    },
+    {
+     "k": "Business name",
+     "q": "Business name",
+     "req": 1,
+     "ac": "organization",
+     "pre": "b"
+    },
+    {
+     "k": "Suburb",
+     "q": "Suburb",
+     "req": 1,
+     "pre": "s"
+    },
+    {
+     "k": "Best contact",
+     "q": "Best mobile or email for you",
+     "req": 1
+    }
+   ]
+  },
+  {
+   "h": "What you do",
+   "f": [
+    {
+     "k": "What they do",
+     "q": "In a sentence or two, as you would tell a neighbour",
+     "req": 1,
+     "t": "area",
+     "p": "e.g. We get rid of pests in homes and small shops, mostly ants, spiders and rats."
+    }
+   ]
+  },
+  {
+   "h": "Your website now",
+   "f": [
+    {
+     "k": "Website now",
+     "q": "Do you have one?",
+     "req": 1,
+     "o": [
+      "No website yet",
+      "Yes, it needs a refresh",
+      "Yes, but I can't get into it!"
+     ]
+    },
+    {
+     "k": "Current address",
+     "q": "Its address",
+     "p": "e.g. yourbusiness.com.au",
+     "im": "url"
+    }
+   ]
+  },
+  {
+   "h": "The one main thing",
+   "hint": "If a visitor does only one thing, what should it be?",
+   "f": [
+    {
+     "k": "Main action",
+     "q": "Pick one",
+     "req": 1,
+     "o": [
+      "Call me",
+      "Book a time",
+      "Send an enquiry",
+      "Visit in person",
+      "Look at my work"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The look",
+   "f": [
+    {
+     "k": "Style",
+     "q": "Pick any that suit you",
+     "req": 1,
+     "many": 1,
+     "o": [
+      "Clean and simple",
+      "Bold and bright",
+      "Warm and friendly",
+      "Classic and professional",
+      "You choose"
+     ]
+    },
+    {
+     "k": "Website they like",
+     "q": "A website you like the look of",
+     "p": "Any business, anywhere",
+     "im": "url"
+    }
+   ]
+  },
+  {
+   "h": "Who decides",
+   "hint": "It goes much faster when one person has the final say.",
+   "f": [
+    {
+     "k": "Who decides",
+     "q": "Who has the final say on the website?",
+     "req": 1,
+     "o": [
+      "Just me",
+      "Me and a partner!",
+      "Someone else!"
+     ]
+    },
+    {
+     "k": "Other person",
+     "q": "Their name, if it is not just you"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="../form.js"></script>
+</body>
+</html>
